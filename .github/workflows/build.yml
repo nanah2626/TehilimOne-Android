@@ -33,6 +33,7 @@ jobs:
             curl --fail --retry 5 --retry-delay 3 "$URL/api/health"
           else
             echo 'Cloudflare credentials absent: local APK or configured web URL only.'
+            exit 1
           fi
           echo "TEHILIM_URL=$URL" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
