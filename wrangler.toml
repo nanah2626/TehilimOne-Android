@@ -1,0 +1,14 @@
+name = "tehilim-one"
+main = "cloudflare/worker.js"
+compatibility_date = "2025-04-01"
+workers_dev = true
+[assets]
+directory = "./web"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+[[durable_objects.bindings]]
+name = "CIRCLES"
+class_name = "Circle"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Circle"]

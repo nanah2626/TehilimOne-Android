@@ -1,0 +1,38 @@
+import { DurableObject } from 'cloudflare:workers';
+const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'};
+const json=(data,status=200)=>Response.json(data,{status,headers});
+const validDevice=d=>typeof d==='string'&&/^[A-Za-z0-9_-]{12,100}$/.test(d);
+const validId=id=>/^[a-f0-9]{32}$/.test(id);
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+async function body(req){if(!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||''))throw Error('JSON required');const raw=await req.text();if(raw.length>8192)throw Error('Too large');const b=JSON.parse(raw);if(!b||!validDevice(b.device))throw Error('Invalid device');return b;}
+export default { async fetch(req,env){
+ const u=new URL(req.url),p=u.pathname;
+ if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);
+ if(p==='/api/health'&&req.method==='GET')return json({ok:true});
+ if(req.method==='POST'&&req.headers.get('origin')&&req.headers.get('origin')!==u.origin)return json({error:'Origin denied'},403);
+ if(p==='/api/groups'&&req.method==='POST'){
+   try{const b=await body(req);if(!['healing','memory','other'].includes(b.purpose)||typeof b.name!=='string'||b.name.length>100)return json({error:'Invalid intention'},400);
+   const id=randomId();return env.CIRCLES.get(env.CIRCLES.idFromName(id)).fetch('https://internal/create',{method:'POST',body:JSON.stringify({...b,id})});}catch{return json({error:'Invalid input'},400);}
+ }
+ const m=p.match(/^\/api\/groups\/([a-f0-9]{32})(?:\/(reserve|complete|release))?$/);
+ if(!m||!validId(m[1]))return json({error:'Not found'},404);
+ const stub=env.CIRCLES.get(env.CIRCLES.idFromName(m[1]));
+ try{if(!m[2]&&req.method==='GET'){const d=u.searchParams.get('device');if(!validDevice(d))return json({error:'Invalid device'},400);return stub.fetch('https://internal/view?device='+encodeURIComponent(d));}
+ if(m[2]&&req.method==='POST')return stub.fetch('https://internal/'+m[2],{method:'POST',body:JSON.stringify(await body(req))});}catch{return json({error:'Invalid input'},400);}
+ return json({error:'Method not allowed'},405);
+}};
+export class Circle extends DurableObject {
+ async fetch(req){const u=new URL(req.url),action=u.pathname.slice(1);const b=req.method==='POST'?await req.json():{device:u.searchParams.get('device')};
+ return this.ctx.storage.transaction(async tx=>{
+ let s=await tx.get('state');
+ if(action==='create'){if(s)return json({error:'Already exists'},409);s={id:b.id,purpose:b.purpose,name:b.name.trim(),chapters:{}};}
+ if(!s)return json({error:'Circle not found'},404);
+ const now=Date.now();for(const [n,c] of Object.entries(s.chapters))if(c.status==='reserved'&&c.expires<=now)delete s.chapters[n];
+ let mine=Object.keys(s.chapters).map(Number).find(n=>s.chapters[n].status==='reserved'&&s.chapters[n].device===b.device)||null;
+ if(action==='reserve'&&!mine){for(let n=1;n<=150;n++)if(!s.chapters[n]){mine=n;s.chapters[n]={status:'reserved',device:b.device,expires:now+1800000};break;}}
+ if(action==='complete'||action==='release'){if(!Number.isInteger(b.chapter)||b.chapter!==mine)return json({error:'Reservation expired or not yours'},409);if(action==='complete')s.chapters[mine]={status:'done'};else delete s.chapters[mine];mine=null;}
+ await tx.put('state',s);
+ const done=Object.keys(s.chapters).map(Number).filter(n=>s.chapters[n].status==='done'),reserved=Object.keys(s.chapters).map(Number).filter(n=>s.chapters[n].status==='reserved');
+ return json({id:s.id,purpose:s.purpose,name:s.name,done,reserved,mine},action==='create'?201:200);
+ });}
+}
