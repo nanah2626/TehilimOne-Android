@@ -85,6 +85,6 @@ public class MainActivity extends Activity {
   }
   private WebResourceResponse response(int code,String reason,String body){return new WebResourceResponse("application/json","UTF-8",code,reason,Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(body.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
   @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);web.saveState(out);}
-  @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
+  @Override public void onBackPressed(){web.evaluateJavascript("typeof window.togetherBack==='function' && window.togetherBack()",result->{if(!"true".equals(result)){if(web.canGoBack())web.goBack();else MainActivity.super.onBackPressed();}});}
   @Override protected void onDestroy(){if(voice!=null){voice.stop();voice.shutdown();voice=null;}if(web!=null){web.removeJavascriptInterface("TogetherVoice");web.destroy();}super.onDestroy();}
 }
