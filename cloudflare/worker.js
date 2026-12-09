@@ -11,6 +11,8 @@ export default { async fetch(req,env){
  if(p.startsWith('/api/library/')&&req.method==='GET'){
    const part=p.slice('/api/library/'.length);let target;
    if(part==='hebcal')target='https://www.hebcal.com/hebcal';
+   else if(part==='globe')target='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
+   else if(part.startsWith('index/')&&part.length<350&&!part.slice(6).includes('/')&&!part.includes('..'))target='https://www.sefaria.org/api/v2/raw/index/'+part.slice(6);
    else if(part==='calendars')target='https://www.sefaria.org/api/calendars';
    else if(part.startsWith('texts/')&&part.length<700&&!part.slice(6).includes('/')&&!part.includes('..'))target='https://www.sefaria.org/api/v3/texts/'+part.slice(6);
    else return json({error:'Not found'},404);
@@ -18,6 +20,11 @@ export default { async fetch(req,env){
  }
  if(p==='/api/health'&&req.method==='GET')return json({ok:true});
  if(req.method==='POST'&&req.headers.get('origin')&&req.headers.get('origin')!==u.origin)return json({error:'Origin denied'},403);
+ if(p==='/api/presence'&&(req.method==='GET'||req.method==='POST')){
+   const stub=env.CIRCLES.get(env.CIRCLES.idFromName('presence-v1'));
+   if(req.method==='GET')return stub.fetch('https://internal/presence');
+   try{const b=await body(req);if(!['IL','FR','US','CA','GB','AR','BR','AU','ZA','DE','RU','ES','IT','BE','CH','MX','OTHER','OFF'].includes(b.country))return json({error:'Invalid country'},400);return stub.fetch('https://internal/presence',{method:'POST',body:JSON.stringify({device:b.device,country:b.country})});}catch{return json({error:'Invalid input'},400);}
+ }
  if(p==='/api/groups'&&req.method==='POST'){
    try{const b=await body(req);if(!['healing','memory','other'].includes(b.purpose)||typeof b.name!=='string'||b.name.length>100)return json({error:'Invalid intention'},400);
    const id=randomId();return env.CIRCLES.get(env.CIRCLES.idFromName(id)).fetch('https://internal/create',{method:'POST',body:JSON.stringify({...b,id})});}catch{return json({error:'Invalid input'},400);}
@@ -31,6 +38,14 @@ export default { async fetch(req,env){
 }};
 export class Circle extends DurableObject {
  async fetch(req){const u=new URL(req.url),action=u.pathname.slice(1);const b=req.method==='POST'?await req.json():{device:u.searchParams.get('device')};
+ if(action==='presence')return this.ctx.storage.transaction(async tx=>{
+   const now=Date.now(), live=await tx.get('live')||{};
+   for(const [id,v] of Object.entries(live))if(v.expires<=now)delete live[id];
+   if(req.method==='POST'){if(b.country==='OFF')delete live[b.device];else if(Object.keys(live).length<10000||live[b.device])live[b.device]={country:b.country,expires:now+120000};}
+   await tx.put('live',live);
+   const countries={};for(const v of Object.values(live))countries[v.country]=(countries[v.country]||0)+1;
+   return json({total:Object.keys(live).length,countries,windowSeconds:120});
+ });
  return this.ctx.storage.transaction(async tx=>{
  let s=await tx.get('state');
  if(action==='create'){if(s)return json({error:'Already exists'},409);s={id:b.id,purpose:b.purpose,name:b.name.trim(),chapters:{}};}
