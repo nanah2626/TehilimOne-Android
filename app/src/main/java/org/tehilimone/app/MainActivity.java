@@ -6,9 +6,12 @@ import android.net.Uri;
 import android.webkit.*;
 import android.view.View;
 import android.graphics.Color;
+import java.io.*;
+import java.net.*;
+import java.util.*;
 public class MainActivity extends Activity {
   private WebView web;
-  private static final String LOCAL="file:///android_asset/index.html";
+  private static final String LOCAL="https://appassets.androidplatform.net/index.html";
   private boolean fallback=false;
   @Override public void onCreate(Bundle state){
     super.onCreate(state);
@@ -19,15 +22,45 @@ public class MainActivity extends Activity {
     WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);s.setJavaScriptCanOpenWindowsAutomatically(false);
     web.setWebChromeClient(new WebChromeClient());
     web.setWebViewClient(new WebViewClient(){
+      @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
+        Uri u=r.getUrl();
+        if(!"https".equals(u.getScheme())||!"appassets.androidplatform.net".equals(u.getHost()))return null;
+        String p=u.getEncodedPath();
+        if(!"GET".equals(r.getMethod()))return response(405,"Method Not Allowed","{}");
+        try {
+          if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
+          String prefix="/api/library/";
+          if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
+          String part=p.substring(prefix.length()), base;
+          if("hebcal".equals(part))base="https://www.hebcal.com/hebcal";
+          else if("calendars".equals(part))base="https://www.sefaria.org/api/calendars";
+          else if(part.startsWith("texts/")&&part.length()<700&&!part.substring(6).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/v3/texts/"+part.substring(6);
+          else return response(404,"Not Found","{}");
+          if(u.getEncodedQuery()!=null)base+="?"+u.getEncodedQuery();
+          HttpURLConnection c=(HttpURLConnection)new URL(base).openConnection();
+          c.setConnectTimeout(10000);c.setReadTimeout(12000);c.setInstanceFollowRedirects(false);
+          c.setRequestProperty("Accept","application/json");c.setRequestProperty("User-Agent","TEHILIM-ONE/0.2");
+          try {
+            if(c.getResponseCode()!=200)return response(502,"Bad Gateway","{}");
+            try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+              byte[] b=new byte[8192];int n,total=0;
+              while((n=in.read(b))!=-1){total+=n;if(total>6000000)return response(502,"Bad Gateway","{}");out.write(b,0,n);}
+              return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(out.toByteArray()));
+            }
+          } finally {c.disconnect();}
+        }catch(Exception e){return response(502,"Bad Gateway","{}");}
+      }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
         if("https".equals(uri.getScheme())&&!BuildConfig.WEB_URL.isEmpty()&&uri.getHost()!=null&&uri.getHost().equals(Uri.parse(BuildConfig.WEB_URL).getHost()))return false;
-        if("https".equals(uri.getScheme())||"http".equals(uri.getScheme())){try{startActivity(new Intent(Intent.ACTION_VIEW,uri));}catch(Exception ignored){} } return true;
+        if("https".equals(uri.getScheme())&&"appassets.androidplatform.net".equals(uri.getHost())&&"/index.html".equals(uri.getPath()))return false;
+        return true;
       }
       @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()&&!fallback){fallback=true;v.loadUrl(LOCAL);}}
     });
     if(state==null||web.restoreState(state)==null)web.loadUrl(BuildConfig.WEB_URL.isEmpty()?LOCAL:BuildConfig.WEB_URL);
   }
+  private WebResourceResponse response(int code,String reason,String body){return new WebResourceResponse("application/json","UTF-8",code,reason,Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(body.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
   @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);web.saveState(out);}
   @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
   @Override protected void onDestroy(){if(web!=null)web.destroy();super.onDestroy();}
