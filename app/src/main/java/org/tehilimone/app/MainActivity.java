@@ -9,8 +9,12 @@ import android.graphics.Color;
 import java.io.*;
 import java.net.*;
 import java.util.*;
+import android.speech.tts.TextToSpeech;
+import android.media.AudioAttributes;
 public class MainActivity extends Activity {
   private WebView web;
+  private TextToSpeech voice;
+  private volatile boolean voiceReady=false;
   private static final String LOCAL="https://appassets.androidplatform.net/index.html";
   private boolean fallback=false;
   @Override public void onCreate(Bundle state){
@@ -18,6 +22,8 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(Color.rgb(16,43,72));
     getWindow().setNavigationBarColor(Color.rgb(16,43,72));
     web=new WebView(this); setContentView(web);
+    voice=new TextToSpeech(this,status->{voiceReady=status==TextToSpeech.SUCCESS;});
+    web.addJavascriptInterface(new VoiceBridge(),"TogetherVoice");
     if(android.os.Build.VERSION.SDK_INT>=35) web.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});
     WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);s.setJavaScriptCanOpenWindowsAutomatically(false);
     web.setWebChromeClient(new WebChromeClient());
@@ -33,6 +39,8 @@ public class MainActivity extends Activity {
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
           if("hebcal".equals(part))base="https://www.hebcal.com/hebcal";
+          else if("globe".equals(part))base="https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json";
+          else if(part.startsWith("index/")&&part.length()<350&&!part.substring(6).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/v2/raw/index/"+part.substring(6);
           else if("calendars".equals(part))base="https://www.sefaria.org/api/calendars";
           else if(part.startsWith("texts/")&&part.length()<700&&!part.substring(6).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/v3/texts/"+part.substring(6);
           else return response(404,"Not Found","{}");
@@ -60,8 +68,23 @@ public class MainActivity extends Activity {
     });
     if(state==null||web.restoreState(state)==null)web.loadUrl(BuildConfig.WEB_URL.isEmpty()?LOCAL:BuildConfig.WEB_URL);
   }
+  public class VoiceBridge {
+    @JavascriptInterface public String speak(String text,String language){
+      if(!voiceReady||voice==null)return "initializing";
+      if(text==null||text.length()>3900||language==null||language.length()>20)return "invalid";
+      Locale loc=Locale.forLanguageTag(language);
+      int availability=voice.isLanguageAvailable(loc);
+      if(availability<TextToSpeech.LANG_AVAILABLE)return "language";
+      runOnUiThread(()->{if(voice!=null&&voiceReady){
+        voice.setLanguage(loc);voice.setSpeechRate(0.92f);
+        voice.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+        voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,"together-brief");
+      }});return "ok";
+    }
+    @JavascriptInterface public void stop(){runOnUiThread(()->{if(voice!=null)voice.stop();});}
+  }
   private WebResourceResponse response(int code,String reason,String body){return new WebResourceResponse("application/json","UTF-8",code,reason,Collections.singletonMap("Cache-Control","no-store"),new ByteArrayInputStream(body.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}
   @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);web.saveState(out);}
   @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else super.onBackPressed();}
-  @Override protected void onDestroy(){if(web!=null)web.destroy();super.onDestroy();}
+  @Override protected void onDestroy(){if(voice!=null){voice.stop();voice.shutdown();voice=null;}if(web!=null){web.removeJavascriptInterface("TogetherVoice");web.destroy();}super.onDestroy();}
 }
