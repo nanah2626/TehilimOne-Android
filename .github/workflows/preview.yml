@@ -1,0 +1,52 @@
+name: Android preview APK
+on:
+  push:
+    branches: [main, internal-library-v02]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate application JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html=Path('web/index.html').read_text()
+          js=re.findall(r'<script>(.*?)</script>',html,re.S)
+          assert len(js)==1
+          Path('/tmp/tehilim.js').write_text(js[0])
+          PY
+          node --check /tmp/tehilim.js
+          node --check cloudflare/worker.js
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build independent preview APK
+        env:
+          TEHILIM_URL: ''
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Verify and package preview
+        run: |
+          mkdir -p output
+          cp app/build/outputs/apk/debug/app-debug.apk output/TEHILIM-ONE-v0.2.0-preview.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose output/*.apk
+          (cd output && sha256sum *.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TEHILIM-ONE-PREVIEW-APK
+          path: output/
+          if-no-files-found: error
