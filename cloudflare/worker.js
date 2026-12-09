@@ -8,6 +8,14 @@ async function body(req){if(!/^application\/json(?:;|$)/i.test(req.headers.get('
 export default { async fetch(req,env){
  const u=new URL(req.url),p=u.pathname;
  if(!p.startsWith('/api/'))return env.ASSETS.fetch(req);
+ if(p.startsWith('/api/library/')&&req.method==='GET'){
+   const part=p.slice('/api/library/'.length);let target;
+   if(part==='hebcal')target='https://www.hebcal.com/hebcal';
+   else if(part==='calendars')target='https://www.sefaria.org/api/calendars';
+   else if(part.startsWith('texts/')&&part.length<700&&!part.slice(6).includes('/')&&!part.includes('..'))target='https://www.sefaria.org/api/v3/texts/'+part.slice(6);
+   else return json({error:'Not found'},404);
+   try{const r=await fetch(target+u.search,{headers:{Accept:'application/json'},redirect:'error'});if(!r.ok)return json({error:'Source unavailable'},502);return new Response(r.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=900','X-Content-Type-Options':'nosniff'}});}catch{return json({error:'Source unavailable'},502);}
+ }
  if(p==='/api/health'&&req.method==='GET')return json({ok:true});
  if(req.method==='POST'&&req.headers.get('origin')&&req.headers.get('origin')!==u.origin)return json({error:'Origin denied'},403);
  if(p==='/api/groups'&&req.method==='POST'){
