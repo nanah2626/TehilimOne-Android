@@ -38,7 +38,9 @@ public class MainActivity extends Activity {
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
-          if("hebcal".equals(part))base="https://www.hebcal.com/hebcal";
+          if("offline/psalms".equals(part))return new WebResourceResponse("application/json","UTF-8",getAssets().open("api/library/offline/psalms"));
+          if(part.startsWith("versions/")&&part.length()<350&&!part.substring(9).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/texts/versions/"+part.substring(9);
+          else if("hebcal".equals(part))base="https://www.hebcal.com/hebcal";
           else if("globe".equals(part))base="https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json";
           else if(part.startsWith("index/")&&part.length()<350&&!part.substring(6).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/v2/raw/index/"+part.substring(6);
           else if("calendars".equals(part))base="https://www.sefaria.org/api/calendars";
