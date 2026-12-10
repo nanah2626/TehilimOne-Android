@@ -25,6 +25,8 @@ jobs:
           PY
           node --check /tmp/tehilim.js
           node --check cloudflare/worker.js
+      - name: Prepare offline Psalms
+        run: python3 scripts/bundle_psalms.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -42,7 +44,7 @@ jobs:
       - name: Verify and package preview
         run: |
           mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/TOGETHER-v0.4.0-preview.apk
+          cp app/build/outputs/apk/debug/app-debug.apk output/TOGETHER-v0.5.0-preview.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose output/*.apk
           (cd output && sha256sum *.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
