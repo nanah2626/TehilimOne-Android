@@ -73,7 +73,6 @@ zh:['示玛宣告上帝的独一，并呼吁全心爱上帝。','诗篇表达赞
 };
 let setup=!load('setupV2',false), chosen=load('setupV2',false)?edition:null, readingJob=null, readerGeneration=0, readingSize=load('readingSize',24);
 const editionName=()=>edition==='hashem'?'Tehilat Hachem':'Les Portes de la Délivrance';
-const picker=()=>'<div class="grid">'+[['hashem','Tehilat Hachem','תהלת ה׳'],['portes','Les Portes de la Délivrance','שערי הגאולה']].map(([id,n,h])=>'<section class="card"><div class="eyebrow">'+h+'</div><h2>'+n+'</h2>'+btn((setup?chosen===id:edition===id)?'✓ '+t('selected'):t('choose'),'chooseInternal(\''+id+'\')',(setup?chosen===id:edition===id)?'secondary':'')+'</section>').join('')+'</div>';
 function chooseInternal(id){chosen=id;edition=id;save('edition',id);render()}
 function finishSetup(){if(!chosen)return;save('setupV2',true);setup=false;page='home';render();getCalendar(year)}
 function preferences(){setup=true;chosen=edition;render()}
@@ -119,7 +118,7 @@ setup=!load('setupV3',false);chosen=setup?null:edition;
 const originalSaveSetup=finishSetup;
 finishSetup=function(){if(!chosen)return;save('setupV3',true);originalSaveSetup()};
 const nameOfRite=()=>rites.find(r=>r[0]===edition)||rites[0];
-picker=function(){return '<div class="bookchoice">'+rites.map(([id,n,he])=>'<button class="'+((setup?chosen:edition)===id?'active':'')+'" onclick="chooseInternal(\''+id+'\')"><b>'+esc(n)+'</b><small>'+esc(he)+'</small></button>').join('')+'</div>'};
+const picker=function(){return '<div class="bookchoice">'+rites.map(([id,n,he])=>'<button class="'+((setup?chosen:edition)===id?'active':'')+'" onclick="chooseInternal(\''+id+'\')"><b>'+esc(n)+'</b><small>'+esc(he)+'</small></button>').join('')+'</div>'};
 welcome=function(){return '<section class="hero"><div class="eyebrow">TOGETHER · יחד</div><h1>'+w(0)+'</h1><p>'+t('setup')+'</p></section><section class="card"><label>'+t('translation')+'</label><select class="wide" onchange="changeLanguage(this.value)">'+Object.entries(names).map(([l,n])=>'<option value="'+l+'" '+(lang===l?'selected':'')+'>'+n+'</option>').join('')+'</select><label>'+t('region')+'</label><select class="wide" onchange="region=this.value;save(\'region\',region)"><option value="on" '+(region==='on'?'selected':'')+'>'+t('israel')+'</option><option value="off" '+(region==='off'?'selected':'')+'>'+t('diaspora')+'</option></select></section><h2>'+w(7)+'</h2>'+picker()+'<p class="small">Tehillat Hashem / Les Portes de la Délivrance : '+w(23)+'</p><button class="wide" onclick="finishSetup()" '+(!chosen?'disabled':'')+'>'+t('start')+'</button>'};
 const oldChoose=chooseInternal;chooseInternal=function(id){readingJob=null;bookLeaves=[];loadedBook='';oldChoose(id)};
 const allBooks=[['Psalms','תהילים · Tehilim'],['Genesis','בראשית · Bereshit'],['Exodus','שמות · Shemot'],['Leviticus','ויקרא · Vayikra'],['Numbers','במדבר · Bamidbar'],['Deuteronomy','דברים · Devarim'],['Rashi on Genesis','רש״י · Bereshit'],['Rashi on Exodus','רש״י · Shemot'],['Rashi on Leviticus','רש״י · Vayikra'],['Rashi on Numbers','רש״י · Bamidbar'],['Rashi on Deuteronomy','רש״י · Devarim'],['Pirkei Avot','פרקי אבות'],['Tanya, Likutei Amarim','תניא'],['Mishneh Torah, Prayer and the Priestly Blessing','משנה תורה · Rambam'],['Haggadah','הגדה של פסח']];

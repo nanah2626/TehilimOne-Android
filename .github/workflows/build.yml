@@ -18,51 +18,13 @@ jobs:
           node-version: '22'
       - name: Prepare offline Psalms
         run: python3 scripts/bundle_psalms.py
-      - name: Deploy Cloudflare if credentials are configured
+      - name: Verify connected service
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          TEHILIM_URL: ${{ vars.TEHILIM_URL }}
-        shell: bash
+          TEHILIM_URL: https://tehilim-one.chalomraba.workers.dev
         run: |
           set -euo pipefail
-          URL="$TEHILIM_URL"
-          if [[ -n "$CLOUDFLARE_API_TOKEN" ]]; then
-            # Resolve the account using the existing token, without exposing credentials.
-            set +x
-            export CLOUDFLARE_ACCOUNT_ID="$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')"
-            check_account() {
-              [[ "$1" =~ ^[a-fA-F0-9]{32}$ ]] || return 1
-              curl -sS --max-time 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$1/workers/scripts" | jq -e '.success == true' >/dev/null
-            }
-            if check_account "$CLOUDFLARE_ACCOUNT_ID"; then
-              echo "Configured account confirmed by Workers API."
-            else
-              echo "Configured account invalid or inaccessible; checking accounts authorized by token."
-              ACCOUNTS=$(curl -sS --max-time 20 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" 'https://api.cloudflare.com/client/v4/accounts?per_page=50')
-              if ! jq -e '.success == true and (.result | length) == 1 and ((.result_info.total_count // 1) == 1)' >/dev/null <<< "$ACCOUNTS"; then
-                echo "::error::Cannot safely identify a unique account. Check token Account Read and Workers Scripts Edit permissions and account scope."
-                exit 1
-              fi
-              CANDIDATE=$(jq -r '.result[0].id' <<< "$ACCOUNTS")
-              if ! check_account "$CANDIDATE"; then
-                echo "::error::Token cannot access Workers on its authorized account. Check Workers Scripts Edit permission."
-                exit 1
-              fi
-              echo "::add-mask::$CANDIDATE"
-              export CLOUDFLARE_ACCOUNT_ID="$CANDIDATE"
-              echo "Account automatically resolved and verified."
-            fi
-            npx --yes wrangler@4 deploy 2>&1 | tee "$RUNNER_TEMP/deploy.log"
-            FOUND=$(grep -Eo 'https://tehilim-one\.[A-Za-z0-9-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | tail -1 || true)
-            if [[ -z "$URL" ]]; then URL="$FOUND"; fi
-            if [[ -z "$URL" ]]; then echo 'Set repository variable TEHILIM_URL to the Worker origin'; exit 1; fi
-            curl --fail --retry 5 --retry-delay 3 "$URL/api/health" | jq -e '.ok == true'
-          else
-            echo 'Cloudflare credentials absent: local APK or configured web URL only.'
-            exit 1
-          fi
-          echo "TEHILIM_URL=$URL" >> "$GITHUB_ENV"
+          curl --fail --retry 5 --retry-delay 3 "$TEHILIM_URL/api/health" | jq -e '.ok == true'
+          echo "TEHILIM_URL=$TEHILIM_URL" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -78,7 +40,7 @@ jobs:
       - name: Verify and package APK
         run: |
           mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/TOGETHER-v0.5.0-connected.apk
+          cp app/build/outputs/apk/debug/app-debug.apk output/TOGETHER-v0.5.1-connected.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose output/*.apk
           (cd output && sha256sum *.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
