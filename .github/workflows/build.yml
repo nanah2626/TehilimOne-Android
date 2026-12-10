@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Prepare offline Psalms
+        run: python3 scripts/bundle_psalms.py
       - name: Deploy Cloudflare if credentials are configured
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -76,7 +78,7 @@ jobs:
       - name: Verify and package APK
         run: |
           mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/TOGETHER-v0.4.0-connected.apk
+          cp app/build/outputs/apk/debug/app-debug.apk output/TOGETHER-v0.5.0-connected.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose output/*.apk
           (cd output && sha256sum *.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
