@@ -1,5 +1,8 @@
 import json, re, urllib.request, urllib.parse, pathlib, html, concurrent.futures
 from html.parser import HTMLParser
+from bundle_siddur import bundle_siddur
+
+bundle_siddur()
 
 OUT=pathlib.Path("web/api/library/offline/psalms")
 OUT.parent.mkdir(parents=True,exist_ok=True)

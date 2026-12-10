@@ -35,11 +35,14 @@ public class MainActivity extends Activity {
         if(!"GET".equals(r.getMethod()))return response(405,"Method Not Allowed","{}");
         try {
           if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
+          if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
+          if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
           if("offline/psalms".equals(part))return new WebResourceResponse("application/json","UTF-8",getAssets().open("api/library/offline/psalms"));
           if(part.startsWith("versions/")&&part.length()<350&&!part.substring(9).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/texts/versions/"+part.substring(9);
+          else if("zmanim".equals(part))base="https://www.hebcal.com/zmanim";
           else if("hebcal".equals(part))base="https://www.hebcal.com/hebcal";
           else if("globe".equals(part))base="https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json";
           else if(part.startsWith("index/")&&part.length()<350&&!part.substring(6).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/v2/raw/index/"+part.substring(6);
@@ -62,6 +65,10 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
+        if ("https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
+          try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
+          return true;
+        }
         if("https".equals(uri.getScheme())&&!BuildConfig.WEB_URL.isEmpty()&&uri.getHost()!=null&&uri.getHost().equals(Uri.parse(BuildConfig.WEB_URL).getHost()))return false;
         if("https".equals(uri.getScheme())&&"appassets.androidplatform.net".equals(uri.getHost())&&"/index.html".equals(uri.getPath()))return false;
         return true;

@@ -12,6 +12,7 @@ export default { async fetch(req,env){
    const part=p.slice('/api/library/'.length);let target;
    if(part==='offline/psalms')return env.ASSETS.fetch(req);
    if(part.startsWith('versions/')&&part.length<350&&!part.slice(9).includes('/')&&!part.includes('..'))target='https://www.sefaria.org/api/texts/versions/'+part.slice(9);
+   else if(part==='zmanim')target='https://www.hebcal.com/zmanim';
    else if(part==='hebcal')target='https://www.hebcal.com/hebcal';
    else if(part==='globe')target='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json';
    else if(part.startsWith('index/')&&part.length<350&&!part.slice(6).includes('/')&&!part.includes('..'))target='https://www.sefaria.org/api/v2/raw/index/'+part.slice(6);
