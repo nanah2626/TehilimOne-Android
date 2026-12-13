@@ -3,6 +3,12 @@ from html.parser import HTMLParser
 
 OUT=pathlib.Path("web/api/library/offline/psalms")
 OUT.parent.mkdir(parents=True,exist_ok=True)
+calendar={"times":{},"items":[]}
+for year in range(2026,2029):
+    data=json.loads(pathlib.Path(f"cloudflare/netanya-{year}.json").read_text())
+    calendar["times"].update(data["times"])
+    calendar["items"].extend(data["items"])
+pathlib.Path("web/api/library/netanya").write_text(json.dumps(calendar),encoding="utf8")
 def get(url):
     req=urllib.request.Request(url,headers={"Accept":"application/json","User-Agent":"Together/0.5.0 (text library build)"})
     with urllib.request.urlopen(req,timeout=12) as r:
@@ -38,7 +44,7 @@ except Exception as e:
         chapters=[r[0] for r in rows]; credit=rows[0][1]
         if len(set(r[1] for r in rows))!=1 or not validate(chapters):raise ValueError("Incomplete or mixed edition")
     except Exception as e:
-        print("::warning::Offline corpus unavailable: "+type(e).__name__+"; runtime text retrieval remains enabled")
-        raise SystemExit(0)
+        print("::warning::Offline corpus unavailable: "+type(e).__name__+"; cannot ship an incomplete reader")
+        raise SystemExit(1)
 OUT.write_text(json.dumps({"chapters":chapters,"credit":credit},ensure_ascii=False),encoding="utf-8")
 print("Validated 150 chapters, including 176 verses in Psalm 119.")

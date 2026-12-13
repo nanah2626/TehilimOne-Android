@@ -40,8 +40,10 @@ public class MainActivity extends Activity {
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
+          if("netanya".equals(part))return new WebResourceResponse("application/json","UTF-8",getAssets().open("api/library/netanya"));
           if("offline/psalms".equals(part))return new WebResourceResponse("application/json","UTF-8",getAssets().open("api/library/offline/psalms"));
-          if(part.startsWith("versions/")&&part.length()<350&&!part.substring(9).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/texts/versions/"+part.substring(9);
+          if("cities".equals(part))base="https://geocoding-api.open-meteo.com/v1/search";
+          else if(part.startsWith("versions/")&&part.length()<350&&!part.substring(9).contains("/")&&!part.contains(".."))base="https://www.sefaria.org/api/texts/versions/"+part.substring(9);
           else if("zmanim".equals(part))base="https://www.hebcal.com/zmanim";
           else if("hebcal".equals(part))base="https://www.hebcal.com/hebcal";
           else if("globe".equals(part))base="https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json";
@@ -65,7 +67,7 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
-        if ("https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
+        if (("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
           try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
           return true;
         }
@@ -75,7 +77,7 @@ public class MainActivity extends Activity {
       }
       @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()&&!fallback){fallback=true;v.loadUrl(LOCAL);}}
     });
-    if(state==null||web.restoreState(state)==null)web.loadUrl(BuildConfig.WEB_URL.isEmpty()?LOCAL:BuildConfig.WEB_URL);
+    if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
   }
   public class VoiceBridge {
     @JavascriptInterface public String speak(String text,String language){
