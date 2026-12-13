@@ -135,7 +135,13 @@ async function refresh(){
  const geo={latitude,longitude,tzid,cfg:'json'},cache='cal6'+JSON.stringify(city)+civil
  const saved=load(cache,{})
  const computed=localSchedule(civil,city)
- times=saved.times||computed.times;events=saved.events||computed.items;pending=true;update()
+ // Never let an empty response cached by an older client override local times.
+ times=computed.times;events=computed.items
+ if(civil<'2020-01-01'||civil>='2040-11-01'){
+  if(saved.times?.sunset)times=saved.times
+  if(saved.events?.some(e=>e.category==='candles')&&saved.events.some(e=>e.category==='havdalah'))events=saved.events
+ }
+ pending=true;update()
  try{
  dates=dates||await asset('dates')
  if(id!==token)return
