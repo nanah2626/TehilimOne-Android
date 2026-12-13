@@ -23,6 +23,11 @@ public class MainActivity extends Activity {
     getWindow().setNavigationBarColor(Color.rgb(16,43,72));
     web=new WebView(this); setContentView(web);
     voice=new TextToSpeech(this,status->{voiceReady=status==TextToSpeech.SUCCESS;});
+    voice.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener(){
+      public void onStart(String id){}
+      public void onDone(String id){notifyAudio(id,true);}
+      public void onError(String id){notifyAudio(id,false);}
+    });
     web.addJavascriptInterface(new VoiceBridge(),"TogetherVoice");
     if(android.os.Build.VERSION.SDK_INT>=35) web.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});
     WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);s.setJavaScriptCanOpenWindowsAutomatically(false);
@@ -37,7 +42,19 @@ public class MainActivity extends Activity {
           if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
-          if("/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
+          if("/lessons.json".equals(p)){
+            HttpURLConnection h=(HttpURLConnection)new URL("https://tehilim-one.chalomraba.workers.dev/lessons.json").openConnection();
+            h.setConnectTimeout(4000);h.setReadTimeout(6000);h.setInstanceFollowRedirects(false);h.setUseCaches(false);
+            try{
+              if(h.getResponseCode()==200)try(InputStream in=h.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
+                byte[] b=new byte[8192];int n;
+                while((n=in.read(b))!=-1){if(out.size()+n>4000000)throw new IOException();out.write(b,0,n);}
+                return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(out.toByteArray()));
+              }
+            }finally{h.disconnect();}
+            return response(503,"Unavailable","{}");
+          }
+          if("/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
@@ -80,18 +97,46 @@ public class MainActivity extends Activity {
     });
     if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
   }
+  private void notifyAudio(String id, boolean ok){
+    if(id==null||!id.matches("[0-9]+"))return;
+    runOnUiThread(()->{if(web!=null)web.evaluateJavascript("window.voiceDone && window.voiceDone("+id+","+ok+")",null);});
+  }
+  private List<android.speech.tts.Voice> voices(String lang){
+    List<android.speech.tts.Voice> available=new ArrayList<>();
+    if(!voiceReady||voice==null)return available;
+    Set<android.speech.tts.Voice> all=voice.getVoices();
+    if(all!=null)for(android.speech.tts.Voice v:all){
+      if(v.getLocale().getLanguage().equals(Locale.forLanguageTag(lang).getLanguage())
+          && !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) available.add(v);
+    }
+    available.sort(Comparator.comparingInt((android.speech.tts.Voice v)->v.getQuality()
+      +(v.getLocale().getCountry().equals(Locale.forLanguageTag(lang).getCountry())?100:0)
+      +(v.isNetworkConnectionRequired()?0:250)).reversed().thenComparing(android.speech.tts.Voice::getName));
+    return available;
+  }
   public class VoiceBridge {
-    @JavascriptInterface public String speak(String text,String language){
-      if(!voiceReady||voice==null)return "initializing";
-      if(text==null||text.length()>3900||language==null||language.length()>20)return "invalid";
-      Locale loc=Locale.forLanguageTag(language);
-      int availability=voice.isLanguageAvailable(loc);
-      if(availability<TextToSpeech.LANG_AVAILABLE)return "language";
-      runOnUiThread(()->{if(voice!=null&&voiceReady){
-        voice.setLanguage(loc);voice.setSpeechRate(0.92f);
-        voice.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-        voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,"together-brief");
-      }});return "ok";
+    @JavascriptInterface public String list(String lang){
+      org.json.JSONArray a=new org.json.JSONArray();
+      try{for(android.speech.tts.Voice v:voices(lang))a.put(new org.json.JSONArray().put(v.getName()).put(v.isNetworkConnectionRequired()));}catch(Exception ignored){}
+      return a.toString();
+    }
+    @JavascriptInterface public void play(String text,String language,String name,float rate,String id){
+      runOnUiThread(()->{
+        if(!voiceReady||voice==null||text==null||text.length()>3900){notifyAudio(id,false);return;}
+        try{
+          Locale loc=Locale.forLanguageTag(language);
+          if(voice.setLanguage(loc)<TextToSpeech.LANG_AVAILABLE){notifyAudio(id,false);return;}
+          List<android.speech.tts.Voice> options=voices(language);
+          if(!options.isEmpty()){
+            android.speech.tts.Voice best=options.get(0);
+            for(android.speech.tts.Voice v:options)if(v.getName().equals(name))best=v;
+            voice.setVoice(best);
+          }
+          voice.setSpeechRate(Math.max(.65f,Math.min(1.3f,rate)));
+          voice.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+          if(voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,id)==TextToSpeech.ERROR)notifyAudio(id,false);
+        }catch(Exception e){notifyAudio(id,false);}
+      });
     }
     @JavascriptInterface public void stop(){runOnUiThread(()->{if(voice!=null)voice.stop();});}
   }

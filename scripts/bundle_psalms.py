@@ -96,4 +96,4 @@ try:
     pathlib.Path("web/fr.json").write_text(json.dumps(fr,ensure_ascii=False),encoding="utf-8")
     print("French corpus validated",flush=True)
 except Exception as err:
-    print('French unavailable',repr(err),flush=True)
+    raise RuntimeError('French Psalms unavailable') from err

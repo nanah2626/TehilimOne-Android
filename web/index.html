@@ -2,6 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#132639;background:#faf6ec;font:16px/1.5 system-ui,sans-serif}body.sky{color:white;background:radial-gradient(ellipse 51% 68% at 135% 53%,#081526 80%,#184067 91%,#77d6ff 96%,#296292 97%,transparent 100%),radial-gradient(1px 1px at 37px 22px,#fff9,transparent) 0 0/113px 89px,radial-gradient(1px 1px at 5px 8px,#93ceff,transparent) 0 0/83px 123px,linear-gradient(145deg,#071122,#102a43 65%,#040b18) fixed;min-height:100vh}
 main{margin:auto;max-width:660px;padding:14px;text-align:center}button,select,input,a{font:inherit;color:inherit;border:1px solid #879db561;background:#7aa1c618;min-height:46px;border-radius:14px;padding:9px 13px;cursor:pointer;text-decoration:none}button:active,a:active{background:#ac813f55}a{display:block;margin:10px 0}h1,h2{font: bold 26px Georgia,serif;margin:16px 0 6px}.sky h1{color:#ffe8ad;font-size:clamp(30px,9vw,46px)}.sky h2{font-size:29px;margin:4px}.sky input{color-scheme:dark}small{display:block;font-size:13px;opacity:.85}section:not(:empty),details{background:#809ebe14;padding:13px;border:1px solid #9ec5ea42;border-radius:20px;margin:12px 0}.sky section{background:#0c2036db}.gold{color:#ffe2a4}.row,.book-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.row>*{flex:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid>*{margin:0;text-align:left;background:#102941ed;padding:13px;font-weight:600}.grid small{font-weight:400;color:#b5d6ee}.grid b{display:block;color:#f4d496;font:25px Georgia;margin-bottom:5px}.grid :first-child{grid-column:span 2}.grid :first-child b{float:right}.scan{width:100%;display:block;margin:10px auto}.card{padding:0!important}summary{cursor:pointer}.read{font:var(--size,28px)/1.85 serif;text-align:right;background:white;padding:14px;border-radius:12px}.read span{font:14px system-ui;color:#80642b}header{position:sticky;top:0;background:#faf6ec;padding:6px 0;z-index:1}input{max-width:100%}#results button{display:block;width:100%;margin:6px 0}.bar{display:flex;justify-content:space-between;gap:4px;align-items:center}.bar button{font-size:22px}.bar input{min-width:0;width:156px;padding:5px}footer{margin:22px 0;overflow-wrap:anywhere}p{margin:8px 0}.sky .date{color:#a3dbff;margin:16px 0 0}.sky summary{color:#c7e7ff}
+.player{background:#fffaf1!important;border:1px solid #d3bf96!important}.player .row:first-child button{background:#113858;color:white}.player .row{margin:5px 0}.player select{display:block;width:100%;margin:5px 0}.player details{padding:7px}.player input{vertical-align:middle}.player button:disabled{opacity:.45}.spoken{background:#ffe39e;border-radius:5px}article{text-align:left;line-height:1.8;font-size:20px;margin:18px 4px}header{flex-wrap:nowrap!important}header button{padding:7px 10px}.read .tr{display:block;font:18px/1.6 system-ui;text-align:left;margin:6px 0 18px;color:#29435d}body.playing{padding-bottom:100px}body.playing .transport{position:fixed;bottom:0;left:0;right:0;background:#fcf6e9;z-index:5;padding:4px 14px 10px;border-top:1px solid #ccb383}body.playing .transport .row{max-width:550px;margin:auto}body.playing .transport small{margin-top:4px}
 </style><body class="sky"><main id="app"></main><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}
@@ -192,11 +193,111 @@ function home(){
  <div class="grid"><button onclick="go('book')"><b>סידור</b>Sidour ‘Habad<small>Cha’harit · Min’ha · Arvit</small></button>
  <button onclick="go('daily')"><b>תהילים</b>Téhilim du jour<small>${daily(key).label}</small></button>
  <button onclick="go('all')"><b>ספר תהילים</b>Livre des Téhilim<small>150 chapitres</small></button>
- <a href="${study('torahreading')}"><b>חומש</b>‘Houmach du jour<small>Avec Rachi ↗</small></a>
+ <button onclick="go('torahreading')"><b>חומש</b>‘Houmach du jour<small>▶ Explication et Rachi</small></button>
+ <button onclick="go('tanya')"><b>תניא</b>Tanya<small>▶ Explication du jour</small></button></div>
  <a href="${study('tanya')}"><b>תניא</b>Tanya<small>Étude du jour ↗</small></a></div>
  <footer><small>Tehilim One · Études sur FR.Chabad.org<br>Calendrier · Hebcal.com (CC BY 4.0)</small></footer>`
 }
-function go(p){page=p;if(p==='home'&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
+let lessons={...{"2026-12-13":{"torahreading":{"ref":"Vayigach · Béréchit 44, 18–30","text":"Pourquoi Juda raconte-t-il à nouveau ce que Joseph sait déjà ? Il reprend leur conversation depuis le début, mais cette fois nous entendons surtout la voix de leur père. Pour le gouverneur, Benjamin est un suspect. Pour Jacob, c’est un fils auquel il est profondément attaché. Juda invite le gouverneur à regarder au-delà du dossier. Avant de demander une faveur, il rend visible celui qui souffrira de la décision, et qui ne peut pas venir parler lui-même. À qui pourrions-nous aujourd’hui prêter notre voix ?"},"tanya":{"ref":"Likoutei Amarim · fin du chapitre 4","text":"Pourquoi le Tanya donne-t-il tant de valeur à une seule bonne action ? Il distingue la joie que procure la perception du divin et la proximité que permet une mitsva. Il prend l’image d’une étreinte. Même lorsque le roi porte plusieurs vêtements, celui qui l’enlace tient bien le roi. Les gestes matériels peuvent sembler ordinaires. Pourtant, à travers eux, nous rejoignons la volonté de Dieu. Pensons à un geste aussi simple que donner de quoi manger. Sa valeur ne dépend pas de l’émotion spirituelle que nous ressentons."}},"2026-12-14":{"torahreading":{"ref":"Vayigach · Béréchit 44, 31 – 45, 7","text":"Écoute le changement chez Juda. Des années auparavant, il avait proposé de vendre Joseph. Aujourd’hui, face au risque de perdre Benjamin, il propose de rester lui-même esclave pour que son frère puisse rentrer. C’est alors que Joseph demande à tous les témoins de sortir et révèle son identité. Rachi explique qu’il veut épargner à ses frères la honte d’être reconnus devant les Égyptiens. Deux gestes se répondent. Juda protège son frère en prenant sa place. Joseph protège ses frères en préservant leur dignité. Comment pourrions-nous, nous aussi, réparer une faute par un geste différent ?"},"tanya":{"ref":"Likoutei Amarim · chapitre 5","text":"Que se passe-t-il quand tu comprends vraiment une idée de Torah ? Imagine deux personnes qui se disputent la propriété d’un objet. Tu étudies leur cas, tu saisis la logique du jugement et tu peux enfin l’expliquer avec tes mots. Le Tanya décrit un double mouvement. Ton esprit accueille cette sagesse, et pendant que tu réfléchis, elle occupe tout ton esprit. Voilà pourquoi la Torah est comparée à une nourriture. Ce qui était extérieur devient une part de toi. Après ton étude, essaie de reformuler une seule idée sans regarder le livre."}},"2026-12-15":{"torahreading":{"ref":"Vayigach · Béréchit 45, 8–27","text":"Jacob apprend que Joseph est vivant. Il entend les paroles de ses fils, mais il n’arrive pas à les croire. Puis il voit les chariots envoyés par Joseph, et son esprit reprend vie. Rachi relie ces chariots au dernier sujet de Torah étudié ensemble, la loi de la génisse dont on brise la nuque. En hébreu, les mots se ressemblent. Ce signe fait revenir un souvenir partagé. Jacob retrouve soudain son fils dans cette conversation interrompue. Quel souvenir précis pourrait aujourd’hui renouer un lien avec quelqu’un que nous aimons ?"},"tanya":{"ref":"Likoutei Amarim · début du chapitre 6","text":"Le Tanya décrit les forces de l’âme animale. Elle aussi possède une intelligence et des émotions. Regarde comment cela fonctionne quand une remarque nous blesse. Une émotion apparaît, puis notre intelligence se met parfois à chercher toutes les bonnes raisons de rendre la pareille. Le raisonnement peut donc être très habile tout en servant une impulsion. Pour observer ce mécanisme, demandons-nous, avant de répondre, quelle émotion est en train de choisir mes arguments ? Cette petite pause nous laisse déjà davantage de liberté."}},"2026-12-16":{"torahreading":{"ref":"Vayigach · Béréchit 45, 28 – 46, 7","text":"Jacob veut revoir Joseph. Pourtant, sur le chemin de l’Égypte, il s’arrête à Beer Chéva. Il y offre des sacrifices et Dieu l’appelle dans une vision nocturne. Pourquoi cette inquiétude au moment d’une si grande joie ? Retrouver son fils signifie aussi quitter la terre promise et engager toute sa famille dans un avenir inconnu. La réponse divine porte sur le voyage lui-même. Dieu accompagnera Jacob dans la descente. Ce passage permet de reconnaître ensemble la joie d’avancer et la peur de quitter ce qui nous est familier."},"tanya":{"ref":"Likoutei Amarim · milieu du chapitre 6","text":"Le Tanya emploie une expression araméenne, sitra a’hra, qui signifie l’autre côté. Pour la comprendre, il commence par définir la sainteté. Elle apparaît là où l’être humain laisse une place à la présence divine. Prenons une conversation. Je peux écouter en préparant uniquement ma prochaine réplique. Je peux aussi suspendre un instant mon besoin d’avoir raison et chercher ce que l’autre essaie de dire. Cette seconde attitude donne une idée du bitoul, la capacité de desserrer l’emprise du moi pour faire place à plus grand que soi."}},"2026-12-17":{"torahreading":{"ref":"Vayigach · Béréchit 46, 8–27","text":"La Torah prend le temps de nommer les membres de la famille de Jacob qui descendent en Égypte. Pourquoi cette longue liste au milieu du récit ? En suivant les noms, on entend plusieurs générations se mettre en route. On découvre aussi des absences, des enfants déjà disparus, et Joseph et ses fils qui se trouvent déjà sur place. Le total de soixante-dix réunit tous ces parcours en une famille. Essayons une lecture plus lente. À chaque nom, imaginons une personne qui emporte ses souvenirs et ses espoirs dans un pays nouveau."},"tanya":{"ref":"Likoutei Amarim · fin du chapitre 6","text":"Une écorce peut cacher le fruit qu’elle entoure. Le Tanya emploie le mot klipa, écorce, pour parler de ce qui dissimule la source divine de la vie. Nous voyons un objet, ses qualités et son usage. Nous pouvons oublier entièrement ce qui lui donne d’exister. À la fin du chapitre, le texte distingue plusieurs degrés de dissimulation, et prépare ainsi le chapitre suivant. Pour aujourd’hui, retenons cette question. Dans un moment tout simple de la journée, à quelle source de vie puis-je redevenir attentif ?"}},"2026-12-18":{"torahreading":{"ref":"Vayigach · Béréchit 46, 28 – 47, 10","text":"Avant d’arriver en Égypte, Jacob envoie Juda en avant, vers la région de Gochen. Que faut-il préparer en premier pour une famille qui déménage ? Rachi rapporte une lecture selon laquelle Juda devait établir une maison d’étude, un lieu où l’on apprendrait la Torah. La famille a besoin de nourriture et d’un toit. Elle a aussi besoin d’un endroit où transmettre ce qui la fait vivre. Même sans déménager, nous pouvons poser la même question pour notre semaine. Quel moment précis allons-nous réserver à la transmission ?"},"tanya":{"ref":"Likoutei Amarim · début du chapitre 7","text":"Le Tanya introduit la klipat noga, une écorce où subsiste de la lumière. Elle désigne notamment le domaine des choses permises dont la direction dépend de notre usage. Prenons un repas. L’énergie que j’en reçois peut servir à étudier, à prendre soin d’un proche ou à accueillir un invité. L’intention prend corps dans ce que je fais ensuite de mes forces. Avant une activité ordinaire, essayons de nous demander à quelle bonne action elle va nous aider à donner vie."}},"2026-12-19":{"torahreading":{"ref":"Vayigach · Béréchit 47, 11–27","text":"Dans cette lecture, la famine s’aggrave. Les Égyptiens épuisent leurs ressources et se tournent vers Joseph. À la fin, Joseph leur remet des semences et fixe la part de la récolte qui reviendra au pharaon. Arrêtons-nous sur les semences. La nourriture répond au besoin immédiat. Les semences donnent la possibilité de préparer la récolte suivante. Le récit montre aussi combien la dépendance envers le pouvoir s’est accrue. Lorsque nous aidons quelqu’un, comment répondre à son urgence tout en préservant sa capacité à choisir demain ?"},"tanya":{"ref":"Likoutei Amarim · milieu du chapitre 7","text":"Le Tanya examine un cas délicat. Une chose peut être permise et pourtant nous entraîner quand le plaisir devient le seul guide. Le texte évoque ensuite la possibilité de revenir vers Dieu et de réorienter les forces reçues. Prenons un exemple quotidien. Après un long moment passé à rechercher notre confort, il nous reste la possibilité de nous lever et de consacrer notre énergie à quelqu’un. Le retour commence par une décision très concrète. Que vais-je faire maintenant de la force dont je dispose ?"}}},...load('lessons7',{})},frText,serial=0,queue=[],pos=0,mode='',paused=false,utterance,rate=load('rate7',.9)
+const native=window.TogetherVoice,synth=window.speechSynthesis
+const message=s=>{if($('status'))$('status').textContent=s}
+function voices(lang){
+ try{
+ if(native)return JSON.parse(native.list(lang))
+ return (synth?.getVoices()||[]).filter(v=>lang==='fr-FR'?/^fr/i.test(v.lang):/^(he|iw)/i.test(v.lang)).sort((a,b)=>Number(b.lang===lang)-Number(a.lang===lang)).map(v=>[v.name,!v.localService])
+ }catch{return []}
+}
+function voiceOptions(lang){
+ const preferred=load(lang,''),list=voices(lang)
+ return '<option value="">Automatique</option>'+list.map(([name,online])=>'<option value="'+esc(name)+'" '+(name===preferred?'selected':'')+'>'+esc(name)+(online?' · Internet':'')+'</option>').join('')
+}
+function player(book){
+ const languages=book?['he-IL','fr-FR']:['fr-FR']
+ return `<section class="player"><div class="row">
+ ${book?'<button onclick="startAudio(0)">▶ עברית</button>':''}
+ <button onclick="startAudio(1)">▶ ${book?'Français':'Écouter l’explication'}</button>
+ ${book?'<button onclick="startAudio(2)">▶ Hébreu puis français</button>':''}</div>
+ <div class="transport"><div class="row"><button id="pause" disabled onclick="toggleAudio()">Pause</button><button onclick="stopAudio()">Arrêter</button></div>
+ <small id="status" role="status">Lecture vocale · ${book?'verset par verset':'en français'}</small></div>
+ <details ontoggle="if(this.open)refreshVoices()"><summary>Voix et vitesse</summary>
+ ${languages.map(l=>'<label>'+ (l==='fr-FR'?'Français':'Hébreu')+'<select data-lang="'+l+'" onchange="save(this.dataset.lang,this.value)">'+voiceOptions(l)+'</select></label>').join('')}
+ <label>Vitesse <input type="range" min=".7" max="1.25" step=".05" value="${rate}" oninput="rate=+this.value;save('rate7',rate);this.nextElementSibling.textContent=rate+' ×'"><output>${rate} ×</output></label>
+ <small>La voix automatique privilégie les voix locales sur Android. Si une langue manque, installe sa voix dans les paramètres de synthèse vocale.</small></details></section>`
+}
+function refreshVoices(){document.querySelectorAll('[data-lang]').forEach(el=>el.innerHTML=voiceOptions(el.dataset.lang))}
+if(synth)synth.onvoiceschanged=refreshVoices
+function stopSound(){serial++;if(native)native.stop();else synth?.cancel();utterance=null}
+function stopAudio(label='Lecture arrêtée'){
+ document.body.classList.remove('playing');stopSound();queue=[];pos=0;paused=false
+ if($('pause')){$('pause').disabled=true;$('pause').textContent='Pause'}
+ document.querySelector('.spoken')?.classList.remove('spoken');message(label)
+}
+function toggleAudio(){
+ if(!queue.length)return
+ paused=!paused;$('pause').textContent=paused?'Reprendre':'Pause'
+ if(paused){stopSound();message('En pause · '+queue[pos].label)}else playNext()
+}
+window.voiceDone=(id,ok)=>{
+ if(id!==serial||paused||!queue.length)return
+ if(!ok){stopAudio('Voix '+(queue[pos].lang==='he-IL'?'hébraïque':'française')+' indisponible. Choisis une autre voix ou installe la langue sur ton appareil.');return}
+ pos++;playNext()
+}
+function playNext(){
+ if(pos>=queue.length){stopAudio('Lecture terminée');return}
+ const {lang,text,label,anchor}=queue[pos],id=++serial,name=load(lang,'')
+ message(label+' · '+(pos+1)+' / '+queue.length)
+ document.querySelector('.spoken')?.classList.remove('spoken')
+ const el=$(anchor);if(el){el.classList.add('spoken');const box=el.getBoundingClientRect();if(box.bottom>innerHeight||box.top<80)el.scrollIntoView({block:'center',behavior:'smooth'})}
+ try{
+ if(native){native.play(text,lang,name,rate,String(id));return}
+ if(!synth)throw Error()
+ const u=utterance=new SpeechSynthesisUtterance(text)
+ u.lang=lang;u.rate=rate
+ const chosen=synth.getVoices().find(v=>v.name===(name||voices(lang)[0]?.[0]))
+ if(chosen)u.voice=chosen
+ u.onend=()=>window.voiceDone(id,true);u.onerror=()=>window.voiceDone(id,false)
+ synth.speak(u)
+ }catch{window.voiceDone(id,false)}
+}
+function psRange(){return page==='all'?{a:chapter,end:chapter,first:0}:daily(key)}
+const lesson=()=>lessons[key]?.[page==='torahreading'&&city[4]==='IL'&&lessons[key]?.torahreadingIL?'torahreadingIL':page]
+function startAudio(which){
+ stopAudio('Préparation…')
+ const item=lesson()
+ if(item){
+ item.text.split(/(?<=[.!?])\s+/).forEach((text,i)=>queue.push({text,lang:'fr-FR',label:'Phrase '+(i+1),anchor:'sentence'+i}))
+ }else if(psalms&&['daily','all'].includes(page)){
+ const r=psRange()
+ if(which!==0&&!frText){message('Traduction en cours de chargement. Réessaie dans un instant.');return}
+ for(let n=r.a;n<=r.end;n++){
+ const verses=psalms.chapters[n-1]
+ for(let i=r.first;i<(r.last||verses.length);i++){
+ const label='Téhilim '+n+' · verset '+(i+1),anchor='v'+n+'_'+i
+ if(which!==1)queue.push({text:verses[i].replace(/[\u0591-\u05af\u05bd\u05c0\u05c4\u05c5]/g,'').replace(/־/g,' ').replace(/׃/g,'.').replace(/י[\u05b0-\u05bc\u05c1\u05c2]*ה[\u05b0-\u05bc]*ו[\u05b0-\u05bc]*ה/g,'הַשֵּׁם'),lang:'he-IL',label,anchor})
+ if(which!==0)queue.push({text:frText[n-1][i],lang:'fr-FR',label,anchor})
+ }
+ }
+ }
+ if(queue.length){document.body.classList.add('playing');$('pause').disabled=false;playNext()}
+}
+function studyView(){
+ const item=lesson(),name=page==='tanya'?'Tanya':'‘Houmach avec Rachi'
+ return '<h1>'+name+'</h1><p>'+fmt(key,{dateStyle:'full'})+'</p>'+
+ (item?'<b>'+esc(item.ref)+'</b>'+player(false)+'<article>'+item.text.split(/(?<=[.!?])\s+/).map((s,i)=>'<span id="sentence'+i+'">'+esc(s)+'</span>').join(' ')+'</article><small>Explication pédagogique rédigée avec l’IA · à confronter au texte source.</small>':'<p id="missing">Explication indisponible pour cette date.</p>'+btn('Actualiser','syncLessons()'))+
+ '<a href="'+study(page)+'">Lire le texte sur FR.Chabad.org ↗</a>'
+}
+async function syncLessons(){
+ try{
+ const r=await fetch('/lessons.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error()
+ const data=await r.json()
+ for(const [d,row] of Object.entries(data))if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&['tanya','torahreading'].every(k=>typeof row[k]?.text==='string'&&typeof row[k]?.ref==='string'))lessons[d]=row
+ save('lessons7',lessons)
+ if($('missing')&&lesson())render()
+ }catch{if($('missing'))$('missing').textContent='Connexion indisponible. Seules les études enregistrées sont accessibles.'}
+}
+
+function go(p){stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(p==='home'&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
 window.togetherBack=()=>{if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}
 function zoom(delta){size=Math.max(20,Math.min(48,size+delta));save('size6',size);document.body.style.setProperty('--size',size+'px')}
 function read(){
@@ -205,10 +306,10 @@ function read(){
  let html=''
  for(let n=r.a;n<=r.end;n++){
  const verses=psalms.chapters[n-1].slice(r.first,r.last)
- html+='<h2>Téhilim '+n+'</h2><div class="read" dir="rtl" lang="he">'+verses.map((v,i)=>'<span>'+ (i+1+r.first)+'</span> '+esc(v)).join(' ')+'</div>'
+ html+='<h2>Téhilim '+n+'</h2><div class="read" dir="rtl" lang="he">'+verses.map((v,i)=>'<bdi id="v'+n+'_'+(i+r.first)+'"><span>'+ (i+1+r.first)+'</span> '+esc(v)+(frText&&load('showFR',true)?'<bdi dir="ltr" lang="fr" class="tr">'+esc(frText[n-1][i+r.first])+'</bdi>':'')+'</bdi>').join(' ')+'</div>'
  }
  const nav='<div class="row">'+btn('‹','move(-1)')+'<select aria-label="Chapitre" onchange="chapter=+this.value;go(page)">'+Array.from({length:150},(_,i)=>'<option '+(i+1===chapter?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select>'+btn('›','move(1)')+'</div>'
- return (all?nav:'<p>'+fmt(key,{calendar:'hebrew',day:'numeric',month:'long'})+' · '+r.label+'</p>')+html+(all?nav:'')+'<footer><small>'+esc(psalms.credit)+'</small></footer>'
+ return player(true)+(frText?'<label><input type="checkbox" style="vertical-align:middle" '+(load('showFR',true)?'checked':'')+' onchange="stopAudio();save(\'showFR\',this.checked);render()"> Afficher la traduction française</label>':'<p>Traduction indisponible</p>')+(all?nav:'<p>'+fmt(key,{calendar:'hebrew',day:'numeric',month:'long'})+' · '+r.label+'</p>')+html+(all?nav:'')+'<footer><small>'+esc(psalms.credit)+'<br>Bible du Rabbinat 1899 · Sefaria · Domaine public'+'</small></footer>'
 }
 function move(d){chapter=Math.max(1,Math.min(150,chapter+d));go(page)}
 function render(){
@@ -216,10 +317,11 @@ function render(){
  const reader=['daily','all'].includes(page)
  const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
  if(page==='city')choices=defaults
- $('app').innerHTML=page==='home'?home():head+(page==='book'?openSiddur():reader?read():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
- if(reader&&!psalms)api('offline/psalms').then(data=>{if(data.chapters?.length!==150)throw Error();psalms=data;if(['daily','all'].includes(page))render()}).catch(()=>{if(['daily','all'].includes(page))$('app').innerHTML=head+'Livre indisponible. '+btn('Réessayer','render()')})
+ $('app').innerHTML=page==='home'?home():head+(page==='book'?openSiddur():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ if(reader&&!psalms)Promise.all([api('offline/psalms'),asset('fr').catch(()=>null)]).then(([data,fr])=>{frText=fr;return data}).then(data=>{if(data.chapters?.length!==150)throw Error();psalms=data;if(['daily','all'].includes(page))render()}).catch(()=>{if(['daily','all'].includes(page))$('app').innerHTML=head+'Livre indisponible. '+btn('Réessayer','render()')})
 }
-zoom(0);refresh()
+window.addEventListener('pagehide',()=>stopAudio())
+zoom(0);refresh();syncLessons()
 function tick(){if(!manual&&page==='home'&&(civil!==today()||key!==effective()))refresh()}
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 </script></body></html>
