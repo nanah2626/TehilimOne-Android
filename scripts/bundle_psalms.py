@@ -64,3 +64,36 @@ pathlib.Path('web/places.json').write_text(json.dumps(rows,ensure_ascii=False,se
 print('Bundled cities:',len(rows),flush=True)
 subprocess.run(['npm','install','--prefix','scripts','--no-save','--ignore-scripts','--no-audit','--no-fund','@hebcal/core@5'],check=True)
 subprocess.run(['node','scripts/dates.mjs'],check=True)
+
+def french_psalms():
+    name="Bible du Rabbinat 1899 [fr]"
+    def validate_fr(raw):
+        rows=[[clean(v) for v in c] for c in raw]
+        if len(rows)!=150 or len(rows[118])!=176:
+            raise ValueError("Incorrect French chapter count "+str(len(rows)))
+        gaps=[(i+1,j+1) for i,c in enumerate(rows) for j,v in enumerate(c) if not v]
+        mismatches=[(i+1,len(a),len(b)) for i,(a,b) in enumerate(zip(chapters,rows)) if len(a)!=len(b)]
+        print("French gaps",gaps[:20],"different lengths",mismatches[:20],flush=True)
+        if gaps or mismatches: raise ValueError("Missing verses")
+        return rows
+    for directory in ['English','French']:
+        try:
+            d=get(base.replace('Hebrew/',directory+'/')+urllib.parse.quote(name+'.json'))
+            print('French metadata',d.get('versionTitle'),d.get('license'),flush=True)
+            if d.get("versionTitle")==name and allowed(d.get("license")):
+                return validate_fr(d["text"])
+        except Exception as err: print("French",directory,str(err),flush=True)
+    def one_fr(i):
+        q=urllib.parse.urlencode({"version":"french|"+name,"return_format":"text_only","fill_in_missing_segments":"0"})
+        d=get("https://www.sefaria.org/api/v3/texts/Psalms."+str(i)+"?"+q)
+        v=next(v for v in d["versions"] if v.get("versionTitle")==name and allowed(v.get("license")))
+        return v["text"]
+    one_fr(1)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        return validate_fr(list(pool.map(one_fr,range(1,151))))
+try:
+    fr=french_psalms()
+    pathlib.Path("web/fr.json").write_text(json.dumps(fr,ensure_ascii=False),encoding="utf-8")
+    print("French corpus validated",flush=True)
+except Exception as err:
+    print('French unavailable',repr(err),flush=True)
