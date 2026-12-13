@@ -64,13 +64,65 @@ function daily(k){
 }
 const api=async (name,args={})=>{const r=await fetch('/api/library/'+name+'?'+new URLSearchParams(args),{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();return r.json()}
 function choose(i){city=choices[i];save('city6',city);manual='';page='home';refresh()}
+// Solar transit and hour angle, iterated at the event time (NOAA/Meeus).
+function solar(day,lat,lon,angle,sign){
+ const rad=Math.PI/180,sin=x=>Math.sin(x*rad),cos=x=>Math.cos(x*rad)
+ const epoch=Date.parse(day+'T00:00Z')
+ let min=720-4*lon
+ for(let i=0;i<4;i++){
+  const t=((epoch/86400000+min/1440)-10957.5)/36525
+  const L=(280.46646+t*(36000.76983+t*.0003032))%360
+  const M=357.52911+t*(35999.05029-.0001537*t),e=.016708634-t*(.000042037+.0000001267*t)
+  const omega=125.04-1934.136*t
+  const lambda=L+sin(M)*(1.914602-t*(.004817+.000014*t))+sin(2*M)*(.019993-.000101*t)+.000289*sin(3*M)-.00569-.00478*sin(omega)
+  const eps=23.439291-.0130042*t+.00256*cos(omega)
+  const decl=Math.asin(sin(eps)*sin(lambda))/rad
+  const y=Math.tan(eps*rad/2)**2
+  const eq=4/rad*(y*sin(2*L)-2*e*sin(M)+4*e*y*sin(M)*cos(2*L)-y*y*sin(4*L)/2-1.25*e*e*sin(2*M))
+  const hour=Math.acos((-sin(angle)-sin(lat)*sin(decl))/(cos(lat)*cos(decl)))/rad
+  min=720-4*lon-eq+sign*4*hour
+ }
+ return epoch+min*60000
+}
+function localSchedule(day,place){
+ const [name,lat,lon,zone,cc]=place
+ const calc=(d,a,s=1)=>{
+  let v=solar(d,lat,lon,a,s)
+  if(!Number.isFinite(v))return NaN
+  const local=new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date(v))
+  if(local!==d)v=solar(shiftedDay(d,local<d?1:-1),lat,lon,a,s)
+  return v
+ }
+ const rise=calc(day,.833,-1),set=calc(day,.833),early=calc(day,1.583,-1),late=calc(day,1.583)
+ const iso=v=>Number.isFinite(v)?new Date(v).toISOString():null
+ const times={sunrise:iso(rise),sunset:iso(set),chatzot:iso((rise+set)/2),sofZmanShmaBaalHatanya:iso(early+(late-early)/4),tzaisBaalHatanya:iso(calc(day,6))}
+ const items=[],minutes=cc==='IL'&&Math.abs(lat-31.78)<.07&&Math.abs(lon-35.22)<.08?40:18
+ for(let i=-1;i<=7;i++){
+  const d=shiftedDay(day,i),dow=noon(d).getUTCDay()
+  if(dow!==5&&dow!==6)continue
+  const v=dow===5?calc(d,.833)-minutes*60000:calc(d,8.5)
+  if(Number.isFinite(v))items.push({category:dow===5?'candles':'havdalah',date:d,eventTime:iso(Math.round(v/60000)*60000)})
+ }
+ return {times,items}
+}
+let placeIndex,dates
+async function asset(name){const r=await fetch('/'+name+'.json');if(!r.ok)throw Error();return r.json()}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 async function search(){
  const q=$('query').value.trim(),out=$('results');out.textContent='Recherche…'
- try{let data=await api('cities',{name:q,count:20,language:'fr',format:'json'})
+ try{
+ try{
+ placeIndex=placeIndex||await asset('places')
+ if(!out.isConnected)return
+ const target=norm(q)
+ choices=placeIndex.filter(c=>norm(c[0].split(',')[0]).startsWith(target)).filter(c=>{try{return c[3]&&new Intl.DateTimeFormat('fr',{timeZone:c[3]})}catch{return false}}).slice(0,30)
+ if(choices.length){out.innerHTML=buttons();return}
+ }catch{}
+ let data=await api('cities',{name:q,count:20,language:'fr',format:'json'})
  if(!out.isConnected)return
  choices=(data.results||[]).filter(c=>{try{return c.timezone&&new Intl.DateTimeFormat('fr',{timeZone:c.timezone})}catch{return false}}).map(c=>[[c.name,c.admin1,c.country].filter(Boolean).join(', '),c.latitude,c.longitude,c.timezone,c.country_code])
  out.innerHTML=buttons()||'Aucune ville trouvée. Essaie un autre nom.'
- }catch{out.textContent='Recherche indisponible. Vérifie ta connexion.'}
+ }catch{out.textContent="Ville introuvable hors ligne. Essaie une grande ville voisine."}
 }
 const buttons=()=>choices.map((c,i)=>btn(c[0],'choose('+i+')')).join('')
 function change(d){manual=d;refresh()}
@@ -82,14 +134,21 @@ async function refresh(){
  const [name,latitude,longitude,tzid,region]=city,il=region==='IL'
  const geo={latitude,longitude,tzid,cfg:'json'},cache='cal6'+JSON.stringify(city)+civil
  const saved=load(cache,{})
- times=saved.times||{};events=saved.events||[];pending=true;update()
+ const computed=localSchedule(civil,city)
+ times=saved.times||computed.times;events=saved.events||computed.items;pending=true;update()
+ try{
+ dates=dates||await asset('dates')
+ if(id!==token)return
+ events=events.filter(e=>['candles','havdalah'].includes(e.category)).concat(dates[il?'IL':'world'].filter(e=>e.date>=civil&&e.date<=shiftedDay(civil,45)));update()
+ }catch{}
  if(name===defaults[0][0]){
  try{net=net||await api('netanya');if(id!==token)return
  const v=net.times[civil]
  if(v){const [zone,...hh]=v;times=Object.fromEntries(['sunrise','sofZmanShmaBaalHatanya','chatzot','sunset','tzaisBaalHatanya'].map((k,i)=>[k,civil+'T'+hh[i]+':00'+zone]))
- if(!events.length)events=net.items.filter(e=>e.date.slice(0,10)>=shiftedDay(civil,-1)&&e.date.slice(0,10)<=shiftedDay(civil,45));update()}
+ events=events.filter(e=>e.category==="holiday").concat(net.items.filter(e=>e.date.slice(0,10)>=shiftedDay(civil,-1)&&e.date.slice(0,10)<=shiftedDay(civil,45)));update()}
  }catch{}
  }
+ if(dates&&civil>='2020-01-01'&&civil<'2040-11-01'){pending=false;update();return}
  const params={...geo,v:1,start:shiftedDay(civil,-1),end:shiftedDay(civil,45),c:'on',s:'on',M:'on',maj:'on',min:'on',mf:'on',mod:'on',nx:'on',...(il?{i:'on'}:{})}
  await Promise.all([api('zmanim',{...geo,date:civil}).then(r=>{if(id===token&&r.date===civil&&r.times?.sunset){times=r.times;update()}}).catch(()=>{}),
  api('hebcal',params).then(r=>{if(id===token&&Array.isArray(r.items)&&r.items.length){events=r.items;update()}}).catch(()=>{})])
@@ -117,19 +176,19 @@ function home(){
  <small>${fmt(key,h).replace(' A. M.','')} ${key!==civil?'· après le coucher du soleil':!times.sunset&&!manual?'· date de journée':''}</small>
  <p class="gold">תהילים &nbsp; · &nbsp; Téhilim ${daily(key).label}</p>
  <section><small>CHABBAT &nbsp; · &nbsp; ${short(sat)}</small><h2 dir="rtl" class="gold">${esc(par?.hebrew||par?.title||'שבת')}</h2>
- <b>Ven. ${clock(start?.date)} &nbsp; — &nbsp; Sam. ${clock(end?.date)}</b>
+ <b>Ven. ${clock(start?.eventTime||start?.date)} &nbsp; — &nbsp; Sam. ${clock(end?.eventTime||end?.date)}</b>
  ${!start||!end?'<small>'+(pending?'Chargement des horaires…':'Horaires incomplets · vérifier localement')+'</small>':''}</section>
  ${next?'<p>'+short(next.date.slice(0,10))+' · '+esc(next.title||next.hebrew)+'</p>':''}
  ${prayerNotes(key)}
  <div class="bar">${btn('‹','change(shiftedDay(civil,-1))')}<input aria-label="Date" type="date" min="1900-01-01" max="2100-12-31" value="${civil}" onchange="if(this.validity.valid)change(this.value)">${btn('›','change(shiftedDay(civil,1))')}</div>
  ${manual?btn('Aujourd’hui','change(&quot;&quot;)'):''}
- <details><summary>Horaires de prière · ${esc(city[3])}</summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
+ <details><summary>Horaires de prière · ${esc(city[3])}</summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Calendrier Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Horaires estimés, vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
  <div class="grid"><button onclick="go('book')"><b>סידור</b>Sidour ‘Habad<small>Cha’harit · Min’ha · Arvit</small></button>
  <button onclick="go('daily')"><b>תהילים</b>Téhilim du jour<small>${daily(key).label}</small></button>
  <button onclick="go('all')"><b>ספר תהילים</b>Livre des Téhilim<small>150 chapitres</small></button>
  <a href="${study('torahreading')}"><b>חומש</b>‘Houmach du jour<small>Avec Rachi ↗</small></a>
  <a href="${study('tanya')}"><b>תניא</b>Tanya<small>Étude du jour ↗</small></a></div>
- <footer><small>Tehilim One · Études sur FR.Chabad.org<br>Horaires et calendrier · Hebcal.com (CC BY 4.0)</small></footer>`
+ <footer><small>Tehilim One · Études sur FR.Chabad.org<br>Calendrier · Hebcal.com (CC BY 4.0)</small></footer>`
 }
 function go(p){page=p;if(p==='home'&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
 window.togetherBack=()=>{if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}

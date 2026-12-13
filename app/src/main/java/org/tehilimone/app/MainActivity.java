@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
           if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
+          if("/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;

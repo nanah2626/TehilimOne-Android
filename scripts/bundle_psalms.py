@@ -48,3 +48,19 @@ except Exception as e:
         raise SystemExit(1)
 OUT.write_text(json.dumps({"chapters":chapters,"credit":credit},ensure_ascii=False),encoding="utf-8")
 print("Validated 150 chapters, including 176 verses in Psalm 119.")
+
+import subprocess, zipfile, io, hashlib
+# Extract city records only, without executing any package code.
+release=get('https://pypi.org/pypi/geonamescache/3.0.0/json')
+wheel=next(x for x in release['urls'] if x['filename'].endswith('.whl'))
+raw=urllib.request.urlopen(wheel['url'],timeout=90).read()
+assert hashlib.sha256(raw).hexdigest()==wheel['digests']['sha256']
+with zipfile.ZipFile(io.BytesIO(raw)) as z:
+    cities=json.loads(z.read(next(n for n in z.namelist() if n.endswith('/cities5000.json'))))
+    countries=json.loads(z.read(next(n for n in z.namelist() if n.endswith('/countries.json'))))
+rows=[[c['name']+', '+countries.get(c['countrycode'],{}).get('name',c['countrycode']),c['latitude'],c['longitude'],c['timezone'],c['countrycode']] for c in sorted(cities.values(),key=lambda c:-c['population']) if c.get('timezone')]
+assert len(rows)>20000
+pathlib.Path('web/places.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')))
+print('Bundled cities:',len(rows),flush=True)
+subprocess.run(['npm','install','--prefix','scripts','--no-save','--ignore-scripts','--no-audit','--no-fund','@hebcal/core@5'],check=True)
+subprocess.run(['node','scripts/dates.mjs'],check=True)
