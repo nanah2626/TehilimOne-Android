@@ -98,18 +98,34 @@ try:
 except Exception as err:
     raise RuntimeError('French Psalms unavailable') from err
 
-# Check available Chabad prayer editions before bundling a responsive text.
-try:
-    book='Weekday_Siddur_Chabad'
-    versions=get('https://www.sefaria.org/api/texts/versions/'+book)
-    print('Siddur versions',[(v.get('versionTitle'),v.get('license'),v.get('language'),v.get('versionSource')) for v in versions],flush=True)
-    idx=get('https://www.sefaria.org/api/v2/raw/index/'+book)
-    print('Siddur categories',idx.get('categories'),[x.get('key') for x in idx['schema']['nodes']],flush=True)
-    path='/'.join(idx['categories']+['Weekday Siddur Chabad','Hebrew'])
-    for v in versions:
-        if v.get('language')=='he' and allowed(v.get('license')):
-            url='https://storage.googleapis.com/sefaria-export/json/'+urllib.parse.quote(path+'/'+v['versionTitle']+'.json')
-            print('Siddur export',url,flush=True)
-            d=get(url)
-            print('Siddur fields',list(d),d.get('license'),list(d['text'])[:20] if isinstance(d['text'],dict) else 'array',flush=True)
-except Exception as err: print('Siddur check',repr(err),flush=True)
+# Traditional Hebrew weekday liturgy, Wikisource transcription via Sefaria.
+def bundle_prayer():
+    name='Weekday Siddur Chabad'
+    base='https://storage.googleapis.com/sefaria-export/json/'
+    d=get(base+urllib.parse.quote('Liturgy/Siddur/'+name+'/Hebrew/Wikisource.json'))
+    assert d['versionTitle']=='Wikisource' and d['language']=='he' and d['title']==name
+    root=d['text']
+    print('Siddur source',list(root)[:8],list(d),flush=True)
+    def flatten(obj):
+        if isinstance(obj,dict):
+            for child in obj.values():yield from flatten(child)
+        elif isinstance(obj,list):
+            for child in obj:yield from flatten(child)
+        elif isinstance(obj,str):
+            for part in re.split(r'<br\s*/?>',obj,flags=re.I):
+                text=clean(part)
+                if text:yield text
+    services=[]
+    for office in ['Shacharit','Mincha','Maariv']:
+        src=root[office]
+        sections=src.items() if isinstance(src,dict) else [(office,src)]
+        blocks=[]
+        for k,v in sections:
+            lines=list(flatten(v))
+            if lines:blocks.append([k,lines])
+        print('Siddur office',office,[(k,len(ls),sum(map(len,ls))) for k,ls in blocks],flush=True)
+        assert blocks and sum(len(row) for _,ls in blocks for row in ls)>1000
+        services.append(blocks)
+    pathlib.Path('web/prayer.json').write_text(json.dumps(services,ensure_ascii=False),encoding='utf-8')
+try:bundle_prayer()
+except Exception as err:print('Siddur export failed',repr(err),flush=True)
