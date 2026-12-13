@@ -97,3 +97,19 @@ try:
     print("French corpus validated",flush=True)
 except Exception as err:
     raise RuntimeError('French Psalms unavailable') from err
+
+# Check available Chabad prayer editions before bundling a responsive text.
+try:
+    book='Weekday_Siddur_Chabad'
+    versions=get('https://www.sefaria.org/api/texts/versions/'+book)
+    print('Siddur versions',[(v.get('versionTitle'),v.get('license'),v.get('language'),v.get('versionSource')) for v in versions],flush=True)
+    idx=get('https://www.sefaria.org/api/v2/raw/index/'+book)
+    print('Siddur categories',idx.get('categories'),[x.get('key') for x in idx['schema']['nodes']],flush=True)
+    path='/'.join(idx['categories']+['Weekday Siddur Chabad','Hebrew'])
+    for v in versions:
+        if v.get('language')=='he' and allowed(v.get('license')):
+            url='https://storage.googleapis.com/sefaria-export/json/'+urllib.parse.quote(path+'/'+v['versionTitle']+'.json')
+            print('Siddur export',url,flush=True)
+            d=get(url)
+            print('Siddur fields',list(d),d.get('license'),list(d['text'])[:20] if isinstance(d['text'],dict) else 'array',flush=True)
+except Exception as err: print('Siddur check',repr(err),flush=True)
