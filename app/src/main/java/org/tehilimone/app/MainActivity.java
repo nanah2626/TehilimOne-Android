@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
       public void onError(String id){notifyAudio(id,false);}
     });
     web.addJavascriptInterface(new VoiceBridge(),"TogetherVoice");
-    if(android.os.Build.VERSION.SDK_INT>=35) web.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});
+    if(android.os.Build.VERSION.SDK_INT>=35) findViewById(android.R.id.content).setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return android.view.WindowInsets.CONSUMED;});
     WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setAllowFileAccessFromFileURLs(false);s.setAllowUniversalAccessFromFileURLs(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setSupportMultipleWindows(false);s.setJavaScriptCanOpenWindowsAutomatically(false);
     web.setWebChromeClient(new WebChromeClient());
     web.setWebViewClient(new WebViewClient(){
@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
             }finally{h.disconnect();}
             return response(503,"Unavailable","{}");
           }
-          if("/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
+          if("/prayer.json".equals(p)||"/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
-        if (("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
+        if ("https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
           try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
           return true;
         }

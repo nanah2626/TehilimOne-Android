@@ -127,5 +127,4 @@ def bundle_prayer():
         assert blocks and sum(len(row) for _,ls in blocks for row in ls)>1000
         services.append(blocks)
     pathlib.Path('web/prayer.json').write_text(json.dumps(services,ensure_ascii=False),encoding='utf-8')
-try:bundle_prayer()
-except Exception as err:print('Siddur export failed',repr(err),flush=True)
+bundle_prayer()

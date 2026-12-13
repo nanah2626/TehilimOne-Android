@@ -3,6 +3,37 @@
 *{box-sizing:border-box}body{margin:0;color:#132639;background:#faf6ec;font:16px/1.5 system-ui,sans-serif}body.sky{color:white;background:radial-gradient(ellipse 51% 68% at 135% 53%,#081526 80%,#184067 91%,#77d6ff 96%,#296292 97%,transparent 100%),radial-gradient(1px 1px at 37px 22px,#fff9,transparent) 0 0/113px 89px,radial-gradient(1px 1px at 5px 8px,#93ceff,transparent) 0 0/83px 123px,linear-gradient(145deg,#071122,#102a43 65%,#040b18) fixed;min-height:100vh}
 main{margin:auto;max-width:660px;padding:14px;text-align:center}button,select,input,a{font:inherit;color:inherit;border:1px solid #879db561;background:#7aa1c618;min-height:46px;border-radius:14px;padding:9px 13px;cursor:pointer;text-decoration:none}button:active,a:active{background:#ac813f55}a{display:block;margin:10px 0}h1,h2{font: bold 26px Georgia,serif;margin:16px 0 6px}.sky h1{color:#ffe8ad;font-size:clamp(30px,9vw,46px)}.sky h2{font-size:29px;margin:4px}.sky input{color-scheme:dark}small{display:block;font-size:13px;opacity:.85}section:not(:empty),details{background:#809ebe14;padding:13px;border:1px solid #9ec5ea42;border-radius:20px;margin:12px 0}.sky section{background:#0c2036db}.gold{color:#ffe2a4}.row,.book-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.row>*{flex:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid>*{margin:0;text-align:left;background:#102941ed;padding:13px;font-weight:600}.grid small{font-weight:400;color:#b5d6ee}.grid b{display:block;color:#f4d496;font:25px Georgia;margin-bottom:5px}.grid :first-child{grid-column:span 2}.grid :first-child b{float:right}.scan{width:100%;display:block;margin:10px auto}.card{padding:0!important}summary{cursor:pointer}.read{font:var(--size,28px)/1.85 serif;text-align:right;background:white;padding:14px;border-radius:12px}.read span{font:14px system-ui;color:#80642b}header{position:sticky;top:0;background:#faf6ec;padding:6px 0;z-index:1}input{max-width:100%}#results button{display:block;width:100%;margin:6px 0}.bar{display:flex;justify-content:space-between;gap:4px;align-items:center}.bar button{font-size:22px}.bar input{min-width:0;width:156px;padding:5px}footer{margin:22px 0;overflow-wrap:anywhere}p{margin:8px 0}.sky .date{color:#a3dbff;margin:16px 0 0}.sky summary{color:#c7e7ff}
 .player{background:#fffaf1!important;border:1px solid #d3bf96!important}.player .row:first-child button{background:#113858;color:white}.player .row{margin:5px 0}.player select{display:block;width:100%;margin:5px 0}.player details{padding:7px}.player input{vertical-align:middle}.player button:disabled{opacity:.45}.spoken{background:#ffe39e;border-radius:5px}article{text-align:left;line-height:1.8;font-size:20px;margin:18px 4px}header{flex-wrap:nowrap!important}header button{padding:7px 10px}.read .tr{display:block;font:18px/1.6 system-ui;text-align:left;margin:6px 0 18px;color:#29435d}body.playing{padding-bottom:100px}body.playing .transport{position:fixed;bottom:0;left:0;right:0;background:#fcf6e9;z-index:5;padding:4px 14px 10px;border-top:1px solid #ccb383}body.playing .transport .row{max-width:550px;margin:auto}body.playing .transport small{margin-top:4px}
+
+body.praying{overflow:hidden;background:#fbf7ef}
+.praying main{display:flex;flex-direction:column;max-width:920px;height:100vh;height:100dvh;padding:0;overflow:hidden}
+.praying header{position:static;display:flex;padding:6px 10px;align-items:center;gap:8px;border-bottom:1px solid #dccfb8}
+.praying header strong{flex:1;font:600 20px Georgia}
+.praying button,.praying select{min-height:42px;border-radius:12px;padding:7px 10px;font-size:15px}
+.praying button[aria-pressed=true]{background:#103650;color:white;border-color:#103650}
+#office,.readerTools{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px}
+#office button{flex:1;white-space:nowrap}
+.readerTools{padding-top:0;box-shadow:0 6px 12px #22374a0a;z-index:2}
+.readerTools select{flex:1;min-width:0;max-width:100%;font-size:16px;background:#fff}
+.readerTools button{font-weight:600;font-size:17px;min-width:44px}
+#paper{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;position:relative;background:#e8e2d8;scrollbar-width:thin}
+#paper.textMode{background:#fffcf6}
+#leaves{margin:auto;position:relative}
+#leaves img{display:block;width:100%;height:auto;background:white;box-shadow:0 2px 7px #29333922}
+#leaves figure{margin:0 0 10px;position:relative}
+#leaves figure:after{content:attr(data-page);position:absolute;bottom:3px;left:3px;background:#f7f4ee;color:#47556a;font:13px system-ui;padding:3px 8px;border-radius:20px}
+#prayers{max-width:740px;margin:auto;padding:0 clamp(14px,4vw,34px) 32vh;color:#171f27;line-height:1.72;font-family:'Noto Serif Hebrew','David Libre',serif;text-align:right;overflow-wrap:anywhere}
+#prayers p{margin:.55em 0}
+#prayers h2{font:600 .93em/1.35 serif;text-align:center;color:#80531e;border-top:1px solid #dbcca9;padding-top:16px;margin:18px 0 10px}
+#prayers small{color:#71542b;font:normal .76em/1.5 serif}
+#prayers .guide{font:15px/1.6 system-ui;text-align:center;color:#745325;margin:12px 0}
+#prayers .alert{font:16px/1.5 system-ui;text-align:left}
+.praying footer{margin:0;padding:5px 9px;display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #d9ccba}
+.praying footer a{margin:0;min-height:auto;font-size:14px;padding:8px}
+.praying footer small{flex:1}
+@media(max-width:355px){.praying header strong{font-size:16px}.praying button{padding:6px 7px;font-size:14px}#office,.readerTools{gap:4px;padding-inline:5px}}
+@media(max-height:490px){.praying footer{display:none}.praying header{padding:2px 8px}.praying button,.praying select{min-height:34px;padding:4px 8px}#office{padding:2px 10px}}
+dialog{max-width:min(92vw,460px);border:none;border-radius:20px;color:#162c40}dialog::backdrop{background:#001c31aa}
+.praying header strong{min-width:0}.praying #paper{padding:0}.praying #prayers p{white-space:pre-line}
 </style><body class="sky"><main id="app"></main><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}
@@ -35,21 +66,108 @@ function prayerNotes(key) {
   if (rosh) notes.push(words('Roch ‘Hodech · Dans Retsé, ajoute Yaalé Véyavo.','ראש חודש · מוסיפים יעלה ויבוא בברכת רצה.','Rosh Chodesh · Add Yaaleh Veyavo in Retzeh.'));
   return notes.map(note => '<p class="alert">'+esc(note)+'</p>').join('');
 }
-function drawBookPage(value) {
-  const number=Number(value);
-  if (!Number.isInteger(number) || number<1 || number>137) return;
-  bookPage=number; save('siddurPage',number); render();document.querySelector('.book-controls').scrollIntoView();
+let prayerData,office=load('office8',0),original=load('original8',false),fontPt=load('font8',29),scale=load('scale8',1)
+const starts=[9,92,102],titles=['Cha’harit','Min’ha','Arvit']
+const labels={'Upon Arising':'Au réveil','Morning Blessings':'Bénédictions du matin','Tzitzit and Tallit':'Tsitsit et Talit','Tefillin':'Téfilines','Morning Prayer':'Prière du matin','Kaddish DeRabbanan':'Kaddich des sages','Hodu':'Hodou','Pesukei Dezimra':'Pessouké Dezimra','Blessings of the Shema':'Bénédictions du Chéma','The Amidah':'Amida','Amidah':'Amida','Tachnun':'Ta’hanoun','Tachanun':'Ta’hanoun','Torah Reading':'Lecture de la Torah','Ashrei Uva LeZion':'Achré et Ouva Letsion','Song of the Day':'Psaume du jour',"Mourner's Kaddish":'Kaddich','Kaveh':'Kavé','Aleinu':'Alénou','Rabbenu Tam':'Rabbénou Tam','Six Remembrances':'Six souvenirs','Korbanot':'Korbanot','Ashrei':'Achré','Maariv':'Arvit'}
+const posKey=()=>original?'positionScan8':'positionText8_'+office
+function marker(){
+ const paper=$('paper')
+ if(!paper)return
+ const line=paper.getBoundingClientRect().top+4
+ const nodes=paper.querySelectorAll('[data-unit]')
+ let lo=0,hi=nodes.length-1
+ if(hi<0)return
+ while(lo<hi){let i=(lo+hi)>>1;if(nodes[i].getBoundingClientRect().bottom<line)lo=i+1;else hi=i}
+ const el=nodes[lo],box=el.getBoundingClientRect()
+ return {unit:lo,part:Math.max(0,(line-box.top)/Math.max(box.height,1)),section:el.dataset.unit}
 }
-function openSiddur() {
-  const shortcuts=[[1,words('Couverture','שער','Cover')],[9,t('morning')],[92,t('afternoon')],[102,t('evening')]];
-  if (prayerNotes(key)) shortcuts.push([54,'Modim · '+t('morning')],[97,'Modim · '+t('afternoon')],[110,'Modim · '+t('evening')]);
-  return '<h1>Sidour Tehilat Hachem</h1><p>חב״ד · תהלת ה׳</p><section aria-live="polite">'+prayerNotes(key)+'</section>'+
-    '<div class="row">'+shortcuts.map(([n,label])=>btn(label,'drawBookPage('+n+')','secondary')).join('')+'</div>'+
-    '<section class="card"><div class="book-controls"><button aria-label="−1" onclick="drawBookPage('+(bookPage-1)+')" '+(bookPage===1?'disabled':'')+'>−</button>'+
-    '<label>Page <select onchange="drawBookPage(this.value)">'+Array.from({length:137},(_,i)=>'<option '+(i+1===bookPage?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select> / 137</label>'+
-    '<button aria-label="+1" onclick="drawBookPage('+(bookPage+1)+')" '+(bookPage===137?'disabled':'')+'>+</button></div>'+
-    '<img class="scan" src="/siddur/'+bookPage+'.png" alt="Tehilat Hachem · '+bookPage+'"></section>'+
-    '<a href="https://oived.com/SiddurTehilasHashem.pdf">'+words('Ouvrir le PDF original','פתיחת קובץ המקור','Open original PDF')+'</a>';
+function bookmark(){
+ const mark=marker();if(!mark)return
+ save(posKey(),mark)
+ if(original){bookPage=+mark.section+1;save('siddurPage',bookPage)
+ const active=bookPage<92?0:bookPage<102?1:2
+ if(office!==active){office=active;save('office8',office);document.querySelectorAll('#office button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)))}
+ }
+ if($('jump'))$('jump').value=mark.section
+}
+function restore(mark){
+ const p=$('paper')
+ if(!p||!mark)return
+ const el=p.querySelectorAll('[data-unit]')[mark.unit]
+ if(el){const b=el.getBoundingClientRect();p.scrollTop+=b.top-p.getBoundingClientRect().top+mark.part*b.height-4}
+}
+function jumpTo(n){
+ const p=$('paper'),el=p.querySelector('[data-unit="'+n+'"]')
+ if(el)p.scrollTop+=el.getBoundingClientRect().top-p.getBoundingClientRect().top-6
+ bookmark()
+}
+function changeOffice(i){
+ bookmark();office=i;save('office8',i)
+ displayBook(original?starts[i]-1:null)
+}
+function flipBook(){
+ bookmark();original=!original;save('original8',original)
+ const n=load('positionScan8',null)?.unit
+ displayBook(original&&(!Number.isInteger(n)||(n<91?0:n<101?1:2)!==office)?starts[office]-1:null)
+}
+function setMagnification(z,cx,cy){
+ const p=$('paper'),box=p.getBoundingClientRect()
+ const x=cx==null?box.width/2:cx-box.left,y=cy==null?box.height/2:cy-box.top
+ if(original){
+  const next=Math.max(1,Math.min(4,z)),ratio=next/scale
+  const top=(p.scrollTop+y)*ratio-y,left=(p.scrollLeft+x)*ratio-x
+  scale=next;$('leaves').style.width=(100*scale)+'%';p.scrollTop=top;p.scrollLeft=left;save('scale8',scale)
+ }else{
+  const m=marker();fontPt=Math.round(Math.max(20,Math.min(58,z)))
+  $('prayers').style.fontSize=fontPt+'px';restore(m);save('font8',fontPt)
+ }
+ $('level').textContent=original?Math.round(scale*100)+' %':fontPt+' px'
+}
+function magnify(step){setMagnification(original?scale+step*.25:fontPt+step*3)}
+function gestures(p){
+ let pinch=0,base=1,frame
+ const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)
+ p.addEventListener('touchstart',e=>{if(e.touches.length===2){base=original?scale:fontPt;pinch=distance(e.touches)}},{passive:true})
+ p.addEventListener('touchmove',e=>{
+  if(!pinch||e.touches.length!==2)return
+  e.preventDefault()
+  const [a,b]=e.touches
+  setMagnification(base*distance(e.touches)/pinch,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)
+ },{passive:false})
+ p.addEventListener('touchend',()=>pinch=0)
+ p.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(p.isConnected)bookmark()})},{passive:true})
+}
+function displayBook(at){
+ if(page!=='book')return
+ const sections=prayerData?.[office]
+ if(!sections)original=true
+ const options=original?Array.from({length:137},(_,i)=>'Page '+(i+1)+' / 137'):sections.map(([k])=>labels[k]||k)
+ const content=original?'<div id="leaves" style="width:'+100*scale+'%">'+options.map((label,i)=>'<figure data-page="'+(i+1)+'" data-unit="'+i+'"><img loading="lazy" decoding="async" width="450" height="'+(i===0?616:748)+'" src="/siddur/'+(i+1)+'.png" alt="'+label+'"></figure>').join('')+'</div>':
+ '<div id="prayers" dir="rtl" lang="he" style="font-size:'+fontPt+'px"><div class="guide" dir="ltr">Sidour ‘Habad · Semaine</div><div dir="ltr">'+prayerNotes(key)+'</div>'+
+ sections.map(([k,lines],i)=>'<h2 dir="auto" data-unit="'+i+'">'+esc(labels[k]||k)+'</h2>'+lines.map(s=>'<p data-unit="'+i+'">'+esc(s)+'</p>').join('')).join('')+'</div>'
+ $('app').innerHTML=`<header><button onclick="go('home')" aria-label="Retour au calendrier">‹ Accueil</button><strong>Sidour</strong><button onclick="flipBook()" ${prayerData?'':'disabled'}>${original?'Mode texte':'Pages originales'}</button></header>
+ <div id="office">${titles.map((s,i)=>'<button aria-pressed="'+(i===office)+'" onclick="changeOffice('+i+')">'+s+'</button>').join('')}</div>
+ <div class="readerTools"><select id="jump" aria-label="Aller à" onchange="jumpTo(this.value)">${options.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')}</select>
+ <button aria-label="Réduire" onclick="magnify(-1)">A−</button><button aria-label="Taille initiale" id="level" onclick="setMagnification(original?1:29)">${original?Math.round(scale*100)+' %':fontPt+' px'}</button><button aria-label="Agrandir" onclick="magnify(1)">A+</button></div>
+ <div id="paper" class="${original?'':'textMode'}" tabindex="0">${content}</div>
+ <footer>${original?'<button onclick="jumpTo(0)">Couverture</button><small>Tehilat Hachem</small><a href="https://oived.com/SiddurTehilasHashem.pdf">PDF ↗</a>':'<small>Pince pour zoomer · Position enregistrée</small><button onclick="document.getElementById(\'credit\').showModal()">Édition</button>'}</footer>
+ <dialog id="credit"><h2>Sidour de semaine ‘Habad</h2><p>Transcription Wikisource via Sefaria, Weekday Siddur Chabad. Mise en page adaptée, titres traduits. Les indications et variantes peuvent différer de Tehilat Hachem. Consulte les pages originales en cas de doute.</p><a href="https://www.sefaria.org/Weekday_Siddur_Chabad">Sefaria ↗</a><a href="https://creativecommons.org/licenses/by-sa/4.0/">Licence Wikisource ↗</a><form method="dialog"><button>Fermer</button></form></dialog>`
+ const paper=$('paper');gestures(paper)
+ if(at!=null)jumpTo(at)
+ else {const last=load(posKey(),null);if(last)restore(last);else if(original)jumpTo(bookPage>1?bookPage-1:starts[office]-1)}
+ if(original&&scale>1)paper.scrollLeft=(paper.scrollWidth-paper.clientWidth)/2
+ bookmark()
+}
+async function initBook(){
+ if(!prayerData)try{
+ const data=await asset('prayer')
+ const first=data[0].findIndex(s=>s[0]==='Blessings of the Shema')
+ if(first>=0&&data[0][first][1][9]?.startsWith('שְׁמַע'))data[0].splice(first+1,0,['Chéma',data[0][first][1].splice(9)])
+ const evening=data[2][0][1]
+ if(evening.length===77&&evening[7].startsWith('שְׁמַע'))data[2]=[['Arvit',evening.slice(0,7)],['Chéma',evening.slice(7,16)],['Amida',evening.slice(16,66)],['Sortie de Chabbat',evening.slice(66,70)],['Alénou',evening.slice(70)]]
+ prayerData=data
+ }catch{}
+ displayBook()
 }
 
 const defaults=[
@@ -300,7 +418,7 @@ async function syncLessons(){
  }catch{if($('missing'))$('missing').textContent='Connexion indisponible. Seules les études enregistrées sont accessibles.'}
 }
 
-function go(p){stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(p==='home'&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
+function go(p){if(page==='book')bookmark();stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(p==='home'&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
 window.togetherBack=()=>{if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}
 function zoom(delta){size=Math.max(20,Math.min(48,size+delta));save('size6',size);document.body.style.setProperty('--size',size+'px')}
 function read(){
@@ -316,14 +434,15 @@ function read(){
 }
 function move(d){chapter=Math.max(1,Math.min(150,chapter+d));go(page)}
 function render(){
+ if(page==='book'){document.body.className='praying';$('app').innerHTML='<p>Ouverture du Sidour…</p>';initBook();return}
  document.body.className=page==='home'?'sky':''
  const reader=['daily','all'].includes(page)
  const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
  if(page==='city')choices=defaults
- $('app').innerHTML=page==='home'?home():head+(page==='book'?openSiddur():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ $('app').innerHTML=page==='home'?home():head+(reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
  if(reader&&!psalms)Promise.all([api('offline/psalms'),asset('fr').catch(()=>null)]).then(([data,fr])=>{frText=fr;return data}).then(data=>{if(data.chapters?.length!==150)throw Error();psalms=data;if(['daily','all'].includes(page))render()}).catch(()=>{if(['daily','all'].includes(page))$('app').innerHTML=head+'Livre indisponible. '+btn('Réessayer','render()')})
 }
-window.addEventListener('pagehide',()=>stopAudio())
+window.addEventListener('pagehide',()=>{if(page==='book')bookmark();stopAudio()})
 zoom(0);refresh();syncLessons()
 function tick(){if(!manual&&page==='home'&&(civil!==today()||key!==effective()))refresh()}
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
