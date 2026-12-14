@@ -18,11 +18,14 @@ jobs:
           node-version: '22'
       - name: Prepare offline Psalms
         run: python3 scripts/bundle_psalms.py
-      - name: Generate free study MP3 files
+      - name: Test Web audio without system voices
+        run: node scripts/test_web_audio.cjs
+      - name: Generate French and Hebrew Web MP3 files
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
           python3 scripts/generate_study_audio.py
+          python3 scripts/generate_psalm_audio.py
           find web/audio/studies -name '*.mp3' -size +0c | grep -q .
       - name: Deploy generated audio and web application
         env:
@@ -44,9 +47,10 @@ jobs:
             if [ -z "$selected" ]; then echo 'Existing worker not accessible with configured token'; exit 1; fi
             export CLOUDFLARE_ACCOUNT_ID="$selected"
             npx --yes wrangler@4 deploy
-            f=$(find web/audio/studies -name '*.mp3' -print -quit)
-            curl --fail --retry 3 "https://tehilim-one.chalomraba.workers.dev/${f#web/}" -o /tmp/study.mp3
-            ffprobe -v error -select_streams a:0 -show_entries stream=codec_name /tmp/study.mp3 | grep -q mp3
+            for f in "$(find web/audio/studies -name '*.mp3' -print -quit)" web/audio/psalms-v1/fr/1/0.mp3 web/audio/psalms-v1/he/119/175.mp3; do
+              curl --fail --retry 3 "https://tehilim-one.chalomraba.workers.dev/${f#web/}?verify=${GITHUB_SHA}" -o /tmp/tehilim-verify.mp3
+              ffprobe -v error -select_streams a:0 -show_entries stream=codec_name /tmp/tehilim-verify.mp3 | grep -q mp3
+            done
           fi
       - name: Verify connected service
         env:
@@ -55,6 +59,8 @@ jobs:
           set -euo pipefail
           curl --fail --retry 5 --retry-delay 3 "$TEHILIM_URL/api/health" | jq -e '.ok == true'
           echo "TEHILIM_URL=$TEHILIM_URL" >> "$GITHUB_ENV"
+      - name: Keep generated Web audio out of the test APK
+        run: rm -rf web/audio/psalms-v1
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
