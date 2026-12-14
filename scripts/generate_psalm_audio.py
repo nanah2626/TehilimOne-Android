@@ -26,7 +26,9 @@ def record(job):
         if wav.stat().st_size <= 100:
             raise RuntimeError("Empty synthesis: %s %s:%s" % (lang, chapter, index + 1))
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-threads", "1",
-                        "-i", str(wav), "-ac", "1", "-codec:a", "libmp3lame", "-b:a", "16k", "-ar", "16000",
+                        "-i", str(wav), "-ac", "1", "-af",
+                        "loudnorm=I=-16:TP=-4:LRA=8,aresample=16000,alimiter=limit=0.72:level=false,volume=-1.2dB",
+                        "-codec:a", "libmp3lame", "-b:a", "16k", "-ar", "16000",
                         str(audio)], check=True)
         if audio.stat().st_size <= 300:
             raise RuntimeError("Empty audio: %s %s:%s" % (lang, chapter, index + 1))
