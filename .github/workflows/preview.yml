@@ -36,6 +36,10 @@ jobs:
           python3 scripts/generate_psalm_audio.py
           python3 scripts/generate_study_audio.py
           rm -rf web/siddur
+      - name: Play actual audio from the UI in Chrome
+        run: |
+          npm install --prefix /tmp/tehilim-browser --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable)" NODE_PATH=/tmp/tehilim-browser/node_modules node scripts/test_audio_playback.cjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
