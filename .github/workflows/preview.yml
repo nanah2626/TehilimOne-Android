@@ -1,7 +1,7 @@
-name: Android preview APK
+name: Tehilim Audio Android
 on:
   push:
-    branches: [main, internal-library-v02]
+    branches: [tehilim-audio-android-preview]
     paths-ignore: ['web/lessons.json']
   workflow_dispatch:
 permissions:
@@ -28,6 +28,14 @@ jobs:
           node --check cloudflare/worker.js
       - name: Prepare offline Psalms
         run: python3 scripts/bundle_psalms.py
+      - name: Generate and test bundled audio
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          node scripts/test_web_audio.cjs
+          python3 scripts/generate_psalm_audio.py
+          python3 scripts/generate_study_audio.py
+          rm -rf web/siddur
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -45,11 +53,26 @@ jobs:
       - name: Verify and package preview
         run: |
           mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/TehilimOne-v0.8.0-preview.apk
+          cp app/build/outputs/apk/debug/app-debug.apk output/TehilimOne-Audio-v0.8.1.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose output/*.apk
           (cd output && sha256sum *.apk > SHA256SUMS.txt)
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging output/*.apk | grep -F "package: name='org.tehilimone.app.audio'"
+          python3 - <<'PY'
+          import zipfile,subprocess
+          from pathlib import Path
+          apk=next(Path('output').glob('*.apk'))
+          with zipfile.ZipFile(apk) as f:
+              names=f.namelist()
+              assert not any(p.startswith('assets/siddur/') for p in names)
+              assert sum(p.startswith('assets/audio/psalms-v1/') and p.endswith('.mp3') for p in names)==5054
+              for name in ['assets/audio/psalms-v1/he/119/175.mp3','assets/audio/psalms-v1/fr/1/0.mp3','assets/audio/studies/2026-12-14-tanya.mp3']:
+                  data=f.read(name)
+                  assert len(data)>1024,name
+                  p=subprocess.run(['ffmpeg','-v','error','-i','pipe:0','-f','null','-'],input=data,capture_output=True)
+                  assert p.returncode==0, (name,p.stderr.decode())
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: TEHILIM-ONE-PREVIEW-APK
+          name: TEHILIM-ONE-AUDIO-APK
           path: output/
           if-no-files-found: error

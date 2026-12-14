@@ -140,12 +140,12 @@ function gestures(p){
 function displayBook(at){
  if(page!=='book')return
  const sections=prayerData?.[office]
- if(!sections)original=true
+ if(!sections){$('app').textContent='Le texte du Sidour n’est pas disponible dans cette édition.';return} original=false
  const options=original?Array.from({length:137},(_,i)=>'Page '+(i+1)+' / 137'):sections.map(([k])=>labels[k]||k)
  const content=original?'<div id="leaves" style="width:'+100*scale+'%">'+options.map((label,i)=>'<figure data-page="'+(i+1)+'" data-unit="'+i+'"><img loading="lazy" decoding="async" width="450" height="'+(i===0?616:748)+'" src="/siddur/'+(i+1)+'.png" alt="'+label+'"></figure>').join('')+'</div>':
  '<div id="prayers" dir="rtl" lang="he" style="font-size:'+fontPt+'px"><div class="guide" dir="ltr">Sidour ‘Habad · Semaine</div><div dir="ltr">'+prayerNotes(key)+'</div>'+
  sections.map(([k,lines],i)=>'<h2 dir="auto" data-unit="'+i+'">'+esc(labels[k]||k)+'</h2>'+lines.map(s=>'<p data-unit="'+i+'">'+esc(s)+'</p>').join('')).join('')+'</div>'
- $('app').innerHTML=`<header><button onclick="go('home')" aria-label="Retour au calendrier">‹ Accueil</button><strong>Sidour</strong><button onclick="flipBook()" ${prayerData?'':'disabled'}>${original?'Mode texte':'Pages originales'}</button></header>
+ $('app').innerHTML=`<header><button onclick="go('home')" aria-label="Retour au calendrier">‹ Accueil</button><strong>Sidour</strong><a href="https://oived.com/SiddurTehilasHashem.pdf">PDF original ↗</a></header>
  <div id="office">${titles.map((s,i)=>'<button aria-pressed="'+(i===office)+'" onclick="changeOffice('+i+')">'+s+'</button>').join('')}</div>
  <div class="readerTools"><select id="jump" aria-label="Aller à" onchange="jumpTo(this.value)">${options.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')}</select>
  <button aria-label="Réduire" onclick="magnify(-1)">A−</button><button aria-label="Taille initiale" id="level" onclick="setMagnification(original?1:29)">${original?Math.round(scale*100)+' %':fontPt+' px'}</button><button aria-label="Agrandir" onclick="magnify(1)">A+</button></div>
@@ -413,8 +413,8 @@ function startAudio(which){
  const verses=psalms.chapters[n-1]
  for(let i=r.first;i<(r.last||verses.length);i++){
  const label='Téhilim '+n+' · verset '+(i+1),anchor='v'+n+'_'+i
- if(which!==1)queue.push({text:verses[i].replace(/[\u0591-\u05af\u05bd\u05c0\u05c4\u05c5]/g,'').replace(/־/g,' ').replace(/׃/g,'.').replace(/י[\u05b0-\u05bc\u05c1\u05c2]*ה[\u05b0-\u05bc]*ו[\u05b0-\u05bc]*ה/g,'הַשֵּׁם'),lang:'he-IL',label,anchor,audio:native?undefined:verseAudio('he-IL',n,i)})
- if(which!==0)queue.push({text:frText[n-1][i],lang:'fr-FR',label,anchor,audio:native?undefined:verseAudio('fr-FR',n,i)})
+ if(which!==1)queue.push({text:verses[i].replace(/[\u0591-\u05af\u05bd\u05c0\u05c4\u05c5]/g,'').replace(/־/g,' ').replace(/׃/g,'.').replace(/י[\u05b0-\u05bc\u05c1\u05c2]*ה[\u05b0-\u05bc]*ו[\u05b0-\u05bc]*ה/g,'הַשֵּׁם'),lang:'he-IL',label,anchor,audio:verseAudio('he-IL',n,i)})
+ if(which!==0)queue.push({text:frText[n-1][i],lang:'fr-FR',label,anchor,audio:verseAudio('fr-FR',n,i)})
  }
  }
  }

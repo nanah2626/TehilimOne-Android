@@ -42,18 +42,8 @@ public class MainActivity extends Activity {
           if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
-          if("/lessons.json".equals(p)){
-            HttpURLConnection h=(HttpURLConnection)new URL("https://tehilim-one.chalomraba.workers.dev/lessons.json").openConnection();
-            h.setConnectTimeout(4000);h.setReadTimeout(6000);h.setInstanceFollowRedirects(false);h.setUseCaches(false);
-            try{
-              if(h.getResponseCode()==200)try(InputStream in=h.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
-                byte[] b=new byte[8192];int n;
-                while((n=in.read(b))!=-1){if(out.size()+n>4000000)throw new IOException();out.write(b,0,n);}
-                return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(out.toByteArray()));
-              }
-            }finally{h.disconnect();}
-            return response(503,"Unavailable","{}");
-          }
+          if("/lessons.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open("lessons.json"));
+          if(p!=null&&p.matches("/audio/(?:psalms-v1/(?:fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(?:tanya|torahreading|torahreadingIL))\\.mp3"))return openAudio(p.substring(1),r.getRequestHeaders());
           if("/prayer.json".equals(p)||"/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
@@ -96,6 +86,38 @@ public class MainActivity extends Activity {
       @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()&&!fallback){fallback=true;v.loadUrl(LOCAL);}}
     });
     if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
+  }
+  private WebResourceResponse openAudio(String name,Map<String,String> request) throws IOException {
+    byte[] bytes;
+    try (InputStream in=getAssets().open(name); ByteArrayOutputStream out=new ByteArrayOutputStream()){
+      byte[] buffer=new byte[8192];
+      for(int n;(n=in.read(buffer))!=-1;){if(out.size()+n>4000000)throw new IOException("Audio asset too large");out.write(buffer,0,n);}
+      bytes=out.toByteArray();
+    }catch(FileNotFoundException missing){return response(404,"Not Found","{}");}
+    String range=null;
+    for(Map.Entry<String,String> entry:request.entrySet())if("Range".equalsIgnoreCase(entry.getKey()))range=entry.getValue();
+    Map<String,String> headers=new HashMap<>();headers.put("Accept-Ranges","bytes");
+    int begin=0,end=bytes.length-1,status=200;
+    if(range!=null){
+      java.util.regex.Matcher m=java.util.regex.Pattern.compile("bytes=(\\d{0,10})-(\\d{0,10})").matcher(range.trim());
+      boolean valid=m.matches()&&(!m.group(1).isEmpty()||!m.group(2).isEmpty());
+      if(valid){
+        if(m.group(1).isEmpty())begin=(int)Math.max(0,bytes.length-Long.parseLong(m.group(2)));
+        else{
+          long wanted=Long.parseLong(m.group(1));
+          if(wanted>=bytes.length)valid=false;
+          else begin=(int)wanted;
+          if(!m.group(2).isEmpty())end=(int)Math.min(end,Long.parseLong(m.group(2)));
+        }
+      }
+      if(!valid||begin>end){
+        headers.put("Content-Range","bytes */"+bytes.length);
+        return new WebResourceResponse("audio/mpeg",null,416,"Range Not Satisfiable",headers,new ByteArrayInputStream(new byte[0]));
+      }
+      status=206;headers.put("Content-Range","bytes "+begin+"-"+end+"/"+bytes.length);
+    }
+    headers.put("Content-Length",Integer.toString(end-begin+1));
+    return new WebResourceResponse("audio/mpeg",null,status,status==206?"Partial Content":"OK",headers,new ByteArrayInputStream(bytes,begin,end-begin+1));
   }
   private void notifyAudio(String id, boolean ok){
     if(id==null||!id.matches("[0-9]+"))return;

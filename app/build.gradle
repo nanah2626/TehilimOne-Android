@@ -5,13 +5,14 @@ android {
     namespace 'org.tehilimone.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'org.tehilimone.app'
+        applicationId 'org.tehilimone.app.audio'
         minSdk 26
         targetSdk 35
-        versionCode 11
-        versionName '0.8.0'
+        versionCode 12
+        versionName '0.8.1-audio'
         buildConfigField 'String', 'WEB_URL', '"' + url + '"'
     }
+    buildTypes { debug { debuggable false } }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main { assets.srcDirs = ['../web'] } }
