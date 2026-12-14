@@ -32,6 +32,17 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo '::warning::Cloudflare deployment token unavailable; audio not deployed'
           else
+            # Resolve the account from the authorized token and existing worker.
+            accounts=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" 'https://api.cloudflare.com/client/v4/accounts?per_page=50')
+            selected=''
+            while IFS= read -r account; do
+              if curl --silent --fail -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$account/workers/services/tehilim-one" | jq -e '.success == true' >/dev/null; then
+                if [ -n "$selected" ]; then echo 'Multiple matching accounts; refusing ambiguous deployment'; exit 1; fi
+                selected="$account"
+              fi
+            done < <(echo "$accounts" | jq -r '.result[].id')
+            if [ -z "$selected" ]; then echo 'Existing worker not accessible with configured token'; exit 1; fi
+            export CLOUDFLARE_ACCOUNT_ID="$selected"
             npx --yes wrangler@4 deploy
             f=$(find web/audio/studies -name '*.mp3' -print -quit)
             curl --fail --retry 3 "https://tehilim-one.chalomraba.workers.dev/${f#web/}" -o /tmp/study.mp3
