@@ -23,5 +23,5 @@ for day, row in lessons.items():
         with tempfile.TemporaryDirectory() as tmp:
             wav = pathlib.Path(tmp) / "speech.wav"
             subprocess.run(["espeak-ng", "-v", "fr", "-s", "165", "-w", str(wav), "--stdin"], input=item["text"], text=True, check=True)
-            subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame", "-af", "loudnorm=I=-16:TP=-3.5:LRA=8,aresample=22050,alimiter=limit=0.75:level=false", "-b:a", "48k", str(target)], check=True)
+            subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame", "-af", "loudnorm=I=-16:TP=-3.5:LRA=8,aresample=22050,alimiter=limit=0.75:level=false,volume=-1.2dB", "-b:a", "48k", str(target)], check=True)
         print(target.relative_to(root))

@@ -77,7 +77,7 @@ jobs:
                   report=p.stderr.decode()
                   level=float(re.search(r'mean_volume: (-?[0-9.]+) dB',report)[1])
                   peak=float(re.search(r'max_volume: (-?[0-9.]+) dB',report)[1])
-                  assert -21 < level < -10 and peak < -0.4, (name,level,peak)
+                  assert -22 < level < -10 and peak <= -1, (name,level,peak)
                   print(name,'mean',level,'peak',peak)
           PY
       - uses: actions/upload-artifact@v4
