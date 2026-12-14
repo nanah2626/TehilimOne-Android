@@ -19,6 +19,7 @@ public class MainActivity extends Activity {
   private boolean fallback=false;
   @Override public void onCreate(Bundle state){
     super.onCreate(state);
+    setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
     getWindow().setStatusBarColor(Color.rgb(16,43,72));
     getWindow().setNavigationBarColor(Color.rgb(16,43,72));
     web=new WebView(this); setContentView(web);
@@ -156,7 +157,9 @@ public class MainActivity extends Activity {
           }
           voice.setSpeechRate(Math.max(.65f,Math.min(1.3f,rate)));
           voice.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-          if(voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,id)==TextToSpeech.ERROR)notifyAudio(id,false);
+          Bundle params=new Bundle();
+          params.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME,1.0f);
+          if(voice.speak(text,TextToSpeech.QUEUE_FLUSH,params,id)==TextToSpeech.ERROR)notifyAudio(id,false);
         }catch(Exception e){notifyAudio(id,false);}
       });
     }
