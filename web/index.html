@@ -360,7 +360,7 @@ function stopAudio(label='Lecture arrêtée'){
 function toggleAudio(){
  if(!queue.length)return
  paused=!paused;$('pause').textContent=paused?'Reprendre':'Pause'
- if(recorded){if(paused){recorded.pause();message('En pause')}else recorded.play().catch(()=>stopAudio('Lecture audio indisponible'));return}
+ if(recorded){if(paused){recorded.pause();message('En pause')}else {message(queue[pos].label+' · '+(pos+1)+' / '+queue.length);recorded.play().catch(()=>stopAudio('Lecture audio indisponible'))}return}
  if(paused){stopSound();message('En pause · '+queue[pos].label)}else playNext()
 }
 window.voiceDone=(id,ok)=>{
