@@ -11,7 +11,7 @@ from generate_psalm_audio import WEB, spoken_hebrew
 
 deps = tempfile.TemporaryDirectory()
 subprocess.run([sys.executable, "-m", "pip", "install", "--only-binary=:all:",
-                "--target", deps.name, "espeakng-loader==0.2.4", "lameenc==1.8.1"], check=True)
+                "--target", deps.name, "espeakng-loader==0.2.4", "lameenc==1.8.5"], check=True)
 sys.path.insert(0, deps.name)
 import espeakng_loader
 import lameenc
