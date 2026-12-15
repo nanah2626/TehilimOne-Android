@@ -3,28 +3,46 @@ def url = System.getenv('TEHILIM_URL') ?: ''
 if (url && !(url ==~ /https:\/\/[A-Za-z0-9.-]+\/?/)) throw new GradleException('TEHILIM_URL must be an HTTPS origin')
 android {
     namespace 'org.tehilimone.app'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'org.tehilimone.app.live'
         minSdk 26
-        targetSdk 35
-        versionCode 15
-        versionName '0.10.0'
+        targetSdk 36
+        versionCode 16
+        versionName '0.11.0'
         buildConfigField 'String', 'WEB_URL', '"' + url + '"'
     }
     buildTypes { debug { debuggable false } }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    sourceSets { main { assets.srcDirs = ['../web'] } }
+    sourceSets {
+        debug { assets.srcDirs = ['../web'] }
+        release { assets.srcDirs = [layout.buildDirectory.dir('playAssets')] }
+    }
 }
 
-// Provide the Android signing utility in the development artifact for offline signing.
-// No production key is available to the build runner.
-if (System.getenv('GITHUB_WORKFLOW') == 'Android preview APK' && android.defaultConfig.versionCode == 15) {
-    tasks.register('stageSigningUtility', Copy) {
-        from new File(System.getenv('ANDROID_HOME'), 'build-tools/35.0.0/lib/apksigner.jar')
-        from new File(System.getenv('ANDROID_HOME'), 'build-tools/35.0.0/NOTICE.txt')
-        into rootProject.file('output/tools')
+
+tasks.register('preparePlayAssets', Sync) {
+    from rootProject.file('web')
+    into layout.buildDirectory.dir('playAssets')
+    exclude 'siddur/**', 'android-update.json', 'audio/**'
+    filesMatching('index.html') {
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            line.replace("original=load('original8',false)", "original=false")
+                .replace('if(!sections)original=true',"""if(!sections){\$('app').innerHTML=btn('‹ Accueil',"go('home')")+' Sidour indisponible.';return}""")
+                .replace('<button onclick="flipBook()"','<button hidden style="display:none" onclick="flipBook()"')
+                .replace('Consulte les pages originales en cas de doute.', 'Consulte le texte source en cas de doute.')
+        }
     }
-    tasks.matching { it.name == 'assembleDebug' }.configureEach { finalizedBy 'stageSigningUtility' }
+}
+tasks.register('stagePlayBundle', Copy) {
+    dependsOn 'bundleRelease'
+    from layout.buildDirectory.dir('outputs/bundle/release')
+    include '*.aab'
+    into rootProject.file('output')
+}
+tasks.matching { it.name == 'mergeReleaseAssets' || it.name == 'lintVitalAnalyzeRelease' }.configureEach { dependsOn 'preparePlayAssets' }
+if (System.getenv('GITHUB_WORKFLOW') == 'Android preview APK') {
+    tasks.matching { it.name == 'assembleDebug' }.configureEach { finalizedBy 'stagePlayBundle' }
 }

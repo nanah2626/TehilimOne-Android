@@ -36,7 +36,7 @@ public final class PrayerJob extends JobService {
      Intent launch=new Intent(this,MainActivity.class).setAction("org.tehilimone.app.REFUA").addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
      PendingIntent tap=PendingIntent.getActivity(this,JOB,launch,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
      nm.notify(JOB,new Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_dialog_info)
-       .setContentTitle("Tehilim One · רפואה שלמה").setContentText("Une lecture collective vous attend. Prenez un chapitre.")
+       .setContentTitle("together יחד · רפואה שלמה").setContentText("Une lecture collective vous attend. Prenez un chapitre.")
        .setVisibility(Notification.VISIBILITY_PRIVATE).setContentIntent(tap).setAutoCancel(true).build());
      pref.edit().putLong("seen",latest).apply();
     }finally{h.disconnect();}

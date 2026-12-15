@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
               return new WebResourceResponse("audio/mpeg",null,200,"OK",
                 Collections.singletonMap("Content-Length",Integer.toString(stream.available())),stream);
             } catch(IOException missing){
-              if(p.startsWith("/audio/studies/")){
+              if(p.startsWith("/audio/")){
                 byte[] sound=Updates.fetch(p,8000000);
                 return new WebResourceResponse("audio/mpeg",null,200,"OK",Collections.singletonMap("Content-Length",Integer.toString(sound.length)),new ByteArrayInputStream(sound));
               }
@@ -114,7 +114,7 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
-        if ("https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
+        if ("https://tehilim-one.chalomraba.workers.dev/confidentialite".equals(uri.toString()) || "https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
           try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
           return true;
         }
