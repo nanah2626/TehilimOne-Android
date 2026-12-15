@@ -47,8 +47,71 @@ export default { async fetch(req,env){
    else return json({error:'Not found'},404);
    try{const r=await fetch(target+u.search,{headers:{Accept:'application/json'},redirect:'error'});if(!r.ok)return json({error:'Source unavailable'},502);return new Response(r.body,{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=900','X-Content-Type-Options':'nosniff'}});}catch{return json({error:'Source unavailable'},502);}
  }
+ if(p==='/api/refua'){
+   const origin=req.headers.get('Origin')
+   if(origin && origin!==u.origin && origin!=='https://appassets.androidplatform.net')return json({},403)
+   const cors={'Access-Control-Allow-Origin':origin||u.origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST'}
+   if(req.method==='OPTIONS')return new Response(null,{headers:cors})
+   if(req.method==='POST' && (!req.headers.get('Content-Type')?.startsWith('application/json')||Number(req.headers.get('Content-Length')||999)>512))return json({},400)
+   const stub=env.CIRCLES.get(env.CIRCLES.idFromName('refua-public-v1'))
+   const response=await stub.fetch(req)
+   return new Response(response.body,{status:response.status,headers:{...Object.fromEntries(response.headers),...cors}})
+ }
  if(p==='/api/health'&&req.method==='GET')return json({ok:true});
  return json({error:'Gone'},410);
 }};
-// Keep the binding inert so existing stored data is not destroyed.
-export class Circle extends DurableObject {async fetch(){return json({error:'Gone'},410)}}
+
+export class Circle extends DurableObject {
+ constructor(ctx,env){
+  super(ctx,env)
+  this.sql=ctx.storage.sql
+  this.sql.exec('CREATE TABLE IF NOT EXISTS books(id TEXT PRIMARY KEY, created INTEGER, owner TEXT, slots TEXT)')
+ }
+ async alarm(){
+  this.sql.exec('DELETE FROM books WHERE created<=?',Date.now()-7*86400000)
+  const next=this.sql.exec('SELECT min(created) AS t FROM books').one().t
+  if(next)await this.ctx.storage.setAlarm(next+7*86400000)
+ }
+ async fetch(req){
+  const db=this.sql
+  let body
+  if(req.method==='POST'){
+   try{body=await req.json()}catch{return json({},400)}
+   if(typeof body?.token!=='string'||!/^[a-f0-9-]{36}$/.test(body.token))return json({},400)
+  }else if(req.method!=='GET')return json({},405)
+  const now=Date.now(),week=604800000
+  const list=()=>db.exec('SELECT * FROM books WHERE created>? ORDER BY created DESC',now-week).toArray()
+  if(body){
+   const {action,id,token}=body
+   if(action==='create'){
+    const live=list()
+    if(live.length>=50||live.some(b=>b.owner===token&&b.created>now-3600000)||live.filter(b=>b.created>now-60000).length>=3)return json({},429)
+    db.exec('INSERT INTO books VALUES(?,?,?,?)',crypto.randomUUID(),now,token,'{}')
+    if(!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(now+week)
+   }else if(action!=='list'){
+    const b=list().find(x=>x.id===id)
+    if(!b)return json({},404)
+    const slots=JSON.parse(b.slots)
+    const mine=Object.keys(slots).find(k=>slots[k]?.token===token&&slots[k].until>now)
+    if(action==='cancel'&&b.owner===token)db.exec('DELETE FROM books WHERE id=?',id)
+    else {
+     if(action==='take'){
+      let n=1
+      while(n<=150&&(slots[n]===true||slots[n]?.until>now))n++
+      if(!mine&&n>150)return json({},409)
+      if(!mine)slots[n]={token,until:now+1800000}
+     }else if(mine&&Number(mine)===body.chapter&&action==='done')slots[mine]=true
+     else if(mine&&Number(mine)===body.chapter&&action==='release')delete slots[mine]
+     else return json({},409)
+     db.exec('UPDATE books SET slots=? WHERE id=?',JSON.stringify(slots),id)
+    }
+   }
+  }
+  return json(list().map(({id,created,owner,slots})=>{
+   const entries=Object.entries(JSON.parse(slots))
+   const active=entries.filter(([,v])=>v.until>now)
+   const mine=active.find(([,v])=>v.token===body?.token)
+   return {id,created,own:owner===body?.token,done:entries.filter(([,v])=>v===true).length,busy:active.length,chapter:Number(mine?.[0]||0),until:mine?.[1].until}
+  }))
+ }
+}

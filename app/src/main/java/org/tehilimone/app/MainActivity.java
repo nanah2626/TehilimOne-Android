@@ -19,6 +19,11 @@ public class MainActivity extends Activity {
   private boolean fallback=false;
   @Override public void onCreate(Bundle state){
     super.onCreate(state);
+    PrayerJob.schedule(this);
+    if(android.os.Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=0 && !getPreferences(0).getBoolean("asked",false)){
+      getPreferences(0).edit().putBoolean("asked",true).apply();
+      requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},150);
+    }
     getWindow().setStatusBarColor(Color.rgb(16,43,72));
     getWindow().setNavigationBarColor(Color.rgb(16,43,72));
     web=new WebView(this); setContentView(web);
@@ -114,7 +119,8 @@ public class MainActivity extends Activity {
       }
       @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame()&&!fallback){fallback=true;v.loadUrl(LOCAL);}}
     });
-    if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
+    if(state==null&&"org.tehilimone.app.REFUA".equals(getIntent().getAction()))web.loadUrl(LOCAL+"#refua");
+    else if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
   }
   private void notifyAudio(String id, boolean ok){
     if(id==null||!id.matches("[0-9]+"))return;
