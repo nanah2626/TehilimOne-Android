@@ -1,0 +1,7 @@
+{
+  "name": "tehilim-one",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.173.0"
+  }
+}
