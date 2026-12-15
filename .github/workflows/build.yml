@@ -35,10 +35,20 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo '::warning::Cloudflare deployment token unavailable; audio not deployed'
+            echo '::error::Cloudflare deployment token unavailable'; exit 1
           else
             # Resolve the account from the authorized token and existing worker.
-            accounts=$(curl --fail --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" 'https://api.cloudflare.com/client/v4/accounts?per_page=50')
+            set -euo pipefail
+            export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | sed -E 's/^[[:space:]]*(Bearer )?//;s/[[:space:]]+$//')"
+            if [[ ! "$CLOUDFLARE_API_TOKEN" =~ ^[A-Za-z0-9_-]+$ || "$CLOUDFLARE_API_TOKEN" == "CLOUDFLARE_API_TOKEN" ]]; then
+              echo '::error::Invalid Cloudflare token format or placeholder. Replace repository secret.'
+              exit 1
+            fi
+            accounts=$(curl --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" 'https://api.cloudflare.com/client/v4/accounts')
+            if ! jq -e '.success == true' <<< "$accounts" >/dev/null; then
+              jq -r '.errors[] | select(.code|type=="number") | "Cloudflare error code: " + (.code|tostring)' <<< "$accounts"
+              exit 1
+            fi
             selected=''
             while IFS= read -r account; do
               if curl --silent --fail -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$account/workers/services/tehilim-one" | jq -e '.success == true' >/dev/null; then
@@ -62,8 +72,6 @@ jobs:
           set -euo pipefail
           curl --fail --retry 5 --retry-delay 3 "$TEHILIM_URL/api/health" | jq -e '.ok == true'
           echo "TEHILIM_URL=$TEHILIM_URL" >> "$GITHUB_ENV"
-      - name: Keep generated Web audio out of the test APK
-        run: rm -rf web/audio/psalms-v1
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -79,8 +87,21 @@ jobs:
       - name: Verify and package APK
         run: |
           mkdir -p output
-          cp app/build/outputs/apk/debug/app-debug.apk output/TehilimOne-v0.8.0-connected.apk
+          cp app/build/outputs/apk/debug/app-debug.apk output/TehilimOne-v0.8.1-audio.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose output/*.apk
+          python3 - <<'PY'
+          import zipfile, glob, pathlib, subprocess, array
+          with zipfile.ZipFile(glob.glob("output/*.apk")[0]) as apk:
+              tracks=list(pathlib.Path("web/audio").rglob("*.mp3"))
+              assert len(tracks)>5054
+              for p in tracks:
+                  assert apk.getinfo("assets/"+str(p.relative_to("web"))).file_size==p.stat().st_size
+              for name in ["psalms-v1/fr/1/0","psalms-v1/he/119/175"]+[str(p.relative_to("web/audio").with_suffix("")) for p in tracks if "studies" in p.parts]:
+                  data=apk.read("assets/audio/"+name+".mp3")
+                  pcm=array.array("h",subprocess.check_output(["ffmpeg","-v","error","-i","pipe:0","-af","atempo=1.1","-ac","1","-ar","16000","-f","s16le","pipe:1"],input=data))
+                  assert len(pcm)>4000 and max(map(abs,pcm))>500, name
+              print("Verified audio files in APK:",len(tracks))
+          PY
           (cd output && sha256sum *.apk > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:

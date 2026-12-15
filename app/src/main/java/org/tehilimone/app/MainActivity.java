@@ -42,17 +42,36 @@ public class MainActivity extends Activity {
           if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
+          if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya))\\.mp3")){
+            try {
+              InputStream stream=getAssets().open(p.substring(1));
+              return new WebResourceResponse("audio/mpeg",null,200,"OK",
+                Collections.singletonMap("Content-Length",Integer.toString(stream.available())),stream);
+            } catch(IOException missing){
+              return response(404,"Not Found","{}");
+            }
+          }
           if("/lessons.json".equals(p)){
+            org.json.JSONObject bundled;
+            try(InputStream src=getAssets().open("lessons.json");Scanner scanner=new Scanner(src,"UTF-8")){
+              bundled=new org.json.JSONObject(scanner.useDelimiter("\\A").next());
+            }
+            try {
             HttpURLConnection h=(HttpURLConnection)new URL("https://tehilim-one.chalomraba.workers.dev/lessons.json").openConnection();
             h.setConnectTimeout(4000);h.setReadTimeout(6000);h.setInstanceFollowRedirects(false);h.setUseCaches(false);
             try{
               if(h.getResponseCode()==200)try(InputStream in=h.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
                 byte[] b=new byte[8192];int n;
                 while((n=in.read(b))!=-1){if(out.size()+n>4000000)throw new IOException();out.write(b,0,n);}
-                return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(out.toByteArray()));
+                org.json.JSONObject fresh=new org.json.JSONObject(out.toString("UTF-8"));
+                for(Iterator<String> keys=fresh.keys();keys.hasNext();){
+                  String key=keys.next();
+                  if(!bundled.has(key))bundled.put(key,fresh.get(key));
+                }
               }
             }finally{h.disconnect();}
-            return response(503,"Unavailable","{}");
+            } catch(Exception unavailable){ /* Offline lessons stay available. */ }
+            return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(bundled.toString().getBytes("UTF-8")));
           }
           if("/prayer.json".equals(p)||"/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
