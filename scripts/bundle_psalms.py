@@ -146,6 +146,13 @@ def bundle_torah(book):
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
     list(pool.map(bundle_torah,['Genesis','Exodus','Leviticus','Numbers','Deuteronomy']))
 
+# Publish the digest of the exact offline-compatible interface.
+manifest=pathlib.Path('web/android-update.json')
+metadata=json.loads(manifest.read_text())
+metadata['htmlSha256']=hashlib.sha256(pathlib.Path('web/index.html').read_bytes()).hexdigest()
+manifest.write_text(json.dumps(metadata),encoding='utf-8')
+print('Android interface SHA256',metadata['htmlSha256'])
+
 # Workers Builds runs this entry point before Wrangler publishes the web directory.
 import os
 if os.getenv("WORKERS_CI") or os.getenv("WORKERS_CI_COMMIT_SHA"):

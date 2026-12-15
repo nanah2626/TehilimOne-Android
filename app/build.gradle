@@ -5,14 +5,26 @@ android {
     namespace 'org.tehilimone.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'org.tehilimone.app'
+        applicationId 'org.tehilimone.app.live'
         minSdk 26
         targetSdk 35
-        versionCode 14
-        versionName '0.9.1'
+        versionCode 15
+        versionName '0.10.0'
         buildConfigField 'String', 'WEB_URL', '"' + url + '"'
     }
+    buildTypes { debug { debuggable false } }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main { assets.srcDirs = ['../web'] } }
+}
+
+// Provide the Android signing utility in the development artifact for offline signing.
+// No production key is available to the build runner.
+if (System.getenv('GITHUB_WORKFLOW') == 'Android preview APK' && android.defaultConfig.versionCode == 15) {
+    tasks.register('stageSigningUtility', Copy) {
+        from new File(System.getenv('ANDROID_HOME'), 'build-tools/35.0.0/lib/apksigner.jar')
+        from new File(System.getenv('ANDROID_HOME'), 'build-tools/35.0.0/NOTICE.txt')
+        into rootProject.file('output/tools')
+    }
+    tasks.matching { it.name == 'assembleDebug' }.configureEach { finalizedBy 'stageSigningUtility' }
 }

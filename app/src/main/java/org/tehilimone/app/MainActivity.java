@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
         String p=u.getEncodedPath();
         if(!"GET".equals(r.getMethod()))return response(405,"Method Not Allowed","{}");
         try {
-          if("/index.html".equals(p)||"/".equals(p))return new WebResourceResponse("text/html","UTF-8",getAssets().open("index.html"));
+          if("/index.html".equals(p)||"/".equals(p))return Updates.index(this);
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
           if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya))\\.mp3")){
@@ -53,6 +53,10 @@ public class MainActivity extends Activity {
               return new WebResourceResponse("audio/mpeg",null,200,"OK",
                 Collections.singletonMap("Content-Length",Integer.toString(stream.available())),stream);
             } catch(IOException missing){
+              if(p.startsWith("/audio/studies/")){
+                byte[] sound=Updates.fetch(p,8000000);
+                return new WebResourceResponse("audio/mpeg",null,200,"OK",Collections.singletonMap("Content-Length",Integer.toString(sound.length)),new ByteArrayInputStream(sound));
+              }
               return response(404,"Not Found","{}");
             }
           }
@@ -71,7 +75,7 @@ public class MainActivity extends Activity {
                 org.json.JSONObject fresh=new org.json.JSONObject(out.toString("UTF-8"));
                 for(Iterator<String> keys=fresh.keys();keys.hasNext();){
                   String key=keys.next();
-                  if(!bundled.has(key))bundled.put(key,fresh.get(key));
+                  bundled.put(key,fresh.get(key));
                 }
               }
             }finally{h.disconnect();}
@@ -122,6 +126,19 @@ public class MainActivity extends Activity {
     });
     if(state==null&&"org.tehilimone.app.REFUA".equals(getIntent().getAction()))web.loadUrl(LOCAL+"#refua");
     else if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
+  }
+  private boolean staged;
+  void applyWhenIdle(){
+    staged=true;
+    if(web==null||isDestroyed()||isFinishing())return;
+    web.evaluateJavascript("typeof page==='string' && page==='home' && !document.hidden && !document.querySelector('dialog[open],details[open],input:focus')",ok->{
+      if("true".equals(ok)&&web!=null&&staged){staged=false;web.reload();}
+    });
+  }
+  @Override protected void onResume(){
+    super.onResume();
+    if(staged)applyWhenIdle();
+    Updates.check(this);
   }
   private void notifyAudio(String id, boolean ok){
     if(id==null||!id.matches("[0-9]+"))return;
