@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
         String p=u.getEncodedPath();
         if(!"GET".equals(r.getMethod()))return response(405,"Method Not Allowed","{}");
         try {
-          if("/index.html".equals(p)||"/".equals(p))return Updates.index(this);
+          if("/index.html".equals(p)||"/".equals(p))return Updates.index(MainActivity.this);
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
           if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya))\\.mp3")){

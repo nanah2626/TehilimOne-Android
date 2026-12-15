@@ -63,15 +63,21 @@ public final class Updates {
   }
   new Thread(()->{
    try{
+    File[] old=a.getCacheDir().listFiles((dir,name)->name.matches("upgrade-[0-9]+[.]apk"));
+    if(old!=null)for(File f:old){
+      try{if(Integer.parseInt(f.getName().substring(8,f.getName().length()-4))<=BuildConfig.VERSION_CODE)f.delete();}catch(NumberFormatException ignored){}
+    }
     JSONObject info=new JSONObject(new String(fetch("/android-update.json",16384),StandardCharsets.UTF_8));
     int code=info.optInt("versionCode");
     String hash=info.optString("apkSha256");
+    try{
     if(code>BuildConfig.VERSION_CODE&&hash.matches("[0-9a-f]{64}")){
      File apk=new File(a.getCacheDir(),"upgrade-"+code+".apk");
      if((apk.exists()||!a.getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered())&&prepare(a,apk,code,hash))
        a.runOnUiThread(()->offer(a,apk,code,hash));
      else if(!apk.exists())a.runOnUiThread(()->offer(a,apk,code,hash));
     }
+    }catch(Exception ignored){/* The small interface update is independent. */}
     if(info.optInt("minShell",Integer.MAX_VALUE)>BuildConfig.VERSION_CODE)return;
     String digest=info.getString("htmlSha256");
     if(!digest.matches("[0-9a-f]{64}"))return;
@@ -117,7 +123,8 @@ public final class Updates {
   }finally{h.disconnect();tmp.delete();}
  }
  static void offer(MainActivity a,File apk,int code,String hash){
-  if(a.isFinishing()||a.isDestroyed()||!a.hasWindowFocus())return;
+  if(a.isFinishing()||a.isDestroyed())return;
+  if(!a.hasWindowFocus()){synchronized(lock){last=0;}return;}
   new AlertDialog.Builder(a).setTitle("Mise à jour de Tehilim One")
    .setMessage(apk.exists()?"La mise à jour est prête. Vos réglages seront conservés.":"Télécharger la mise à jour Android maintenant ? Des données mobiles peuvent être utilisées.")
    .setNegativeButton("Plus tard",null).setPositiveButton("Mettre à jour",(d,w)->{
