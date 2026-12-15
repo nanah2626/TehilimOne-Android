@@ -27,43 +27,6 @@ jobs:
           python3 scripts/generate_study_audio.py
           python3 scripts/generate_psalm_audio.py
           find web/audio/studies -name '*.mp3' -size +0c | grep -q .
-      - name: Deploy generated audio and web application
-        id: deploy
-        continue-on-error: true
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo '::error::Cloudflare deployment token unavailable'; exit 1
-          else
-            # Resolve the account from the authorized token and existing worker.
-            set -euo pipefail
-            export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | sed -E 's/^[[:space:]]*(Bearer )?//;s/[[:space:]]+$//')"
-            if [[ ! "$CLOUDFLARE_API_TOKEN" =~ ^[A-Za-z0-9_-]+$ || "$CLOUDFLARE_API_TOKEN" == "CLOUDFLARE_API_TOKEN" ]]; then
-              echo '::error::Invalid Cloudflare token format or placeholder. Replace repository secret.'
-              exit 1
-            fi
-            accounts=$(curl --silent --show-error -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" 'https://api.cloudflare.com/client/v4/accounts')
-            if ! jq -e '.success == true' <<< "$accounts" >/dev/null; then
-              jq -r '.errors[] | select(.code|type=="number") | "Cloudflare error code: " + (.code|tostring)' <<< "$accounts"
-              exit 1
-            fi
-            selected=''
-            while IFS= read -r account; do
-              if curl --silent --fail -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$account/workers/services/tehilim-one" | jq -e '.success == true' >/dev/null; then
-                if [ -n "$selected" ]; then echo 'Multiple matching accounts; refusing ambiguous deployment'; exit 1; fi
-                selected="$account"
-              fi
-            done < <(echo "$accounts" | jq -r '.result[].id')
-            if [ -z "$selected" ]; then echo 'Existing worker not accessible with configured token'; exit 1; fi
-            export CLOUDFLARE_ACCOUNT_ID="$selected"
-            npx --yes wrangler@4 deploy
-            for f in "$(find web/audio/studies -name '*.mp3' -print -quit)" web/audio/psalms-v1/fr/1/0.mp3 web/audio/psalms-v1/he/119/175.mp3; do
-              curl --fail --retry 3 "https://tehilim-one.chalomraba.workers.dev/${f#web/}?verify=${GITHUB_SHA}" -o /tmp/tehilim-verify.mp3
-              ffprobe -v error -select_streams a:0 -show_entries stream=codec_name /tmp/tehilim-verify.mp3 | grep -q mp3
-            done
-          fi
       - name: Verify connected service
         continue-on-error: true
         env:
@@ -108,6 +71,20 @@ jobs:
           name: TEHILIM-ONE-APK
           path: output/
           if-no-files-found: error
-      - name: Report deployment failure after APK packaging
-        if: steps.deploy.outcome != 'success'
-        run: exit 1
+      - name: Verify Workers Builds publication and decode public recordings
+        run: |
+          set -euo pipefail
+          url=https://tehilim-one.chalomraba.workers.dev
+          for attempt in {1..35}; do
+            if [[ "$(curl -fsS --max-time 10 "$url/audio/build.txt?check=$GITHUB_SHA-$attempt" || true)" == "$GITHUB_SHA" ]]; then
+              for f in "$(find web/audio/studies -name '*.mp3' -print -quit)" web/audio/psalms-v1/fr/1/0.mp3 web/audio/psalms-v1/he/119/175.mp3; do
+                curl -fsS --retry 3 "$url/${f#web/}?verify=$GITHUB_SHA" -o /tmp/recording.mp3
+                ffprobe -v error -select_streams a:0 -show_entries stream=codec_name /tmp/recording.mp3 | grep -q mp3
+                ffmpeg -v error -xerror -i /tmp/recording.mp3 -f null -
+              done
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Workers Builds did not publish the audio for this commit"
+          exit 1

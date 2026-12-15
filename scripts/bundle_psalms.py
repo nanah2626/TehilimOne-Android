@@ -128,3 +128,9 @@ def bundle_prayer():
         services.append(blocks)
     pathlib.Path('web/prayer.json').write_text(json.dumps(services,ensure_ascii=False),encoding='utf-8')
 bundle_prayer()
+
+# Workers Builds runs this entry point before Wrangler publishes the web directory.
+import os
+if os.getenv("WORKERS_CI") or os.getenv("WORKERS_CI_COMMIT_SHA"):
+    import subprocess, sys
+    subprocess.run([sys.executable, "scripts/workers_audio.py"], check=True)
