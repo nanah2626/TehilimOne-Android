@@ -129,6 +129,23 @@ def bundle_prayer():
     pathlib.Path('web/prayer.json').write_text(json.dumps(services,ensure_ascii=False),encoding='utf-8')
 bundle_prayer()
 
+def bundle_torah(book):
+    source="https://storage.googleapis.com/sefaria-export/json/Tanakh/Torah/"+book+"/"
+    result={}
+    for lang,directory,title in [('he','Hebrew','Miqra according to the Masorah'),('fr','English','Bible du Rabbinat 1899 [fr]')]:
+        data=get(source+directory+'/'+urllib.parse.quote(title+'.json'))
+        if data.get('versionTitle')!=title or not allowed(data.get('license')):
+            raise ValueError((book,title,data.get('license')))
+        result[lang]=[[clean(v) for v in chapter] for chapter in data['text']]
+        result[lang+'Credit']='Sefaria · '+title+' · '+data['license']+' · '+str(data.get('versionSource',''))
+    expected={'Genesis':50,'Exodus':40,'Leviticus':27,'Numbers':36,'Deuteronomy':34}
+    if any(len(result[k])!=expected[book] for k in ('he','fr')): raise ValueError(book)
+    gaps=[(i,len(h),len(f)) for i,(h,f) in enumerate(zip(result['he'],result['fr']),1) if len(h)!=len(f) or not all(h+f)]
+    print('Torah verification',book,sum(map(len,result['he'])),gaps,flush=True)
+    pathlib.Path('web/torah'+book+'.json').write_text(json.dumps(result,ensure_ascii=False),encoding='utf-8')
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    list(pool.map(bundle_torah,['Genesis','Exodus','Leviticus','Numbers','Deuteronomy']))
+
 # Workers Builds runs this entry point before Wrangler publishes the web directory.
 import os
 if os.getenv("WORKERS_CI") or os.getenv("WORKERS_CI_COMMIT_SHA"):

@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
             } catch(Exception unavailable){ /* Offline lessons stay available. */ }
             return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(bundled.toString().getBytes("UTF-8")));
           }
+          if(p!=null&&p.matches("/torah(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)[.]json"))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           if("/prayer.json".equals(p)||"/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");

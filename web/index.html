@@ -433,7 +433,11 @@ function passage(ref){
  return [i,+m[1],+m[2],+(m[3]||m[1]),+(m[4]||m[2])]
 }
 let selectedTorah,torahMode=load('torahMode','both'),torahRequest=0
-const chaptersCache=new Map()
+const chaptersCache=new Map(),volumes=new Map()
+async function volume(i){
+ if(!volumes.has(i))volumes.set(i,asset('torah'+booksOfTorah[i]).catch(()=>{volumes.delete(i);return null}))
+ return volumes.get(i)
+}
 function torahPanel(){
  const day=passage(lesson()?.ref)
  const [i,c]=selectedTorah||day||[0,1]
@@ -452,6 +456,8 @@ async function torahChapter(i,c,lang){
  const ref=booksOfTorah[i]+'.'+c
  const id=ref+lang
  if(chaptersCache.has(id))return chaptersCache.get(id)
+ const local=await volume(i)
+ if(local?.[lang]?.[c-1]?.length)return local[lang][c-1]
  const v=lang==='fr'?'french|Bible du Rabbinat 1899 [fr]':'hebrew'
  const data=await api('texts/'+ref,{version:v,fill_in_missing_segments:0,return_format:'text_only'})
  const edition=data.versions?.find(x=>lang==='fr' ? /Bible du Rabbinat/i.test(x.versionTitle) : x.language==='he'||x.actualLanguage==='he')
@@ -481,6 +487,9 @@ async function showTorah(){
    if(lines)html+='<section><small>'+c+', '+n+'</small>'+lines+'</section>'
   }
  }
+ const local=await volume(i)
+ if(request!==torahRequest||!target.isConnected)return
+ if(local)target.nextElementSibling.textContent=langs.map(k=>local[k+'Credit']).join(' · ')
  target.innerHTML=(missing||!html?'<p>Une partie du texte est indisponible. '+btn('Réessayer','showTorah()')+'</p>':'')+html
 }
 
@@ -558,7 +567,7 @@ function read(){
  html+='<h2>Téhilim '+n+'</h2><div class="read" dir="rtl" lang="he">'+verses.map((v,i)=>'<bdi id="v'+n+'_'+(i+r.first)+'"><span>'+ (i+1+r.first)+'</span> '+esc(v)+(frText&&load('showFR',true)?'<bdi dir="ltr" lang="fr" class="tr">'+esc(frText[n-1][i+r.first])+'</bdi>':'')+'</bdi>').join(' ')+'</div>'
  }
  const nav='<div class="row">'+btn('‹','move(-1)')+'<select aria-label="Chapitre" onchange="chapter=+this.value;go(page)">'+Array.from({length:150},(_,i)=>'<option '+(i+1===chapter?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select>'+btn('›','move(1)')+'</div>'
- return player(true)+(frText?'<label><input type="checkbox" style="vertical-align:middle" '+(load('showFR',true)?'checked':'')+' onchange="stopAudio();save(\'showFR\',this.checked);render()"> Afficher la traduction française</label>':'<p>Traduction indisponible</p>')+(readingBook?'':all?nav:'<p>'+fmt(key,{calendar:'hebrew',day:'numeric',month:'long'})+' · '+r.label+'</p>')+html+(all?nav:'')+'<footer><small>'+esc(psalms.credit)+'<br>Bible du Rabbinat 1899 · Sefaria · Domaine public'+'</small></footer>'
+ return player(true)+(frText?'<label><input type="checkbox" style="vertical-align:middle" '+(load('showFR',true)?'checked':'')+' onchange="stopAudio();save(\'showFR\',this.checked);render()"> Afficher la traduction française</label>':'<p>Traduction indisponible</p>')+(readingBook?'':all?nav:'<p>'+fmt(key,{calendar:'hebrew',day:'numeric',month:'long'})+' · '+r.label+'</p>')+html+(all&&!readingBook?nav:'')+'<footer><small>'+esc(psalms.credit)+'<br>Bible du Rabbinat 1899 · Sefaria · Domaine public'+'</small></footer>'
 }
 function move(d){chapter=Math.max(1,Math.min(150,chapter+d));go(page)}
 function render(){
