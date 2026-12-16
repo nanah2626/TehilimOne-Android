@@ -78,23 +78,45 @@ public final class Updates {
      else if(!apk.exists())a.runOnUiThread(()->offer(a,apk,code,hash));
     }
     }catch(Exception ignored){/* The small interface update is independent. */}
-    if(info.optInt("minShell",Integer.MAX_VALUE)>BuildConfig.VERSION_CODE)return;
+    if(!stage(a,info))return;
+    a.runOnUiThread(()->a.applyWhenIdle());
+   }catch(Exception unavailable){/* Keep the installed version offline. */}
+   finally{synchronized(lock){busy=false;}}
+  },"TehilimUpdates").start();
+ }
+ static boolean stage(MainActivity a,JSONObject info)throws Exception{
+    if(info.optInt("minShell",Integer.MAX_VALUE)>BuildConfig.VERSION_CODE)throw new IOException();
     String digest=info.getString("htmlSha256");
-    if(!digest.matches("[0-9a-f]{64}"))return;
-    try(InputStream current=index(a).getData()){if(sha(read(current,MAX)).equals(digest))return;}
+    if(!digest.matches("[0-9a-f]{64}"))throw new IOException();
+    try(InputStream current=index(a).getData()){if(sha(read(current,MAX)).equals(digest))return false;}
     byte[] html=fetch("/?android="+digest,MAX);
-    if(!sha(html).equals(digest))return;
+    if(!sha(html).equals(digest))throw new IOException();
     String pageText=new String(html,StandardCharsets.UTF_8);
-    if(!pageText.contains("function render()")||!pageText.contains("</html>"))return;
+    if(!pageText.contains("function render()")||!pageText.contains("</html>"))throw new IOException();
     File tmp=File.createTempFile("new-ui-",".tmp",a.getFilesDir());
     try{
      try(FileOutputStream out=new FileOutputStream(tmp)){out.write(html);out.getFD().sync();}
      synchronized(lock){if(!tmp.renameTo(page(a)))throw new IOException();}
     }finally{tmp.delete();}
-    a.runOnUiThread(()->a.applyWhenIdle());
-   }catch(Exception unavailable){/* Keep the installed version offline. */}
-   finally{synchronized(lock){busy=false;}}
-  },"TehilimUpdates").start();
+
+    return true;
+ }
+ static String manual(MainActivity a)throws Exception{
+  synchronized(lock){if(busy)return "busy";busy=true;}
+  try{
+   JSONObject info=new JSONObject(new String(fetch("/android-update.json",16384),StandardCharsets.UTF_8));
+   int code=info.optInt("versionCode");
+   String hash=info.optString("apkSha256");
+   if(code>BuildConfig.VERSION_CODE&&hash.matches("[0-9a-f]{64}")){
+    File apk=new File(a.getCacheDir(),"upgrade-"+code+".apk");
+    a.runOnUiThread(()->offer(a,apk,code,hash));
+    return "apk";
+   }
+   if(info.optInt("minShell",Integer.MAX_VALUE)>BuildConfig.VERSION_CODE)return "required";
+   boolean changed=stage(a,info);
+   if(changed)a.staged=true;
+   return a.staged?"ready":"current";
+  }finally{synchronized(lock){busy=false;}}
  }
  static boolean verify(Context c,File apk,int code,String hash)throws Exception{
   MessageDigest md=MessageDigest.getInstance("SHA-256");

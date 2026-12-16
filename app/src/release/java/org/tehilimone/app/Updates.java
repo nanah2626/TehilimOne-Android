@@ -4,6 +4,7 @@ import android.webkit.WebResourceResponse;
 import java.io.*;
 import java.net.*;
 public final class Updates {
+ static String manual(MainActivity a){return "play";}
  static void check(MainActivity a) { /* Google Play manages Android updates. */ }
  static WebResourceResponse index(Context c) throws IOException {
   return new WebResourceResponse("text/html","UTF-8",c.getAssets().open("index.html"));

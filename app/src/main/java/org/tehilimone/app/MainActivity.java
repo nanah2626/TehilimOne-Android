@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
         String p=u.getEncodedPath();
         if(!"GET".equals(r.getMethod()))return response(405,"Method Not Allowed","{}");
         try {
-          if("/index.html".equals(p)||"/".equals(p))return Updates.index(MainActivity.this);
+          if("/index.html".equals(p)||"/".equals(p)){if(r.isForMainFrame())staged=false;return Updates.index(MainActivity.this);}
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
           if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya))\\.mp3")){
@@ -60,7 +60,14 @@ public class MainActivity extends Activity {
               return response(404,"Not Found","{}");
             }
           }
+          if("/check-updates".equals(p)){
+            String status;
+            try {status=Updates.manual(MainActivity.this);}catch(Exception e){status="error";}
+            return new WebResourceResponse("application/json","UTF-8",200,"OK",Collections.singletonMap("Cache-Control","no-store"),
+              new ByteArrayInputStream(org.json.JSONObject.quote(status).getBytes("UTF-8")));
+          }
           if("/lessons.json".equals(p)){
+            boolean online=false;
             org.json.JSONObject bundled;
             try(InputStream src=getAssets().open("lessons.json");Scanner scanner=new Scanner(src,"UTF-8")){
               bundled=new org.json.JSONObject(scanner.useDelimiter("\\A").next());
@@ -77,9 +84,11 @@ public class MainActivity extends Activity {
                   String key=keys.next();
                   bundled.put(key,fresh.get(key));
                 }
+                online=fresh.length()>0;
               }
             }finally{h.disconnect();}
             } catch(Exception unavailable){ /* Offline lessons stay available. */ }
+            if(!online&&"1".equals(u.getQueryParameter("manual")))return response(503,"Offline","{}");
             return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(bundled.toString().getBytes("UTF-8")));
           }
           if(p!=null&&p.matches("/torah(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)[.]json"))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
@@ -127,7 +136,7 @@ public class MainActivity extends Activity {
     if(state==null&&"org.tehilimone.app.REFUA".equals(getIntent().getAction()))web.loadUrl(LOCAL+"#refua");
     else if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
   }
-  private boolean staged;
+  volatile boolean staged;
   void applyWhenIdle(){
     staged=true;
     if(web==null||isDestroyed()||isFinishing())return;
@@ -158,6 +167,7 @@ public class MainActivity extends Activity {
     return available;
   }
   public class VoiceBridge {
+    @JavascriptInterface public String installedVersion(){return BuildConfig.VERSION_NAME;}
     @JavascriptInterface public String list(String lang){
       org.json.JSONArray a=new org.json.JSONArray();
       try{for(android.speech.tts.Voice v:voices(lang))a.put(new org.json.JSONArray().put(v.getName()).put(v.isNetworkConnectionRequired()));}catch(Exception ignored){}

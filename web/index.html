@@ -289,6 +289,49 @@ function letters(value){
  else s+=(' יכלמנסעפצ'[Math.floor(n/10)]+' אבגדהוזחט'[n%10]).replaceAll(' ','')
  return s.length===1?s+'׳':s.slice(0,-1)+'״'+s.slice(-1)
 }
+let checking=false,checkText='',ready=false,playStore=false
+function settings(){
+ const version=window.TogetherVoice?.installedVersion?.()
+ const stamp=load('lastConfigCheck',0)
+ return `<h1>Paramètres</h1><section style="background:#102b48;color:white;padding:20px;border-radius:20px">
+ <h2 class="gold">Mises à jour</h2><p>together יחד · ${version?'Android '+esc(version):window.TogetherVoice?'Android':'Web'}</p>
+ <p>Actualise les études et vérifie la configuration sans effacer tes préférences.</p>
+ <button style="width:100%;background:#ffe2a4;color:#102b48;font-weight:bold" onclick="checkConfig()" ${checking?'disabled':''}>${checking?'Vérification…':ready?'Appliquer la mise à jour':'Vérifier les mises à jour'}</button>
+ <p role="status" aria-live="polite">${esc(checkText)}</p>
+ ${playStore?'<a href="https://play.google.com/store/apps/details?id=org.tehilimone.app.live">Ouvrir Google Play</a>':''}
+ ${stamp?'<small style="color:#c8e5ff">Dernière vérification réussie<br>'+new Date(stamp).toLocaleString('fr-FR')+'</small>':''}
+ </section>`
+}
+async function checkConfig(){
+ if(checking)return
+ if(ready){location.reload();return}
+ checking=true;checkText='';render()
+ try{
+  const get=async path=>{
+   const r=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(30000)})
+   if(!r.ok)throw Error()
+   return r.json()
+  }
+  const android=window.location?.hostname==='appassets.androidplatform.net'
+  const status=async()=>{
+   if(!android){
+    const meta=await get('/android-update.json')
+    if(!/^[a-f0-9]{64}$/.test(meta.htmlSha256))throw Error()
+    return 'web'
+   }
+   if(!window.TogetherVoice?.installedVersion)return 'legacy'
+   return get('/check-updates')
+  }
+  const [result,studies]=await Promise.all([status(),syncLessons(true)])
+  playStore=result==='play'
+  ready=['web','ready'].includes(result)
+  const messages={web:'Recharge la page pour appliquer la dernière configuration.',ready:'Nouvelle configuration prête.',apk:'Une nouvelle version Android est disponible.',required:'Une version Android plus récente est nécessaire.',busy:'Vérification automatique en cours. Réessaie dans un instant.',legacy:'La configuration se vérifie automatiquement au retour dans l’application. Installe la version 0.12.0 pour forcer la vérification.',play:'Google Play gère les mises à jour Android.',current:'Configuration à jour.'}
+  if(!Object.prototype.hasOwnProperty.call(messages,result))throw Error()
+  checkText=messages[result]+' '+(studies?'Études actualisées.':'Études en ligne indisponibles.')
+  if(studies&&!['busy','legacy'].includes(result))save('lastConfigCheck',Date.now())
+ }catch{checkText='Vérification impossible. Vérifie ta connexion et réessaie. Tes réglages sont conservés.'}
+ finally{checking=false;if(page==='settings')render()}
+}
 function home(){
  const sat=shiftedDay(key,6-noon(key).getUTCDay()),fri=shiftedDay(sat,-1)
  const find=(cat,date)=>events.find(e=>e.category===cat&&e.date.startsWith(date))
@@ -296,7 +339,7 @@ function home(){
  const next=events.find(e=>['holiday','roshchodesh'].includes(e.category)&&e.date.slice(0,10)>=key&&!e.title?.startsWith('Erev'))
  const h={calendar:'hebrew',day:'numeric',month:'long',year:'numeric'},short=d=>fmt(d,{day:'numeric',month:'short'})
  const rows=[['sunrise','Lever du soleil'],['sofZmanShmaBaalHatanya','Fin du Chéma · Baal Hatanya'],['chatzot','Midi solaire'],['sunset','Coucher du soleil'],['tzaisBaalHatanya','Nuit · Baal Hatanya']]
- return `<div class="row"><button onclick="go('city')">⌖ &nbsp; ${esc(city[0])} &nbsp; ▾</button></div>
+ return `<div class="row"><button onclick="go('city')">⌖ &nbsp; ${esc(city[0])} &nbsp; ▾</button><button aria-label="Paramètres" style="flex:0 0 48px;font-size:22px;padding:4px" onclick="go(\'settings\')">⚙</button></div>
  <p class="date">${fmt(civil,{dateStyle:'full'})}</p>
  <h1 dir="rtl">${fmt(key,h,'he').replace(/\d+/g,letters)}</h1>
  <small>${fmt(key,h).replace(' A. M.','')} ${key!==civil?'· après le coucher du soleil':!times.sunset&&!manual?'· date de journée':''}</small>
@@ -544,14 +587,16 @@ function studyView(){
  (page==='torahreading'?'<div id="portion">'+torahPanel()+'</div>':'')+
  '<a href="'+study(page)+'">Lire le texte sur FR.Chabad.org ↗</a>'
 }
-async function syncLessons(){
+async function syncLessons(force=false){
  try{
- const r=await fetch('/lessons.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ const r=await fetch(force?'/lessons.json?manual=1':'/lessons.json',{cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error()
  const data=await r.json()
- for(const [d,row] of Object.entries(data))if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&['tanya','torahreading'].every(k=>typeof row[k]?.text==='string'&&typeof row[k]?.ref==='string'))lessons[d]=row
+ let received=false
+ for(const [d,row] of Object.entries(data))if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&['tanya','torahreading'].every(k=>typeof row[k]?.text==='string'&&typeof row[k]?.ref==='string')){lessons[d]=row;received=true}
  save('lessons7',lessons)
  if($('missing')&&lesson())render()
+ return received
  }catch{if($('missing'))$('missing').textContent='Connexion indisponible. Seules les études enregistrées sont accessibles.'}
 }
 
@@ -577,7 +622,7 @@ function render(){
  const reader=['daily','all'].includes(page)
  const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
  if(page==='city')choices=defaults
- $('app').innerHTML=page==='home'?home():head+(reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ $('app').innerHTML=page==='home'?home():head+(page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
  if(page==='torahreading')showTorah()
  if(readingBook&&reader){
   $('app').querySelector('header button').outerHTML=btn('‹ Demandes',"go('refua')")
