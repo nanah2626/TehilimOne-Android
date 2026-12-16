@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
-        if ("https://tehilim-one.chalomraba.workers.dev/confidentialite".equals(uri.toString()) || "https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
+        if (("https://play.google.com/store/apps/details?id="+getPackageName()).equals(uri.toString()) || "https://tehilim-one.chalomraba.workers.dev/confidentialite".equals(uri.toString()) || "https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
           try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
           return true;
         }

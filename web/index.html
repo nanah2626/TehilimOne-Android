@@ -295,7 +295,7 @@ function settings(){
  const stamp=load('lastConfigCheck',0)
  return `<h1>Paramètres</h1><section style="background:#102b48;color:white;padding:20px;border-radius:20px">
  <h2 class="gold">Mises à jour</h2><p>together יחד · ${version?'Android '+esc(version):window.TogetherVoice?'Android':'Web'}</p>
- <p>Actualise les études et vérifie la configuration sans effacer tes préférences.</p>
+ <p>${window.TogetherVoice&&!version?'Actualise les études. La configuration est vérifiée automatiquement au retour dans l’application.':playStore?'Actualise les études et consulte les mises à jour sur Google Play.':'Vérifie la configuration et actualise les études sans effacer tes préférences.'}</p>
  <button style="width:100%;background:#ffe2a4;color:#102b48;font-weight:bold" onclick="checkConfig()" ${checking?'disabled':''}>${checking?'Vérification…':ready?'Appliquer la mise à jour':'Vérifier les mises à jour'}</button>
  <p role="status" aria-live="polite">${esc(checkText)}</p>
  ${playStore?'<a href="https://play.google.com/store/apps/details?id=org.tehilimone.app.live">Ouvrir Google Play</a>':''}
