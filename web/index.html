@@ -614,9 +614,6 @@ async function prayer(action='list',id,n,fields={},form){
   }
  }finally{requestBusy=false}
 }
-setInterval(()=>{
- if(page==='refua'&&!document.hidden&&!requestBusy&&!document.querySelector('details[open],button:focus')&&!$('notice')?.textContent)prayer()
-},30000)
 function readingControls(){
  return '<p>רפואה שלמה · Chapitre '+chapter+' réservé jusqu’à '+new Date(readingBook.until).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</p>'+btn('J’ai terminé ce chapitre',"prayer('done','"+readingBook.id+"',"+chapter+")")+'<p role="status" id="notice"></p>'
 }
@@ -676,5 +673,8 @@ window.addEventListener('pagehide',()=>{if(page==='book')bookmark();stopAudio()}
 zoom(0);refresh();syncLessons()
 if(window.location?.hash==='#refua')go('refua')
 function tick(){if(!manual&&page==='home'&&(civil!==today()||key!==effective()))refresh()}
+setInterval(()=>{
+ if(page==='refua'&&!document.hidden&&!requestBusy&&!document.querySelector('details[open],button:focus')&&!$('notice')?.textContent)prayer()
+},30000)
 setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 </script></body></html>
