@@ -52,7 +52,7 @@ export default { async fetch(req,env){
    if(origin && origin!==u.origin && origin!=='https://appassets.androidplatform.net')return json({},403)
    const cors={'Access-Control-Allow-Origin':origin||u.origin,'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET, POST'}
    if(req.method==='OPTIONS')return new Response(null,{headers:cors})
-   if(req.method==='POST' && (!req.headers.get('Content-Type')?.startsWith('application/json')||Number(req.headers.get('Content-Length')||999)>512))return json({},400)
+   if(req.method==='POST' && (!req.headers.get('Content-Type')?.startsWith('application/json')||Number(req.headers.get('Content-Length')||9999)>2048))return json({},400)
    const stub=env.CIRCLES.get(env.CIRCLES.idFromName('refua-public-v1'))
    const response=await stub.fetch(req)
    return new Response(response.body,{status:response.status,headers:{...Object.fromEntries(response.headers),...cors}})
@@ -65,10 +65,12 @@ export class Circle extends DurableObject {
  constructor(ctx,env){
   super(ctx,env)
   this.sql=ctx.storage.sql
+  this.sql.exec('CREATE TABLE IF NOT EXISTS intentions(id TEXT PRIMARY KEY, name TEXT, comment TEXT, hidden INTEGER DEFAULT 0)')
   this.sql.exec('CREATE TABLE IF NOT EXISTS books(id TEXT PRIMARY KEY, created INTEGER, owner TEXT, slots TEXT)')
  }
  async alarm(){
   this.sql.exec('DELETE FROM books WHERE created<=?',Date.now()-7*86400000)
+  this.sql.exec('DELETE FROM intentions WHERE id NOT IN (SELECT id FROM books)')
   const next=this.sql.exec('SELECT min(created) AS t FROM books').one().t
   if(next)await this.ctx.storage.setAlarm(next+7*86400000)
  }
@@ -83,17 +85,39 @@ export class Circle extends DurableObject {
   const list=()=>db.exec('SELECT * FROM books WHERE created>? ORDER BY created DESC',now-week).toArray()
   if(body){
    const {action,id,token}=body
-   if(action==='create'){
+   if(action==='create'||action==='edit'){
+    const {name='',comment=''}=body
+    if(typeof name!=='string'||typeof comment!=='string'||name.length>55||comment.length>160)return json({},422)
+    const clean=v=>v.normalize('NFC').trim().replace(/[ \n\r]+/g,' ')
+    const n=clean(name),c=clean(comment)
+    if((n||c)&&(body.consent!==true||body.publicText!==true||
+       (n&&!/^[\p{L}][\p{L}\p{M} ’'״׳־-]*$/u.test(n))||
+       (c&&!/^[\p{L}\p{M} ’'״׳־,.!?…«»()-]+$/u.test(c))||
+       /[\p{L}]\.[\p{L}]|www|https?|gmail|whatsapp|téléphone|adresse|diagnostic/iu.test(c)))return json({},422)
+    if(action==='edit'){
+     const book=list().find(row=>row.id===id&&row.owner===token)
+     if(!book)return json({},404)
+     if(db.exec('SELECT hidden FROM intentions WHERE id=? AND hidden=1',id).toArray().length)return json({},409)
+     db.exec('INSERT OR REPLACE INTO intentions(id,name,comment) VALUES(?,?,?)',id,n,c)
+    }else{
     const live=list()
     if(live.length>=50||live.some(b=>b.owner===token&&b.created>now-3600000)||live.filter(b=>b.created>now-60000).length>=3)return json({},429)
-    db.exec('INSERT INTO books VALUES(?,?,?,?)',crypto.randomUUID(),now,token,'{}')
+    const key=crypto.randomUUID()
+    db.exec('INSERT INTO books VALUES(?,?,?,?)',key,now,token,'{}')
+    if(n||c)db.exec('INSERT INTO intentions(id,name,comment) VALUES(?,?,?)',key,n,c)
     if(!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(now+week)
+    }
    }else if(action!=='list'){
     const b=list().find(x=>x.id===id)
     if(!b)return json({},404)
     const slots=JSON.parse(b.slots)
     const mine=Object.keys(slots).find(k=>slots[k]?.token===token&&slots[k].until>now)
-    if(action==='cancel'&&b.owner===token)db.exec('DELETE FROM books WHERE id=?',id)
+    if(action==='cancel'&&b.owner===token){
+     db.exec('DELETE FROM intentions WHERE id=?',id)
+     db.exec('DELETE FROM books WHERE id=?',id)
+    }else if(action==='report'&&b.owner!==token){
+     db.exec("UPDATE intentions SET hidden=1,name='',comment='' WHERE id=?",id)
+    }
     else {
      if(action==='take'){
       let n=1
@@ -107,11 +131,13 @@ export class Circle extends DurableObject {
     }
    }
   }
+  const texts=new Map(body?.publicText===true?db.exec('SELECT id,name,comment,hidden FROM intentions').toArray().map(t=>[t.id,t]):[])
   return json(list().map(({id,created,owner,slots})=>{
    const entries=Object.entries(JSON.parse(slots))
    const active=entries.filter(([,v])=>v.until>now)
    const mine=active.find(([,v])=>v.token===body?.token)
-   return {id,created,own:owner===body?.token,done:entries.filter(([,v])=>v===true).length,busy:active.length,chapter:Number(mine?.[0]||0),until:mine?.[1].until}
+   const t=texts.get(id)
+   return {id,created,...(t&&!t.hidden?{name:t.name,comment:t.comment}:{}),...(t?.hidden&&owner===body?.token?{hidden:true}:{}),own:owner===body?.token,done:entries.filter(([,v])=>v===true).length,busy:active.length,chapter:Number(mine?.[0]||0),until:mine?.[1].until}
   }))
  }
 }
