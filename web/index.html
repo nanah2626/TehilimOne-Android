@@ -82,7 +82,7 @@ body.sky{background:radial-gradient(ellipse at 76% 18%,#11345a85,transparent 46%
 .planet canvas{width:100%;max-width:450px;height:auto;aspect-ratio:1;touch-action:pan-y pinch-zoom;cursor:grab;display:block;position:absolute;top:50%;transform:translateY(-50%);border-radius:50%}
 .planet canvas:active{cursor:grabbing}
 .planet:before{content:'';width:100%;max-width:420px;aspect-ratio:1;display:block}
-.planet .pinLabel{position:absolute;bottom:5.5%;padding:4px 13px;color:#dcedff;font-size:13px;max-width:98%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.planet .pinLabel{position:absolute;bottom:1.3%;padding:4px 13px;color:#dcedff;font-size:13px;max-width:98%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
 .pinLabel:before{content:'';display:inline-block;border-radius:50%;width:7px;height:7px;background:#ffdf92;box-shadow:0 0 10px #ffbf50;margin-right:8px;vertical-align:2px}
 .sky .schedule{background:#10274391;margin:0 0 22px;border:1px solid var(--line);padding:0 18px;border-radius:16px}
 .schedule summary{display:flex;gap:10px;align-items:center;min-height:53px;font-weight:600;font-size:15px}
@@ -627,7 +627,7 @@ function home(){
  <div class="shab"><div><small>Chabbat · ${short(sat)}</small><h2 dir="rtl">${esc(par?.hebrew||par?.title||'שבת')}</h2></div>
  <div class="times3"><div><em>Vendredi</em><b>${clock(start?.eventTime||start?.date)}</b></div><i></i><div><em>Samedi</em><b>${clock(end?.eventTime||end?.date)}</b></div></div></div>
  ${!start||!end?'<small>'+(pending?'Chargement des horaires…':'Horaires incomplets · vérifier localement')+'</small>':''}
- ${next?'<p class="upcoming">'+icon(star,15)+short(next.date.slice(0,10))+' · '+esc(next.title||next.hebrew)+'</p>':''}
+ ${next?'<p class="upcoming">'+icon(star,15)+short(next.date.slice(0,10))+' · '+esc(next.title==='Hebrew Language Day'?'Journée de la langue hébraïque':next.title||next.hebrew)+'</p>':''}
  </div><div class="planet"><canvas id="earth" width="400" height="400" tabindex="0" role="img" aria-label="Globe 3D centré sur ${esc(city[0])}. Glissez horizontalement ou utilisez les flèches. Entrée pour recentrer." title="Glisser pour tourner · Double-clic pour recentrer"></canvas><div class="pinLabel">${esc(city[0])}</div></div></div>
  ${prayerNotes(key)}
  <details class="schedule"><summary>${icon('M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v4M3 7l3 3m15-3-3 3')}Horaires de prière <small>${esc(city[3])}</small></summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Calendrier Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Horaires estimés, vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
