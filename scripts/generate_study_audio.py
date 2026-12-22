@@ -25,3 +25,6 @@ for day, row in lessons.items():
             subprocess.run(["espeak-ng", "-v", "fr", "-s", "165", "-w", str(wav), "--stdin"], input=item["text"], text=True, check=True)
             subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", str(wav), "-codec:a", "libmp3lame", "-b:a", "64k", str(target)], check=True)
         print(target.relative_to(root))
+
+from neural_studies import enhance
+enhance()

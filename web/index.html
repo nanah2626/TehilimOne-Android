@@ -383,16 +383,37 @@ const verseAudio=(lang,n,i)=>'/audio/psalms-v1/'+(lang==='fr-FR'?'fr':'he')+'/'+
 const message=s=>{if($('status'))$('status').textContent=s}
 function voices(lang){
  try{
- if(native)return JSON.parse(native.list(lang))
- return (synth?.getVoices()||[]).filter(v=>lang==='fr-FR'?/^fr/i.test(v.lang):/^(he|iw)/i.test(v.lang)).sort((a,b)=>Number(b.lang===lang)-Number(a.lang===lang)).map(v=>[v.name,!v.localService])
+ const match=lang==='fr-FR'?/^fr(?:[-_]|$)/i:/^(he|iw)(?:[-_]|$)/i
+ const all=native?JSON.parse(native.list(lang)):(synth?.getVoices()||[]).filter(v=>match.test(v.lang)).map(v=>[v.name,v.localService===false,v])
+ const score=([name,online,v])=>
+   (/espeak|festival|flite|compact|robot|mbrola/i.test(name)?-500:0)+
+   (/natural|neural|premium|enhanced|améliorée|haute qualité/i.test(name)?150:0)+
+   (/google|microsoft|network/i.test(name)?30:0)+
+   (!v||v.lang.replace('_','-').replace(/^iw/,'he').toLowerCase()===lang.toLowerCase()?60:0)+
+   (online?10:0)
+ return all.filter(([n])=>n).sort((a,b)=>score(b)-score(a))
  }catch{return []}
 }
-function preferredVoice(lang){
- return load(lang,lang==='fr-FR'?'fr-fr-x-frd-local':'')
-}
+function preferredVoice(lang){return load(lang,'')}
 function voiceOptions(lang){
  const preferred=preferredVoice(lang),list=voices(lang)
- return '<option value="">Automatique</option>'+list.map(([name,online])=>'<option value="'+esc(name)+'" '+(name===preferred?'selected':'')+'>'+esc(name)+(online?' · Internet':'')+'</option>').join('')
+ const option=(value,name)=>'<option value="'+esc(value)+'" '+(value===preferred?'selected':'')+'>'+esc(name)+'</option>'
+ return option('','Automatique')+list.map(([name,online])=>option(name,name+(online?' · Internet':''))).join('')+option('@mp3','Enregistrement de secours')
+}
+function selectVoice(el){
+ save(el.dataset.lang,el.value)
+ failedVoices.clear()
+ if(queue.length){stopSound();if(!paused)playNext()}
+}
+function changeRate(el){
+ rate=+el.value;save('rate7',rate);el.nextElementSibling.textContent=rate+' ×'
+ if(recorded)recorded.playbackRate=rate
+}
+function previewVoice(lang){
+ stopAudio()
+ const fr=lang==='fr-FR'
+ queue=[{lang,label:fr?'Essai en français':'Essai en hébreu',text:fr?'Heureux l’homme qui ne suit pas les conseils des méchants.':'אַשְׁרֵי הָאִישׁ אֲשֶׁר לֹא הָלַךְ בַּעֲצַת רְשָׁעִים.',audio:verseAudio(lang,1,0)}]
+ beginAudio()
 }
 function player(book){
  const languages=book?['he-IL','fr-FR']:['fr-FR']
@@ -403,58 +424,127 @@ function player(book){
  <div class="transport"><div class="row"><button id="pause" disabled onclick="toggleAudio()">Pause</button><button onclick="stopAudio()">Arrêter</button></div>
  <small id="status" role="status">Lecture vocale · ${book?'verset par verset':'en français'}</small></div>
  <details ontoggle="if(this.open)refreshVoices()"><summary>Voix et vitesse</summary>
- ${languages.map(l=>'<label>'+ (l==='fr-FR'?'Français':'Hébreu')+'<select data-lang="'+l+'" onchange="save(this.dataset.lang,this.value)">'+voiceOptions(l)+'</select></label>').join('')}
- <label>Vitesse <input type="range" min=".7" max="1.25" step=".05" value="${rate}" oninput="rate=+this.value;save('rate7',rate);this.nextElementSibling.textContent=rate+' ×'"><output>${rate} ×</output></label>
- <small>Sur le Web, les enregistrements sont lus en priorité. Le choix de voix s’applique à la synthèse de secours.</small></details></section>`
+ ${languages.map(l=>'<label>'+ (l==='fr-FR'?'Français':'Hébreu')+'<select data-lang="'+l+'" onchange="selectVoice(this)">'+voiceOptions(l)+'</select></label><button data-preview="'+l+'" onclick="previewVoice(this.dataset.preview)">Écouter un essai '+(l==='fr-FR'?'en français':'en hébreu')+'</button>').join('')}
+ <label>Vitesse <input type="range" min=".7" max="1.25" step=".05" value="${rate}" oninput="changeRate(this)"><output>${rate} ×</output></label>
+ <small>La voix choisie est prioritaire. En cas d’échec, une autre voix de la même langue ou l’enregistrement de secours prend le relais. La vitesse change au prochain passage.</small>
+ <small>Études audio selon disponibilité · Piper, corpus SIWIS français (Université d’Édimbourg, CC BY 4.0), synthèse et encodage MP3.</small></details></section>`
 }
 function refreshVoices(){document.querySelectorAll('[data-lang]').forEach(el=>el.innerHTML=voiceOptions(el.dataset.lang))}
 if(synth)synth.onvoiceschanged=refreshVoices
-function stopSound(){serial++;if(recorded){recorded.onended=null;recorded.onerror=null;recorded.pause();recorded.removeAttribute('src');recorded.load();recorded=null;}if(native)native.stop();else synth?.cancel();utterance=null}
+let timer=null,failedVoices=new Set(),lastMode=''
+const offline=()=>typeof navigator!=='undefined'&&navigator.onLine===false
+function disarm(){if(timer!==null){clearTimeout(timer);timer=null}}
+function guard(id,ms,fail){
+ disarm()
+ if(typeof setTimeout==='function')timer=setTimeout(()=>{if(id===serial&&!paused)fail()},ms)
+}
+function stopSound(){
+ serial++;disarm()
+ if(recorded){recorded.onended=recorded.onerror=recorded.onplaying=recorded.ontimeupdate=null;recorded.pause();recorded.removeAttribute('src');recorded.load();recorded=null}
+ if(native)native.stop();else synth?.cancel?.()
+ utterance=null
+}
 function stopAudio(label='Lecture arrêtée'){
  document.body.classList.remove('playing');stopSound();queue=[];pos=0;paused=false
  if($('pause')){$('pause').disabled=true;$('pause').textContent='Pause'}
  document.querySelector('.spoken')?.classList.remove('spoken');message(label)
 }
+function progress(){
+ const q=queue[pos]
+ message(q.label+' · '+(pos+1)+' / '+queue.length+' · '+lastMode)
+}
 function toggleAudio(){
  if(!queue.length)return
  paused=!paused;$('pause').textContent=paused?'Reprendre':'Pause'
- if(recorded){if(paused){recorded.pause();message('En pause')}else {message(queue[pos].label+' · '+(pos+1)+' / '+queue.length);recorded.play().catch(()=>stopAudio('Lecture audio indisponible'))}return}
+ if(recorded){
+  if(paused){disarm();recorded.pause();message('En pause')}
+  else {progress();const id=serial;recorded.onplaying();recorded.play()?.catch(()=>{if(id===serial&&!paused)stopAudio('Appuie à nouveau sur Lecture.')})}
+  return
+ }
  if(paused){stopSound();message('En pause · '+queue[pos].label)}else playNext()
+}
+function candidates(lang){
+ const choice=preferredVoice(lang)
+ const options=voices(lang).filter(([n,online])=>!(online&&offline())&&!failedVoices.has(lang+n))
+ const selected=options.find(o=>o[0]===choice)
+ const first=selected||options[0]
+ if(!first)return []
+ return [first]
 }
 window.voiceDone=(id,ok)=>{
  if(id!==serial||paused||!queue.length)return
- if(!ok){stopAudio('Voix '+(queue[pos].lang==='he-IL'?'hébraïque':'française')+' indisponible. Choisis une autre voix ou installe la langue sur ton appareil.');return}
+ disarm()
+ const q=queue[pos]
+ if(!ok){
+  if(q.active)failedVoices.add(q.lang+q.active)
+  q.errors=(q.errors||0)+1
+  stopSound();q.active=null
+  playNext();return
+ }
+ utterance=null
+ if(q.fullTrack){while(queue[pos+1]?.audio===q.audio)pos++}
  pos++;playNext()
 }
 function playNext(){
  if(pos>=queue.length){stopAudio('Lecture terminée');return}
- const {lang,text,label,anchor}=queue[pos],id=++serial,name=preferredVoice(lang)
- message(label+' · '+(pos+1)+' / '+queue.length)
+ const q=queue[pos],{lang,text,anchor}=q,id=++serial
+ const choice=preferredVoice(lang),opts=candidates(lang)
+ const voice=(q.errors>=2||(choice==='@mp3'&&!q.mp3Failed&&q.audio))?null:opts[0]
+ if(!voice&&choice!=='@mp3'&&!q.errors&&!q.waited&&!q.mp3Failed&&pos===0&&(native||synth)&&typeof setTimeout==='function'){
+  q.waited=true
+  message('Chargement des voix…')
+  guard(id,700,playNext)
+  return
+ }
+ const fallback=!voice&&q.audio&&!q.mp3Failed
  document.querySelector('.spoken')?.classList.remove('spoken')
- const el=$(anchor);if(el){el.classList.add('spoken');const box=el.getBoundingClientRect();if(box.bottom>innerHeight||box.top<80)el.scrollIntoView({block:'center',behavior:'smooth'})}
+ const el=anchor&&$(anchor);if(el){el.classList.add('spoken');const box=el.getBoundingClientRect();if(box.bottom>innerHeight||box.top<80)el.scrollIntoView({block:'center',behavior:'smooth'})}
+ if(fallback){
+  if(q.study&&q.part>0&&!q.replayed){
+   q.replayed=true;message('Reprise de l’explication avec l’enregistrement complet.')
+  }
+  q.fullTrack=true
+  lastMode=q.replayed?'Enregistrement complet depuis le début':'Enregistrement de secours';progress()
+  let a
+  const fail=err=>{
+   if(id!==serial||paused)return
+   if(err?.name==='NotAllowedError'){stopAudio('Lecture bloquée par le navigateur. Relance la lecture.');return}
+   q.mp3Failed=true;q.fullTrack=false
+   stopSound();playNext()
+  }
+  try{
+   a=recorded=webAudio||(webAudio=new Audio())
+   a.onended=()=>{if(id===serial&&recorded===a&&!paused){a.onended=a.onerror=a.onplaying=a.ontimeupdate=null;recorded=null;window.voiceDone(id,true)}}
+   a.onerror=fail
+   a.onplaying=a.ontimeupdate=()=>{if(id===serial&&!paused)guard(id,15000,fail)}
+   guard(id,15000,fail)
+   a.src=q.audio+'?v=1';a.volume=1;a.muted=false;a.preservesPitch=true;a.playbackRate=rate
+   a.play()?.catch(fail)
+  }catch(e){fail(e)}
+  return
+ }
+ if(!voice){
+  stopAudio('Lecture '+(lang==='he-IL'?'hébraïque':'française')+' indisponible. Vérifie Internet ou installe une voix dans cette langue.');return
+ }
+ const [name,,systemVoice]=voice
+ q.active=name;q.fullTrack=false
+ lastMode=name;progress()
+ const fail=()=>window.voiceDone(id,false)
+ const duration=Math.max(12000,Math.ceil(text.length*155/rate)+6000)
+ guard(id,native?duration:10000,fail)
  try{
- if(queue[pos].audio){
- const a=recorded=webAudio||(webAudio=new Audio())
- const detach=()=>{a.onended=null;a.onerror=null;recorded=null}
- const fallback=err=>{if(id!==serial||recorded!==a)return
-  detach();a.pause()
-  if(err?.name==='NotAllowedError'){stopAudio('Le navigateur a bloqué la lecture. Appuie de nouveau sur Écouter.');return}
-  delete queue[pos].audio;playNext()
- }
- a.onended=()=>{if(id===serial&&recorded===a){detach();window.voiceDone(id,true)}}
- a.onerror=fallback;a.src=queue[pos].audio+'?v=1';a.playbackRate=rate
- const result=a.play();if(result?.catch)result.catch(fallback)
- return
- }
- if(native){native.play(text,lang,name,rate,String(id));return}
- if(!synth)throw Error()
- const u=utterance=new SpeechSynthesisUtterance(text)
- u.lang=lang;u.rate=rate
- const chosen=synth.getVoices().find(v=>v.name===name)||synth.getVoices().find(v=>v.name===voices(lang)[0]?.[0])
- if(chosen)u.voice=chosen
- u.onend=()=>window.voiceDone(id,true);u.onerror=()=>window.voiceDone(id,false)
- synth.speak(u)
- }catch{window.voiceDone(id,false)}
+  if(native){native.play(text,lang,name,rate,String(id));return}
+  const u=utterance=new SpeechSynthesisUtterance(text)
+  u.lang=systemVoice.lang;u.voice=systemVoice;u.rate=rate;u.volume=1;u.pitch=1
+  u.onstart=()=>{if(id===serial)guard(id,duration,fail)}
+  u.onend=()=>window.voiceDone(id,true);u.onerror=fail
+  synth.speak(u)
+ }catch{fail()}
+}
+function beginAudio(){
+ if(!queue.length)return
+ failedVoices.clear()
+ document.body.classList.add('playing');$('pause').disabled=false;playNext()
 }
 function psRange(){return page==='all'?{a:chapter,end:chapter,first:0}:daily(key)}
 const lesson=()=>lessons[key]?.[page==='torahreading'&&city[4]==='IL'&&lessons[key]?.torahreadingIL?'torahreadingIL':page]
@@ -463,7 +553,11 @@ function startAudio(which){
  const item=lesson()
  if(item){
  const kind=page==='torahreading'&&city[4]==='IL'&&lessons[key]?.torahreadingIL?'torahreadingIL':page
- queue.push({text:item.text,lang:'fr-FR',label:'Explication du jour',anchor:'sentence0',audio:'/audio/studies/'+key+'-'+kind+'.mp3'})
+ const audio='/audio/studies/'+key+'-'+kind+'.mp3'
+ item.text.split(/(?<=[.!?])\s+/).forEach((sentence,i)=>{
+  const parts=sentence.match(/.{1,150}(?:\s+|$)|\S+/gu)||[]
+  for(const part of parts)if(part.trim())queue.push({text:part.trim(),lang:'fr-FR',label:'Explication du jour',anchor:'sentence'+i,audio,study:true,part:queue.length})
+ })
  }else if(psalms&&['daily','all'].includes(page)){
  const r=psRange()
  if(which!==0&&!frText){message('Traduction en cours de chargement. Réessaie dans un instant.');return}
@@ -471,12 +565,12 @@ function startAudio(which){
  const verses=psalms.chapters[n-1]
  for(let i=r.first;i<(r.last||verses.length);i++){
  const label='Téhilim '+n+' · verset '+(i+1),anchor='v'+n+'_'+i
- if(which!==1)queue.push({text:verses[i].replace(/[\u0591-\u05af\u05bd\u05c0\u05c4\u05c5]/g,'').replace(/־/g,' ').replace(/׃/g,'.').replace(/י[\u05b0-\u05bc\u05c1\u05c2]*ה[\u05b0-\u05bc]*ו[\u05b0-\u05bc]*ה/g,'הַשֵּׁם'),lang:'he-IL',label,anchor,audio:native?undefined:verseAudio('he-IL',n,i)})
- if(which!==0)queue.push({text:frText[n-1][i],lang:'fr-FR',label,anchor,audio:native?undefined:verseAudio('fr-FR',n,i)})
+ if(which!==1)queue.push({text:verses[i].replace(/[\u0591-\u05af\u05bd\u05c0\u05c4\u05c5]/g,'').replace(/־/g,' ').replace(/׃/g,'.').replace(/י[\u05b0-\u05bc\u05c1\u05c2]*ה[\u05b0-\u05bc]*ו[\u05b0-\u05bc]*ה/g,'הַשֵּׁם'),lang:'he-IL',label,anchor,audio:verseAudio('he-IL',n,i)})
+ if(which!==0)queue.push({text:frText[n-1][i],lang:'fr-FR',label,anchor,audio:verseAudio('fr-FR',n,i)})
  }
  }
  }
- if(queue.length){document.body.classList.add('playing');$('pause').disabled=false;playNext()}
+ beginAudio()
 }
 
 const booksOfTorah=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy']

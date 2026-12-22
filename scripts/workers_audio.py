@@ -84,3 +84,6 @@ for lang, corpus in [("fr", fr), ("he", he)]:
         if chapter % 25 == 0:
             print(lang, chapter, count, flush=True)
 (WEB / "audio/build.txt").write_text(os.environ.get("WORKERS_CI_COMMIT_SHA", "local"))
+
+from neural_studies import enhance
+enhance()

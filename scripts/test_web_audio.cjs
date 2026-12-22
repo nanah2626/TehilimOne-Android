@@ -27,3 +27,43 @@ run("page='tanya'; lessons[key]={tanya:{text:'Une étude'}}; startAudio(1)");
 assert.equal(run('recorded.src'),'/audio/studies/2026-12-14-tanya.mp3?v=1');
 run('stopAudio()');assert.equal(run('recorded'),null);assert.equal(status.textContent,'Lecture arrêtée');
 console.log('PASS Web audio without system voices: bilingual verses, partial Psalm 119, pause/resume, study and stop.');
+
+function engine(android){
+ const calls=[],prefs={},state={},sample={...ctx,queue:[],serial:0,pos:0,paused:false,load:(k,d)=>prefs[k]??d,save:(k,v)=>prefs[k]=v,window:{},navigator:{onLine:true},SpeechSynthesisUtterance:class{constructor(s){this.text=s}}}
+ const voices=[{lang:'en-US',name:'English'},{lang:'fr-FR',name:'French local',localService:true},{lang:'fr-FR',name:'French Natural',localService:false},{lang:'iw-IL',name:'Hebrew',localService:true}]
+ if(android)sample.window.TogetherVoice={list:lang=>JSON.stringify(lang==='he-IL'?[['Hebrew',false]]:[['French local',false],['French Natural',true]]),play:(text,lang,name,speed,id)=>calls.push({text,lang,name,id:+id}),stop(){}}
+ else sample.window.speechSynthesis={getVoices:()=>voices,speak:u=>calls.push({name:u.voice.name,text:u.text,u}),cancel(){}}
+ const context=vm.createContext({...sample,page:'daily'})
+ const exec=s=>vm.runInContext(s,context)
+ exec(audioCode)
+ const complete=(ok=true,c=calls.at(-1))=>android?sample.window.voiceDone(c.id,ok):ok?c.u.onend():c.u.onerror()
+ exec('startAudio(2)')
+ assert.equal(calls[0].name,'Hebrew')
+ complete()
+ assert.equal(calls[1].name,'French Natural')
+ complete(false)
+ assert.equal(calls[2].name,'French local')
+ exec('toggleAudio();toggleAudio()')
+ complete(true,calls[2])
+ assert.equal(exec('pos'),1)
+ complete()
+ assert.equal(calls.at(-1).name,'Hebrew')
+ exec("stopAudio();page='tanya';lessons[key]={tanya:{text:'Bonjour. Ceci est un essai.'}};startAudio(1)")
+ assert.equal(calls.at(-1).text,'Bonjour.')
+ complete()
+ assert.equal(calls.at(-1).text,'Ceci est un essai.')
+ complete()
+ prefs['fr-FR']='French local'
+ exec("previewVoice('fr-FR')")
+ assert.equal(calls.at(-1).name,'French local')
+ complete(false);complete(false)
+ assert.equal(exec('recorded.src'),'/audio/psalms-v1/fr/1/0.mp3?v=1')
+ exec('recorded.onerror()')
+ assert.equal(exec('queue.length'),0)
+ delete prefs['fr-FR'];sample.navigator.onLine=false
+ exec("previewVoice('fr-FR')")
+ assert.equal(calls.at(-1).name,'French local')
+ exec("stopAudio()")
+ console.log('PASS',android?'Android bridge':'Web Speech','voice selection, pause, failures, bilingual, offline, preview, lesson')
+}
+engine(false);engine(true)
