@@ -67,3 +67,5 @@ function engine(android){
  console.log('PASS',android?'Android bridge':'Web Speech','voice selection, pause, failures, bilingual, offline, preview, lesson')
 }
 engine(false);engine(true)
+
+require('./test_layout.cjs')

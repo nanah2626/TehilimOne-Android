@@ -40,6 +40,129 @@ dialog{max-width:min(92vw,460px);border:none;border-radius:20px;color:#162c40}di
 #prayers .indication summary{cursor:pointer;color:#325a75}
 #prayers .indication p{font:1.25em/1.6 serif;text-align:right}
 .request{text-align:left;display:grid;gap:12px;padding:12px 0}.request input[type=text],.request textarea{font:inherit;color:#102b48;display:block;width:100%;padding:10px;background:white;border:1px solid #acbac3;border-radius:10px;margin-top:4px}.request input[type=checkbox]{min-height:auto;width:20px;height:20px;vertical-align:middle}.request button[type=submit]{background:#102b48;color:#fff}.portion,.intention{overflow-wrap:anywhere}.intention{font:1.1em/1.55 system-ui;color:#674416;margin:10px auto}
+body.sky{background:radial-gradient(ellipse at 76% 18%,#11345a85,transparent 46%),radial-gradient(ellipse at 8% 70%,#10264877,transparent 47%),#060f20;color:#f4f7ff;min-height:100vh;--gold:#ffe2a6;--mist:#b6cfea;--line:#93c5fc2e}
+.sky:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 17px 31px,#fff9,transparent) 0 0/131px 147px,radial-gradient(1.35px 1.35px at 46px 4px,#f2d69ea8,transparent) 0 0/213px 201px,radial-gradient(1px 1px at 90px 112px,#98cfff82,transparent) 0 0/83px 133px}
+.sky main{max-width:1170px;position:relative;padding:0 clamp(15px,4vw,48px) 20px;isolation:isolate}
+.sky button,.sky input,.sky summary{touch-action:manipulation}
+.sky button:focus-visible,.sky summary:focus-visible,.sky canvas:focus-visible,.sky input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mast,.brand,.location,.daynav,.frameTitle,.byline,.shab,.times3,.nameplate,.location span{display:flex;align-items:center}
+.mast{padding:21px 0;gap:12px;border-bottom:1px solid var(--line)}
+.brand{font:600 clamp(22px,3vw,30px) Georgia,serif;letter-spacing:-1px;margin-right:auto;gap:10px;white-space:nowrap}
+.brand b{font:normal 1em Georgia,serif;color:var(--gold);letter-spacing:0}
+.brand svg{width:36px;height:36px;stroke:var(--gold)}
+.sky svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sky .brand svg{color:var(--gold)}
+.location,.prefs,.daynav button,.daynav label{box-shadow:inset 0 1px #d3efff12,0 5px 14px #02081834;border:1px solid var(--line);background:linear-gradient(155deg,#203e5eb8,#112540b8);border-radius:15px}
+.location{gap:8px;min-width:0;font-size:14px;max-width:48%;padding:9px 14px}
+.location span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.location svg:first-child{color:var(--gold)}
+.prefs,.daynav button{width:46px;display:grid;place-items:center;padding:0;flex:none}
+.sky button:active{transform:translateY(2px)}
+.cosmos{display:grid;grid-template-columns:1.16fr 1fr;align-items:center;position:relative;gap:10px}
+.almanac{text-align:left;padding:28px 0;min-width:0;position:relative;z-index:1}
+.daynav{gap:8px}
+.daynav button{min-height:42px;width:42px;border-radius:50%}
+.daynav label{position:relative;display:flex;gap:9px;align-items:center;padding:8px 16px;min-height:42px;border-radius:28px;font-size:15px;color:#d6eafe}
+.daynav label span:first-letter{text-transform:uppercase}
+.daynav input{opacity:0;position:absolute;inset:0;width:100%;height:100%;min-height:0;cursor:pointer}
+.daynav input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.daynav label:focus-within{outline:2px solid var(--gold)}
+.sky .almanac h1{font:600 clamp(38px,5.1vw,65px)/1.17 Georgia,'Times New Roman',serif;text-align:left;margin:20px 0 6px;text-shadow:0 3px 0 #66471e,0 8px 26px #ffc96b26;color:var(--gold);overflow-wrap:anywhere}
+.byline{gap:9px;flex-wrap:wrap;color:var(--mist);font-size:16px}
+.byline button{min-height:38px;display:flex;align-items:center;gap:8px;padding:5px 10px;color:var(--gold);border:none;background:none}
+.shab{justify-content:space-between;gap:12px;padding:15px 20px;margin:18px 0 0;background:linear-gradient(120deg,#183354cc,#0c203e99);border:1px solid #9fc1eca1;border-color:#97bee334;border-radius:19px;box-shadow:0 7px 0 #030d1d8a,0 18px 35px #03081640,inset 0 1px #eff7ff12}
+.shab small,.frameTitle span{color:#afcdec;font-size:12px;letter-spacing:1.5px;font-weight:600;text-transform:uppercase}
+.sky .shab h2{margin:3px 0 0;font-size:25px;text-align:left;color:var(--gold)}
+.times3{text-align:center;gap:14px;flex:none}
+.times3 em{font:500 12px system-ui;color:#b3cfea;display:block}
+.times3 b{font:600 20px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.times3 i{background:var(--line);height:33px;width:1px}
+.sky .upcoming{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mist);margin:15px 0 0}
+.planet{position:relative;min-width:0;display:grid;place-items:center;align-self:stretch}
+.planet canvas{width:100%;max-width:450px;height:auto;aspect-ratio:1;touch-action:pan-y pinch-zoom;cursor:grab;display:block;position:absolute;top:50%;transform:translateY(-50%);border-radius:50%}
+.planet canvas:active{cursor:grabbing}
+.planet:before{content:'';width:100%;max-width:420px;aspect-ratio:1;display:block}
+.planet .pinLabel{position:absolute;bottom:5.5%;padding:4px 13px;color:#dcedff;font-size:13px;max-width:98%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.pinLabel:before{content:'';display:inline-block;border-radius:50%;width:7px;height:7px;background:#ffdf92;box-shadow:0 0 10px #ffbf50;margin-right:8px;vertical-align:2px}
+.sky .schedule{background:#10274391;margin:0 0 22px;border:1px solid var(--line);padding:0 18px;border-radius:16px}
+.schedule summary{display:flex;gap:10px;align-items:center;min-height:53px;font-weight:600;font-size:15px}
+.schedule summary svg{color:var(--gold)}
+.schedule summary:after{content:'+';margin-left:auto;font-size:20px;font-weight:400}
+.schedule[open] summary:after{content:'−'}
+.schedule[open]{padding-bottom:16px}
+.schedule summary small{font-weight:400}
+.schedule .row{border-top:1px solid var(--line);padding-top:10px}
+.frameTitle{margin:0 0 16px;gap:16px}
+.frameTitle:after{content:'';height:1px;background:linear-gradient(90deg,#b3d5fa45,transparent);flex:1}
+.frameTitle span{font-size:13px;color:#dbebff;letter-spacing:2px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}
+.sky .volume{--accent:#ffdca0;position:relative;display:flex;align-items:center;text-align:left;padding:17px 12px 17px 21px;gap:18px;border-radius:21px;background:linear-gradient(125deg,var(--wash),#101f36 85%);border:1px solid #96c4ef33;box-shadow:inset 0 1px #ffffff16,0 4px #0a1729,0 5px #243750,0 13px 24px #02071299;perspective:680px;transition:transform .24s,box-shadow .24s}
+.jacket{width:66px;height:86px;position:relative;flex:none;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(9deg) rotateZ(-7deg);transition:transform .35s;box-shadow:-8px 14px 13px #02071591;border-radius:4px}
+.jacket:after,.jacket:before{position:absolute;content:'';background:repeating-linear-gradient(0deg,#ecd7b4 0 1px,#fff0d9 1px 2px);border:1px solid var(--ink)}
+.jacket:after{inset:auto 0 0 0;height:10px;transform-origin:bottom;transform:rotateX(-90deg) translateY(0)}
+.jacket:before{inset:0 0 0 auto;width:10px;transform-origin:right;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f9ebc9 0 1px,#cbb690 1px 2px)}
+.cover{position:absolute;inset:0;border-radius:5px 3px 3px 5px;background:linear-gradient(90deg,#02091691,#ffffff21 6%,#040c1d55 10%,transparent 14%),linear-gradient(145deg,var(--leather),var(--ink));border:1px solid #fce8bc77;box-shadow:inset 0 1px #ffffff42,inset 0 -3px #0003;display:grid;place-items:center;color:#ffe2a5;transform:translateZ(10px);text-shadow:0 1px 2px #000}
+.cover:before{content:'';position:absolute;inset:6px 5px 6px 9px;border:1px solid #ffe0a698;border-radius:2px}
+.cover:after{content:'✦';font-size:11px;position:absolute;top:7px;left:calc(50% - 3px)}
+.cover b{font:600 15px/1.1 Georgia,serif;max-width:78%;text-align:center;transform:translateX(2px)}
+.cover svg{position:absolute;bottom:9px;left:calc(50% - 6px)}
+.volume strong{display:block;font:600 17px/1.3 system-ui;color:#fff}
+.volume small{margin-top:6px;color:#c6def6;opacity:1;font-size:13px}
+.volume .caption{min-width:0;flex:1}
+.volume>svg{color:#9ebedc}
+.sky footer{margin:32px 0 8px;color:#abc7e6}
+.sky footer a{display:inline-block;border:0;background:none;font-size:13px;text-decoration:underline;padding:6px}
+@media(hover:hover) and (pointer:fine){
+ .sky button:hover,.schedule summary:hover{border-color:#b9dcff99;color:white}
+ .sky .volume:hover{transform:translateY(-5px);box-shadow:inset 0 1px #ffffff21,0 5px #102038,0 6px #456282,0 22px 32px #0007}
+ .volume:hover .jacket,.volume:focus-visible .jacket{transform:rotateY(-9deg) rotateX(3deg) rotateZ(-3deg) translateZ(24px)}
+}
+@media(max-width:970px){
+ .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shab{padding:12px;gap:6px}.times3{gap:8px}.times3 b{font-size:18px}
+ .sky .shab h2{font-size:21px}.shab small{letter-spacing:.8px}
+}
+@media(max-width:760px){
+ .mast{padding:13px 0;gap:7px}.brand{gap:5px}.brand svg{width:27px}.location{padding:7px 10px;gap:5px;max-width:44%;font-size:13px}
+ .cosmos{display:block}.almanac{padding:16px 0;pointer-events:none}.almanac button,.daynav{pointer-events:auto}
+ .planet{position:absolute;right:-5px;top:62px;width:40%;height:156px}
+ .planet canvas{max-width:204px;width:100%;max-height:none}
+ .planet .pinLabel,.planet:before{display:none}
+ .daynav{justify-content:center}.daynav label{font-size:14px;padding-inline:10px}
+ .sky .almanac h1{font-size:clamp(26px,6vw,39px);margin:22px 0 6px;max-width:61%}
+ .byline{max-width:61%;gap:4px;min-height:81px;align-content:flex-start;font-size:14px}
+ .byline button{padding:3px 0;font-size:14px}
+ .shab{margin:15px 0 5px;min-height:80px}.schedule summary small{display:none}
+ .sky .schedule{margin-bottom:19px}.frameTitle{margin-bottom:12px}
+ .shelf{gap:15px 12px}.sky .volume{gap:14px;padding:15px}.volume>svg{display:none}
+}
+@media(max-width:540px){
+ .sky main{padding-inline:13px}.sky .volume{flex-direction:column;align-items:flex-start;padding:15px 12px 13px;gap:14px;border-radius:17px}
+ .jacket{width:49px;height:64px;margin-left:5px}.cover b{font-size:12px}.cover:before{inset:4px 3px 4px 6px}.cover:after{top:4px;font-size:9px}.cover svg{bottom:5px}
+ .volume strong{font-size:15px}.volume small{font-size:12px;margin-top:3px}.volume>svg{display:block;position:absolute;right:12px;top:20px}
+ .brand{font-size:20px}.prefs{width:40px}.location{max-width:42%}.location svg:last-child{display:none}
+ .sky .upcoming{font-size:13px}.schedule summary{font-size:14px}
+}
+@media(max-width:365px){
+ .brand svg,.daynav label svg{display:none}.brand{font-size:18px}.daynav label{font-size:13px;padding-inline:8px}
+ .times3 b{font-size:16px}.times3{gap:5px}.shab small{font-size:10px}.sky .shab h2{font-size:19px}.volume strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.sky *{transition:none!important}}
+body:not(.sky) input,body:not(.sky) select{max-width:100%}
+#query,.player label,.player select,.portion button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:440px){.portion{padding:10px}.portion .row>*{min-width:0;max-width:100%}.player{padding:9px}.player button{font-size:15px}.praying .readerTools select{flex:1 1 0}}
+.planet canvas{left:50%;transform:translate(-50%,-50%)}
+.shab>div:first-child{min-width:0;overflow-wrap:anywhere}
+.daynav label{min-width:0;justify-content:center;text-align:center;line-height:1.35}
+.sky .volume:active{transform:translateY(3px);box-shadow:inset 0 2px 6px #04112466,0 1px #243750}
+@media(max-width:760px){
+ .planet{height:170px;top:60px}.planet canvas{max-width:171px}
+ .byline{min-height:84px}.byline span{width:100%}
+ .sky .almanac h1{min-height:32px}
+ .daynav,.byline button,.almanac .shab,.almanac .upcoming{pointer-events:auto}
+ .almanac{pointer-events:none}
+}
+@media(max-width:385px){.sky .almanac h1{font-size:25px}.byline{font-size:13px}}
 </style><body class="sky"><main id="app"></main><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}
@@ -346,6 +469,132 @@ async function checkConfig(){
  }catch{checkText='Vérification impossible. Vérifie ta connexion et réessaie. Tes réglages sont conservés.'}
  finally{checking=false;if(page==='settings')render()}
 }
+// Natural Earth 1:110m land, public domain, rasterised locally at one degree.
+const earthMask='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//gAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//////Hf///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////////////AAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAB/////////////wAAAAX/8AAP8AAAAAAfwAAAAAAAAAAAAAAAAAAAAAAAAAOB////g////////AAAAD//wAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAeP3vv/7////////+AAAAB//AAAAAAAAAAAAf8AAAAAAAAAAAAAAAAAAAAAA8+AL4f/g////////+AAAAAfvgAAAAAAAAAAAF+AAAAAAAAAAAAAAAAAAAAAH/3R////gP////////AAAAAHAAAAAAAf4AAAHP//AAAA8AAAAAAAAAAAAAAACP/5///8AAAf/////+AAAAAAAAAAAAf+AAAH////gAAD//gAAAAAAAAAAAAAf4+AJ//+AAAP/////+AAAAAAAAAAAAeAAAAP///4AAAA/nAAAAAAAAAAAAAAf/B8///3wAAH/////8AAAAAAAAAAAB4AEAP//////H4AfAAAAAAAAAAAAAAA//+5/9//4AAD/////wAAAAAAAAAAAHwAHt////////8Af/AAAAA4AABgAAAA///8f8///AAD/////wAAAAAAAiAAAHwA//////////8///gQAADwAA//+gAOYf//1+///+AB/////4AAAAAAH/wAAB8A/v/////////////8AIDAAD///+P/////v/j///AB////+AAAAAAAf//gAAA+/////////////////P+4Af//////////H/z4f/AAf///4AAAAAAD///4eB//////////////////////AH/////////////45/wA///8AAAAAAAP////e///////////////////////4f/////////////gD/+A///wAycAAAAf//////////////////////////////////////////7g/+4Af//AB/+AAAA/+f+f///////////////////////jwf/////////////9//oAf/wAA/8AAAD/8//////////////////////////APH////////////PcB/wAP/gAAfgAAAP/3/////////////////////////+ACP////////////A///gAD/AAAAAAAB//H//////////////////////////AAf///////////wAG/5AAD/AAAAAAAD//H/////////////////////////gAA////////////wAA/4QAB+AAAAAAAB//n//////////////////////D/+AAAb/zwn///////wAA/44AAAAAAAAAAB//D//////////////////////D6IAAAAv4AA///////4AB//8AAAAAAAAA4B5/B///////////////////4AYPgAAAAAH8AAD///////AAf/8AAAAAAAAA+AP+H///////////////////gAA/wAAAAAfQAAB///////wAf/+AAAAAAAAB8AO8H///////////////////AAB/wAAAAD8AAAA////////x///gAAAAAAAD8AP4H//////////////////+AAB/AAAAAGAAAAD////////z///4AAAAAAAH/AP////////////////////+yAB/gAAAAAAAAADP///////x///+AAAAAAAPfj//////////////////////+AB+AAAAAAAAAABv///////5///+AAAAAAAPfz///////////////////////AA4AAAAAAAAAAAD///////////+AAAAAAAM/////////////////////////AA4AAAAAAAAAAAH///////////MAAAAAAAA////////////////////////7AAAAAAAAAAAAAAH//////////+fgAAAAAAAj///////////////////////7AAAAAAAAAAAAAAA//////////w/wAAAAAAAf///////////////////////+gAAAAAAAAAAAAAAf/////////x/wAAAAAAAf////////7//////////////yAAAAAAAAAAAAAAAf/////////9DgAAAAAAAD////////g//////////////nAAAAAAAAAAAAAAAP//////////gAAAAAAAAD/////P/+A/////////////+GAAAAAAAAAAAAAAAP/////////4AAAAAAAAAD/////Hf8D/////////////8HQAAAAAAAAAAAAAAf////////5gAAAAAAAAP//3z/+AH+D/////////////8PwAAAAAAAAAAAAAAf////////wAAAAAAAAAH/4P5/8HB+A////////////+wfgAAAAAAAAAAAAAAf////////4AAAAAAAAAP/8M+f//n/Af///////////8AdAAAAAAAAAAAAAAAf////////gAAAAAAAAAH/gMP/////gf///////////8AcAAAAAAAAAAAAAAAP///////8AAAAAAAAAAP/AMH/P///g///////////fwAMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAP/gI/Pv///A//////////+T4AYAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH/A3+Hn///g///////////78C4AAAAAAAAAAAAAAAD///////4AAAAAAAAAAH8//MHH///w///////////48D4AAAAAAAAAAAAAAAB///////4AAAAAAAAAAB//+AB4P//////////////A8/4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAB//+AAgP//////////////g7/gAAAAAAAAAAAAAAAAf//////AAAAAAAAAAAH///AAAB//////////////gH8AAAAAAAAAAAAAAAAAP/////8AAAAAAAAAAAP///8PAD//////////////wHwAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAAP///+f/7//////////////wDAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAAP/////////////////////wAAAAAAAAAAAAAAAAAAAD////i8AAAAAAAAAAAf/////////////////////4AAAAAAAAAAAAAAAAAAAB///gAcAAAAAAAAAAB//////////v///////////wAAAAAAAAAAAAAAAAAAAD//+AAcgAAAAAAAAAD//////////3///////////gAAAAAAAAAAAAAAAAAAAA7/+AAdgAAAAAAAAAH///////+//9///////////AAAAAAAAAAAAAAAAAAAAAf/+AANgAAAAAAAAAH///////+//8f//////////QAAAAAAAAAAAAAAAAAAAAc/+AABgAAAAAAAAAP///////+f//4Af///////+wAAAAAAAAAAAAAAAAAAAAGf+AAcgAAAAAAAAAf////////P//+Af///////8wAAAAAAAAAAAAIAAAAAAAGf+AB/gAAAAAAAAAf////////n///AH///////wwAAAAAAAAAAAAPAAAAAAAAP+A9H4AAAAAAAAA/////////3///AD///v//8AgAAAAAAAAAAAABgAAAAAAAP+B8B8AAAAAAAAA/////////n//+AD//8P/+YAAAAAAAAAAAAAABwAAAAAAAP/B4A/4AAAAAAAAf////////z//8AA//wH/88AAAAAAAAAAAAAAAgAAAAAAAD//4B3/gAAAAAAAf////////x//8AAf/AD/+4A4AAAAAAAAAAAAAAAAAAAAAB//wAwjgAAAAAAAf////////5//4AAf/AD/+AA4AAAAAAAAAAAAAAAAAAAAAAP/0AAAAAAAAAAAf////////4//gAAf+AD//gB4AAAAAAAAAAAAAAAAAAAAAADP/gAAAAAAAAAAf////////8/+AAAf4ADf/gBwAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAA///////////wAAAP4AAf/gA4AAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf//////////gAAAP4AAP/wA8AAAAAAAAAAAAAAAAAAAAAAAAPgAoAAAAAAAAf/////////8MAAAPwAAP/wAzAAAAAAAAAAAAAAAAAAAAAAAAHgH8AAAAAAAAf/////////x8AAAHwAAMfwBfAAAAAAAAAAAAAAAAAAAAAAAADgP//AAAAAAAH//////////8AAADwAAMfADfAAAAAAAAAAAAAAAAAAAAAAAAD/f//AAAAAAAH//////////4AAAD4AAMOAGNgAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAD//////////4AAAD8AAOEAEPgAAAAAAAAAAAAAAAAAAAAAAAAN///wAAAAAAB//////////wAAABcAAOAAAfgAAAAAAAAAAAAAAAAAAAAAAAAA///6AAAAAAA//////////wAAAAcAAHgAMPgAAAAAAAAAAAAAAAAAAAAAAAAA////wAAAAAAP/x///////gAAAAIABzgAfBAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAPuB///////AAAAAAAB7wA+AAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAAAAP/////+AAAAAAAA/wD8AAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAH/////+AAAAAAAAfwX+AQAAAAAAAAAAAAAAAAAAAAAAAAB////+AAAAAAAAAH/////4AAAAAAAAP4f8xYAAAAAAAAAAAAAAAAAAAAAAAAH////8AAAAAAAAAH/////wAAAAAAAAHw//+YAAAAAAAAAAAAAAAAAAAAAAAAH/////wAAAAAAAAP/////gAAAAAAAADwf98bwAAAAAAAAAAAAAAAAAAAAAAAH/////8AAAAAAAAP/////AAAAAAAAAD4f58D5gAAAAAAAAAAAAAAAAAAAAAAH//////4AAAAAAAH////+AAAAAAAAAD8P7wN78AwAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAB////+AAAAAAAAAA+H55+//gcAAAAAAAAAAAAAAAAAAAAP//////+AAAAAAAB////8AAAAAAAAAA8Ap8A3/wcAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAB////4AAAAAAAAAAfABsAJ/zzAAAAAAAAAAAAAAAAAAAAP///////wAAAAAAA////8AAAAAAAAAAH+AAAI//hgAAAAAAAAAAAAAAAAAAAD///////wAAAAAAA////8AAAAAAAAAAD/gAAA/8A4AAAAAAAAAAAAAAAAAAAD///////gAAAAAAA////8AAAAAAAAAAAP37wB/OAGAAAAAAAAAAAAAAAAAAAB///////gAAAAAAA////8AAAAAAAAAAAAPnAAGHgHAAAAAAAAAAAAAAAAAAAB///////AAAAAAAAf///+AAAAAAAAAAAAAmAACHgBgAAAAAAAAAAAAAAAAAAA//////+AAAAAAAAf///+AAAAAAAAAAAAAAB+HAAAAAAAAAAAAAAAAAAAAAAA//////+AAAAAAAAf///+AwAAAAAAAAAAAAD+HAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAA////+B4AAAAAAAAAAAA3+HAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAA////+B4AAAAAAAAAAAB/8HwAADAAAAAAAAAAAAAAAAAAAP/////8AAAAAAAB////+H4AAAAAAAAAAAD//HwAADAAgAAAAAAAAAAAAAAAAD/////4AAAAAAAB////+P4AAAAAAAAAAAH//nwAABADAAAAAAAAAAAAAAAAAA/////4AAAAAAAB////4fwAAAAAAAAAAAP///4AAAAGAAAAAAAAAAAAAAAAAAf////4AAAAAAAB////gPwAAAAAAAAAAAf///4AAAAGAAAAAAAAAAAAAAAAAAf////4AAAAAAAA////APwAAAAAAAAAAB////+AAAAAAAAAAAAAAAAAAAAAAAf////wAAAAAAAAf//+AfgAAAAAAAAAAP////+AAMAAAAAAAAAAAAAAAAAAAAf////wAAAAAAAAf///AfAAAAAAAAAAA//////AAOAAAAAAAAAAAAAAAAAAAAf////gAAAAAAAAP///AfAAAAAAAAAAB//////gADAAAAAAAAAAAAAAAAAAAAf///8AAAAAAAAAP///AfAAAAAAAAAAB//////gAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAAAAAP///AfAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAP//8AOAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAP//4AAAAAAAAAAAAB//////8AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA////AAAAAAAAAAD//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA///+AAAAAAAAAAB//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAAAAA//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAB/+AAAAAAAAAAAAAAf/w///4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA/8AAAAAAAAAAAAAAf+AP//wAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA8AAAAAAAAAAAAAAAfIAH//wAADAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAD//gAABgAAAAAAAAAAAAAAAAAB//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAABwAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAAA+AAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAA+AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAB8AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2AAADYAAAAAAAAAAAAAAAAAH/sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+AAAH4AAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAAHAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAA/AAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/gAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8D4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAB4AAAAAAA4BAAAEAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAP8AAAAGAD//8f///wAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAH//34AP//////////4AAAAAAAAAAAAAAAAAAAAAAAT4AAAAAAAAAAAAAAAGD////8A/////////////AAAAAAAAAAAAAAAAAAAAAA/8AAAAAAAAAAAQRwA//////8f/////////////8AAAAAAAAAAAAAAAAAAAAA/+AAAAAAAABAH//////////8f///////////////gAAAAAAAAAAAAAB9AAAP/+AAAAAAAA/////////////5////////////////8AAAAAAAAAAAAAD/AgAH/+AAAAAAAH//////////////////////////////8AAAAAAAAAD3wgD///////AAAAAAAf//////////////////////////////wAAAAAAAB/////H//////+AAAAAAAf//////////////////////////////AAAAAAAH/////////////wAAAAAAP//////////////////////////////4AAAAAGAf////////////8AAAAAAf///////////////////////////////wAAAAAH/////////////+AAAAQAP////////////////////////////////4AAAAD3/////////////8AAAD+A/////////////////////////////////+AAAAB4/////////////wADAP+A/////////////////////////////////wAAAAAAAP////////////h/h/+Af///////////////////////////////+AAAAAAB///////////////5AH9//////////////////////////////////AAAAAAAP////////////////////////////////////////////////////8AAACAAP/////////////////////////////////////////////////////wA//8AB///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////'
+let stopEarth=()=>{},earthAngle=0,earthCity='',earthPoints
+function earth(canvas){
+ if(!canvas||!canvas.getContext)return
+ const c=canvas.getContext('2d')
+ if(!c)return
+ const pi=Math.PI,rad=pi/180,{sin,cos}=Math
+ const lat=Number(city[1]),lon=Number(city[2])
+ if(earthCity!==city[0]){earthAngle=0;earthCity=city[0]}
+ const tilt=Math.max(-55,Math.min(55,lat*.65))*rad
+ const ca=cos(tilt),sa=sin(tilt)
+ if(!earthPoints){
+  const bits=atob(earthMask)
+  earthPoints=[]
+  for(let y=1;y<179;y++){
+   const a=(89.5-y)*rad
+   for(let x=.5;x<360;x+=1.13/cos(a)){
+    const n=y*360+Math.floor(x)
+    if(bits.charCodeAt(n>>3)&(128>>(n%8)))earthPoints.push([sin(a),cos(a),rad*(x-180)])
+   }
+  }
+ }
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)')
+ let offset=0,frame=0,start=0,drag=null,view=true,previous=-100
+ function paint(time){
+  const size=canvas.width,S=size/400
+  c.setTransform(S,0,0,S,size/2,size/2)
+  c.clearRect(-200,-200,400,400)
+  const az=(lon-12)*rad+earthAngle+offset
+  function xyz(a,b){
+   const y=sin(a*rad),r=cos(a*rad),z=r*cos(b*rad-az)
+   return [r*sin(b*rad-az),sa*z-ca*y,ca*z+sa*y]
+  }
+  const R=153
+  function disk(x,y,r,col){
+   c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,2*pi);c.fill()
+  }
+  const grad=(g,colors)=>{colors.forEach(([f,color])=>g.addColorStop(f,color));return g}
+  const halo=grad(c.createRadialGradient(0,0,R-1,0,0,196),[[0,'#4bb5ff77'],[.19,'#2e99ea30'],[1,'#2981ff00']])
+  disk(0,0,196,halo)
+  c.save();c.rotate(-.28);c.strokeStyle='#a5cfff55';c.lineWidth=.9
+  c.beginPath();c.ellipse(0,0,194,54,0,0,2*pi);c.stroke();c.restore()
+  disk(0,0,R+1.2,'#88d6ff')
+  disk(0,0,R,grad(c.createRadialGradient(-78,-99,4,-29,-40,200),[[0,'#295f91'],[.52,'#0a325c'],[.85,'#071933'],[1,'#020e24']]))
+  c.lineWidth=.55;c.strokeStyle='#8fcbff35';c.beginPath()
+  function trace(f,a,b){
+   let on=false
+   for(let i=a;i<=b;i+=3){
+    const [x,y,z]=f(i)
+    if(z>0){if(on)c.lineTo(x*R,y*R);else c.moveTo(x*R,y*R)}
+    on=z>0
+   }
+  }
+  for(let y=-75;y<=75;y+=15)trace(x=>xyz(y,x),-180,180)
+  for(let x=-180;x<180;x+=15)trace(y=>xyz(y,x),-90,90)
+  c.stroke()
+  c.fillStyle='#82d6f7'
+  for(const [y,r,b] of earthPoints){
+   const z=r*cos(b-az),v=ca*z+sa*y
+   if(v<.02)continue
+   const X=r*sin(b-az),Y=sa*z-ca*y
+   const m=.65+v*.95
+   c.globalAlpha=Math.max(.2,.6+.23*v-.28*Y-.21*X)
+   c.fillRect(X*R-m/2,Y*R-m/2,m,m)
+  }
+  c.globalAlpha=1
+  disk(0,0,R,grad(c.createRadialGradient(0,0,R*.76,0,0,R),[[0,'#50baff00'],[.83,'#47abff15'],[1,'#77d6ff77']]))
+  c.save();c.rotate(-.28);c.strokeStyle='#ffdc90ba';c.beginPath();c.lineWidth=1.15;c.ellipse(0,0,194,54,0,0,pi);c.stroke();disk(175,23.3,3,'#ffe3a4');c.restore()
+  const [x,y,z]=xyz(lat,lon)
+  if(z>0){
+   for(const [a,b] of [[48.86,2.35],[40.71,-74],[31.77,35.21],[19.08,72.88],[-26.2,28.04],[-23.55,-46.64],[51.5,-.12],[35.68,139.69],[33.57,-7.59]]){
+    const [u,v,w]=xyz(a,b)
+    if(w<0||Math.hypot(u-x,v-y)<.13)continue
+    c.strokeStyle='#ffe2a595';c.lineWidth=.75;c.beginPath();c.moveTo(x*R,y*R)
+    c.quadraticCurveTo((x+u)*R/2,(y+v)*R/2-Math.hypot(u-x,v-y)*41,u*R,v*R);c.stroke()
+    disk(u*R,v*R,2.3,'#ffe3ac')
+   }
+   const px=x*R,py=y*R
+   disk(px,py,21,grad(c.createRadialGradient(px,py,0,px,py,21),[[0,'#ffbd4d'],[1,'#ffb94c00']]))
+   disk(px,py,5,'#fff7cd');c.strokeStyle='#ffd18d';c.lineWidth=1.4
+   c.beginPath();c.arc(px,py,9+sin(time/500)*2,0,pi*2);c.stroke()
+  }
+ }
+ function loop(t){
+  frame=0
+  if(!view||document.hidden||!canvas.isConnected)return
+  if(t-previous>=48){
+   previous=t
+   if(!drag)offset=reduce.matches?0:.14*sin((t-start)/4600)
+   paint(t)
+  }
+  if(!reduce.matches&&!drag)frame=requestAnimationFrame(loop)
+ }
+ function restart(){
+  cancelAnimationFrame(frame)
+  start=performance.now();previous=-100
+  if(view&&!document.hidden)frame=requestAnimationFrame(loop)
+ }
+ function size(){
+  canvas.width=canvas.height=Math.max(260,Math.min(960,Math.round(canvas.clientWidth*(devicePixelRatio||1))))
+  restart()
+ }
+ canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return
+  drag={x:e.clientX,angle:earthAngle+offset};canvas.setPointerCapture(e.pointerId)
+  cancelAnimationFrame(frame)
+ }
+ canvas.onpointermove=e=>{
+  if(!drag||!e.isPrimary)return
+  earthAngle=drag.angle-(e.clientX-drag.x)*3.6/canvas.clientWidth;offset=0;paint(0)
+ }
+ canvas.onlostpointercapture=()=>{drag=null;restart()}
+ canvas.onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft','Home','Enter'].includes(e.key))return
+  e.preventDefault();earthAngle=e.key==='Home'||e.key==='Enter'?0:earthAngle+(e.key==='ArrowLeft'?.25:-.25)
+  paint(0)
+ }
+ canvas.ondblclick=()=>{earthAngle=0;paint(0)}
+ const observer=window.IntersectionObserver?new IntersectionObserver(entries=>{view=entries[0].isIntersecting;restart()}):null
+ observer?.observe(canvas)
+ window.addEventListener('resize',size);document.addEventListener('visibilitychange',restart)
+ reduce.addEventListener?.('change',restart);size()
+ stopEarth=()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('resize',size);document.removeEventListener('visibilitychange',restart);reduce.removeEventListener?.('change',restart)}
+}
+
 function home(){
  const sat=shiftedDay(key,6-noon(key).getUTCDay()),fri=shiftedDay(sat,-1)
  const find=(cat,date)=>events.find(e=>e.category===cat&&e.date.startsWith(date))
@@ -353,26 +602,39 @@ function home(){
  const next=events.find(e=>['holiday','roshchodesh'].includes(e.category)&&e.date.slice(0,10)>=key&&!e.title?.startsWith('Erev'))
  const h={calendar:'hebrew',day:'numeric',month:'long',year:'numeric'},short=d=>fmt(d,{day:'numeric',month:'short'})
  const rows=[['sunrise','Lever du soleil'],['sofZmanShmaBaalHatanya','Fin du Chéma · Baal Hatanya'],['chatzot','Midi solaire'],['sunset','Coucher du soleil'],['tzaisBaalHatanya','Nuit · Baal Hatanya']]
- return `<div class="row"><button onclick="go('city')">⌖ &nbsp; ${esc(city[0])} &nbsp; ▾</button><button aria-label="Paramètres" style="flex:0 0 48px;font-size:22px;padding:4px" onclick="go(\'settings\')">⚙</button></div>
- <p class="date">${fmt(civil,{dateStyle:'full'})}</p>
- <h1 dir="rtl">${fmt(key,h,'he').replace(/\d+/g,letters)}</h1>
- <small>${fmt(key,h).replace(' A. M.','')} ${key!==civil?'· après le coucher du soleil':!times.sunset&&!manual?'· date de journée':''}</small>
- <p class="gold">תהילים &nbsp; · &nbsp; Téhilim ${daily(key).label}</p>
- <section><small>CHABBAT &nbsp; · &nbsp; ${short(sat)}</small><h2 dir="rtl" class="gold">${esc(par?.hebrew||par?.title||'שבת')}</h2>
- <b>Ven. ${clock(start?.eventTime||start?.date)} &nbsp; — &nbsp; Sam. ${clock(end?.eventTime||end?.date)}</b>
- ${!start||!end?'<small>'+(pending?'Chargement des horaires…':'Horaires incomplets · vérifier localement')+'</small>':''}</section>
- ${next?'<p>'+short(next.date.slice(0,10))+' · '+esc(next.title||next.hebrew)+'</p>':''}
+ const icon=(path,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${path}"/></svg>`
+ const right='M9 5l7 7-7 7'
+ const star='M12 3L22 18H2L12 3ZM12 21L2 6H22L12 21Z'
+ const library=[
+ ['book','סידור','Sidour ‘Habad','Cha’harit · Min’ha · Arvit','#164675','#3068b0','#0a2557'],
+ ['daily','תהילים','Téhilim du jour','Chapitres '+daily(key).label,'#164750','#168c8d','#09444b'],
+ ['all','תהילים','Livre des Téhilim','150 chapitres','#363159','#7754a7','#34215a'],
+ ['torahreading','חומש','‘Houmach du jour','Lecture et Rachi','#493244','#ad4b59','#5d1b38'],
+ ['tanya','תניא','Tanya','Explication du jour','#423829','#ae7635','#603314'],
+ ['refua','רפואה שלמה','Guérison','Lire ensemble','#163f42','#27836b','#0e4239']]
+ return `<div class="mast">
+ <div class="brand">${icon('M12 7Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 2v13M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1',32)}together <b lang="he">יחד</b></div>
+ <button class="location" onclick="go('city')">${icon('M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',18)}<span>${esc(city[0])}</span>${icon('M6 9l6 6 6-6',15)}</button>
+ <button class="prefs" aria-label="Paramètres" onclick="go('settings')">${icon('M10 2h4l.6 2.5 2.1 1.2 2.5-.6 2 3.5-1.8 1.9v3l1.8 1.9-2 3.5-2.5-.6-2.1 1.2L14 22h-4l-.6-2.5-2.1-1.2-2.5.6-2-3.5 1.8-1.9v-3L2.8 8.6l2-3.5 2.5.6 2.1-1.2ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0')}</button></div>
+ <div class="cosmos">
+ <div class="almanac">
+ <div class="daynav"><button aria-label="Jour précédent" onclick="change(shiftedDay(civil,-1))">${icon('M15 5l-7 7 7 7',16)}</button>
+ <label>${icon('M4 5h16v16H4ZM8 3v5m8-5v5M4 10h16',17)}<span>${fmt(civil,{dateStyle:'full'})}</span><input aria-label="Date" type="date" min="1900-01-01" max="2100-12-31" value="${civil}" onchange="if(this.value&&this.validity.valid)change(this.value)"></label>
+ <button aria-label="Jour suivant" onclick="change(shiftedDay(civil,1))">${icon(right,16)}</button></div>
+ <h1 dir="rtl" lang="he">${fmt(key,h,'he').replace(/\d+/g,letters)}</h1>
+ <div class="byline"><span>${fmt(key,h).replace(/\s*A\.?\s*M\.?$/,'')} ${key!==civil?'· après le coucher du soleil':!times.sunset&&!manual?'· date de journée':''}</span>
+ ${manual?btn('Aujourd’hui','change(&quot;&quot;)'):'<button onclick="go(\'daily\')">Téhilim '+daily(key).label+icon(right,14)+'</button>'}</div>
+ <div class="shab"><div><small>Chabbat · ${short(sat)}</small><h2 dir="rtl">${esc(par?.hebrew||par?.title||'שבת')}</h2></div>
+ <div class="times3"><div><em>Vendredi</em><b>${clock(start?.eventTime||start?.date)}</b></div><i></i><div><em>Samedi</em><b>${clock(end?.eventTime||end?.date)}</b></div></div></div>
+ ${!start||!end?'<small>'+(pending?'Chargement des horaires…':'Horaires incomplets · vérifier localement')+'</small>':''}
+ ${next?'<p class="upcoming">'+icon(star,15)+short(next.date.slice(0,10))+' · '+esc(next.title||next.hebrew)+'</p>':''}
+ </div><div class="planet"><canvas id="earth" width="400" height="400" tabindex="0" role="img" aria-label="Globe 3D centré sur ${esc(city[0])}. Glissez horizontalement ou utilisez les flèches. Entrée pour recentrer." title="Glisser pour tourner · Double-clic pour recentrer"></canvas><div class="pinLabel">${esc(city[0])}</div></div></div>
  ${prayerNotes(key)}
- <div class="bar">${btn('‹','change(shiftedDay(civil,-1))')}<input aria-label="Date" type="date" min="1900-01-01" max="2100-12-31" value="${civil}" onchange="if(this.validity.valid)change(this.value)">${btn('›','change(shiftedDay(civil,1))')}</div>
- ${manual?btn('Aujourd’hui','change(&quot;&quot;)'):''}
- <details><summary>Horaires de prière · ${esc(city[3])}</summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Calendrier Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Horaires estimés, vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
- <div class="grid"><button onclick="go('book')"><b>סידור</b>Sidour ‘Habad<small>Cha’harit · Min’ha · Arvit</small></button>
- <button onclick="go('daily')"><b>תהילים</b>Téhilim du jour<small>${daily(key).label}</small></button>
- <button onclick="go('all')"><b>ספר תהילים</b>Livre des Téhilim<small>150 chapitres</small></button>
- <button onclick="go('torahreading')"><b>חומש</b>‘Houmach du jour<small>▶ Explication et Rachi</small></button>
- <button onclick="go('tanya')"><b>תניא</b>Tanya<small>▶ Explication du jour</small></button>
- <button onclick="go('refua')"><b>רפואה שלמה</b>Guérison<small>Demander ou participer</small></button></div>
- <footer><small>together יחד · Études sur FR.Chabad.org<br>Calendrier · Hebcal.com (CC BY 4.0)<br><a href="https://tehilim-one.chalomraba.workers.dev/confidentialite">Confidentialité</a></small></footer>`
+ <details class="schedule"><summary>${icon('M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v4M3 7l3 3m15-3-3 3')}Horaires de prière <small>${esc(city[3])}</small></summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Calendrier Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Horaires estimés, vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
+ <div class="frameTitle"><span>Prières et études</span></div>
+ <div class="shelf">${library.map(([id,he,name,sub,wash,leather,ink])=>`<button class="volume" style="--wash:${wash};--leather:${leather};--ink:${ink}" onclick="go('${id}')">
+ <span class="jacket"><span class="cover"><b lang="he" dir="rtl">${he}</b>${icon(star,14)}</span></span><span class="caption"><strong>${name}</strong><small>${sub}</small></span>${icon(right,16)}</button>`).join('')}</div>
+ <footer><small>together יחד · Études sur FR.Chabad.org<br>Calendrier · Hebcal.com (CC BY 4.0) · Carte · Natural Earth<br><a href="https://tehilim-one.chalomraba.workers.dev/confidentialite">Confidentialité</a></small></footer>`
 }
 let lessons={...{"2026-12-13":{"torahreading":{"ref":"Vayigach · Béréchit 44, 18–30","text":"Pourquoi Juda raconte-t-il à nouveau ce que Joseph sait déjà ? Il reprend leur conversation depuis le début, mais cette fois nous entendons surtout la voix de leur père. Pour le gouverneur, Benjamin est un suspect. Pour Jacob, c’est un fils auquel il est profondément attaché. Juda invite le gouverneur à regarder au-delà du dossier. Avant de demander une faveur, il rend visible celui qui souffrira de la décision, et qui ne peut pas venir parler lui-même. À qui pourrions-nous aujourd’hui prêter notre voix ?"},"tanya":{"ref":"Likoutei Amarim · fin du chapitre 4","text":"Pourquoi le Tanya donne-t-il tant de valeur à une seule bonne action ? Il distingue la joie que procure la perception du divin et la proximité que permet une mitsva. Il prend l’image d’une étreinte. Même lorsque le roi porte plusieurs vêtements, celui qui l’enlace tient bien le roi. Les gestes matériels peuvent sembler ordinaires. Pourtant, à travers eux, nous rejoignons la volonté de Dieu. Pensons à un geste aussi simple que donner de quoi manger. Sa valeur ne dépend pas de l’émotion spirituelle que nous ressentons."}},"2026-12-14":{"torahreading":{"ref":"Vayigach · Béréchit 44, 31 – 45, 7","text":"Écoute le changement chez Juda. Des années auparavant, il avait proposé de vendre Joseph. Aujourd’hui, face au risque de perdre Benjamin, il propose de rester lui-même esclave pour que son frère puisse rentrer. C’est alors que Joseph demande à tous les témoins de sortir et révèle son identité. Rachi explique qu’il veut épargner à ses frères la honte d’être reconnus devant les Égyptiens. Deux gestes se répondent. Juda protège son frère en prenant sa place. Joseph protège ses frères en préservant leur dignité. Comment pourrions-nous, nous aussi, réparer une faute par un geste différent ?"},"tanya":{"ref":"Likoutei Amarim · chapitre 5","text":"Que se passe-t-il quand tu comprends vraiment une idée de Torah ? Imagine deux personnes qui se disputent la propriété d’un objet. Tu étudies leur cas, tu saisis la logique du jugement et tu peux enfin l’expliquer avec tes mots. Le Tanya décrit un double mouvement. Ton esprit accueille cette sagesse, et pendant que tu réfléchis, elle occupe tout ton esprit. Voilà pourquoi la Torah est comparée à une nourriture. Ce qui était extérieur devient une part de toi. Après ton étude, essaie de reformuler une seule idée sans regarder le livre."}},"2026-12-15":{"torahreading":{"ref":"Vayigach · Béréchit 45, 8–27","text":"Jacob apprend que Joseph est vivant. Il entend les paroles de ses fils, mais il n’arrive pas à les croire. Puis il voit les chariots envoyés par Joseph, et son esprit reprend vie. Rachi relie ces chariots au dernier sujet de Torah étudié ensemble, la loi de la génisse dont on brise la nuque. En hébreu, les mots se ressemblent. Ce signe fait revenir un souvenir partagé. Jacob retrouve soudain son fils dans cette conversation interrompue. Quel souvenir précis pourrait aujourd’hui renouer un lien avec quelqu’un que nous aimons ?"},"tanya":{"ref":"Likoutei Amarim · début du chapitre 6","text":"Le Tanya décrit les forces de l’âme animale. Elle aussi possède une intelligence et des émotions. Regarde comment cela fonctionne quand une remarque nous blesse. Une émotion apparaît, puis notre intelligence se met parfois à chercher toutes les bonnes raisons de rendre la pareille. Le raisonnement peut donc être très habile tout en servant une impulsion. Pour observer ce mécanisme, demandons-nous, avant de répondre, quelle émotion est en train de choisir mes arguments ? Cette petite pause nous laisse déjà davantage de liberté."}},"2026-12-16":{"torahreading":{"ref":"Vayigach · Béréchit 45, 28 – 46, 7","text":"Jacob veut revoir Joseph. Pourtant, sur le chemin de l’Égypte, il s’arrête à Beer Chéva. Il y offre des sacrifices et Dieu l’appelle dans une vision nocturne. Pourquoi cette inquiétude au moment d’une si grande joie ? Retrouver son fils signifie aussi quitter la terre promise et engager toute sa famille dans un avenir inconnu. La réponse divine porte sur le voyage lui-même. Dieu accompagnera Jacob dans la descente. Ce passage permet de reconnaître ensemble la joie d’avancer et la peur de quitter ce qui nous est familier."},"tanya":{"ref":"Likoutei Amarim · milieu du chapitre 6","text":"Le Tanya emploie une expression araméenne, sitra a’hra, qui signifie l’autre côté. Pour la comprendre, il commence par définir la sainteté. Elle apparaît là où l’être humain laisse une place à la présence divine. Prenons une conversation. Je peux écouter en préparant uniquement ma prochaine réplique. Je peux aussi suspendre un instant mon besoin d’avoir raison et chercher ce que l’autre essaie de dire. Cette seconde attitude donne une idée du bitoul, la capacité de desserrer l’emprise du moi pour faire place à plus grand que soi."}},"2026-12-17":{"torahreading":{"ref":"Vayigach · Béréchit 46, 8–27","text":"La Torah prend le temps de nommer les membres de la famille de Jacob qui descendent en Égypte. Pourquoi cette longue liste au milieu du récit ? En suivant les noms, on entend plusieurs générations se mettre en route. On découvre aussi des absences, des enfants déjà disparus, et Joseph et ses fils qui se trouvent déjà sur place. Le total de soixante-dix réunit tous ces parcours en une famille. Essayons une lecture plus lente. À chaque nom, imaginons une personne qui emporte ses souvenirs et ses espoirs dans un pays nouveau."},"tanya":{"ref":"Likoutei Amarim · fin du chapitre 6","text":"Une écorce peut cacher le fruit qu’elle entoure. Le Tanya emploie le mot klipa, écorce, pour parler de ce qui dissimule la source divine de la vie. Nous voyons un objet, ses qualités et son usage. Nous pouvons oublier entièrement ce qui lui donne d’exister. À la fin du chapitre, le texte distingue plusieurs degrés de dissimulation, et prépare ainsi le chapitre suivant. Pour aujourd’hui, retenons cette question. Dans un moment tout simple de la journée, à quelle source de vie puis-je redevenir attentif ?"}},"2026-12-18":{"torahreading":{"ref":"Vayigach · Béréchit 46, 28 – 47, 10","text":"Avant d’arriver en Égypte, Jacob envoie Juda en avant, vers la région de Gochen. Que faut-il préparer en premier pour une famille qui déménage ? Rachi rapporte une lecture selon laquelle Juda devait établir une maison d’étude, un lieu où l’on apprendrait la Torah. La famille a besoin de nourriture et d’un toit. Elle a aussi besoin d’un endroit où transmettre ce qui la fait vivre. Même sans déménager, nous pouvons poser la même question pour notre semaine. Quel moment précis allons-nous réserver à la transmission ?"},"tanya":{"ref":"Likoutei Amarim · début du chapitre 7","text":"Le Tanya introduit la klipat noga, une écorce où subsiste de la lumière. Elle désigne notamment le domaine des choses permises dont la direction dépend de notre usage. Prenons un repas. L’énergie que j’en reçois peut servir à étudier, à prendre soin d’un proche ou à accueillir un invité. L’intention prend corps dans ce que je fais ensuite de mes forces. Avant une activité ordinaire, essayons de nous demander à quelle bonne action elle va nous aider à donner vie."}},"2026-12-19":{"torahreading":{"ref":"Vayigach · Béréchit 47, 11–27","text":"Dans cette lecture, la famine s’aggrave. Les Égyptiens épuisent leurs ressources et se tournent vers Joseph. À la fin, Joseph leur remet des semences et fixe la part de la récolte qui reviendra au pharaon. Arrêtons-nous sur les semences. La nourriture répond au besoin immédiat. Les semences donnent la possibilité de préparer la récolte suivante. Le récit montre aussi combien la dépendance envers le pouvoir s’est accrue. Lorsque nous aidons quelqu’un, comment répondre à son urgence tout en préservant sa capacité à choisir demain ?"},"tanya":{"ref":"Likoutei Amarim · milieu du chapitre 7","text":"Le Tanya examine un cas délicat. Une chose peut être permise et pourtant nous entraîner quand le plaisir devient le seul guide. Le texte évoque ensuite la possibilité de revenir vers Dieu et de réorienter les forces reçues. Prenons un exemple quotidien. Après un long moment passé à rechercher notre confort, il nous reste la possibilité de nous lever et de consacrer notre énergie à quelqu’un. Le retour commence par une décision très concrète. Que vais-je faire maintenant de la force dont je dispose ?"}}},...load('lessons7',{})},frText,serial=0,queue=[],pos=0,mode='',paused=false,utterance,rate=load('rate7',1.1)
 const native=window.TogetherVoice,synth=window.speechSynthesis
@@ -748,6 +1010,7 @@ function read(){
 }
 function move(d){chapter=Math.max(1,Math.min(150,chapter+d));go(page)}
 function render(){
+ stopEarth();stopEarth=()=>{}
  if(page==='refua'){document.body.className='';$('app').innerHTML=btn('‹ Calendrier',"go('home')")+community();prayer();return}
  if(page==='book'){document.body.className='praying';$('app').innerHTML='<p>Ouverture du Sidour…</p>';initBook();return}
  document.body.className=page==='home'?'sky':''
@@ -755,6 +1018,7 @@ function render(){
  const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
  if(page==='city')choices=defaults
  $('app').innerHTML=page==='home'?home():head+(page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ if(page==='home')earth($('earth'))
  if(page==='torahreading')showTorah()
  if(readingBook&&reader){
   $('app').querySelector('header').insertAdjacentHTML('afterend',intention(readingBook))
