@@ -53,6 +53,16 @@ function engine(android){
  complete()
  assert.equal(calls.at(-1).text,'Ceci est un essai.')
  complete()
+ exec("lessons[key].tanya.he=['שלום.','זה ניסיון.'];startPairs()")
+ for(const part of ['שלום.','Bonjour.','זה ניסיון.','Ceci est un essai.']){
+  assert.equal(calls.at(-1).text,part)
+  complete()
+ }
+ exec("page='torahreading';pairedTorah=[{he:'אחד',fr:'Un'},{he:'שניים',fr:'Deux'}];startPairs()")
+ for(const part of ['אחד','Un','שניים','Deux']){
+  assert.equal(calls.at(-1).text,part)
+  complete()
+ }
  prefs['fr-FR']='French local'
  exec("previewVoice('fr-FR')")
  assert.equal(calls.at(-1).name,'French local')

@@ -22,6 +22,12 @@ if(browser){
      const collision=globe.left+globe.width*.11<date.right&&date.bottom>globe.top
      const covered=globe.bottom-globe.height*.11>shab.top&&globe.left+globe.width*.11<shab.right
      const ok=overflow<=1&&!collision&&!covered&&globe.width>90&&rows===(w.innerWidth<=970?3:2)
+     for(const section of ['hub','pick','browse','birthdays','wish']){
+       w.go(section)
+       if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Overflow '+section)
+     }
+     w.go('browse')
+     if(d.querySelectorAll('.psGrid button').length!==150)throw Error('Missing chapters')
      results.push([width,overflow,rows,collision,covered,ok?'PASS':'FAIL'])
     }catch(e){results.push([width,String(e),'FAIL'])}
     if(results.length===widths.length)document.body.textContent=JSON.stringify(results)
