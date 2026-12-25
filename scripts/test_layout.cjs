@@ -16,11 +16,17 @@ if(browser){
     try{
      const d=el.contentDocument,w=el.contentWindow
      const get=s=>d.querySelector(s).getBoundingClientRect()
-     const globe=get('#earth'),date=get('h1'),shab=get('.shab')
+     const globe=get('#earth'),date=get('h1'),shab=get('.shab'),hayom=get('.hayom')
      const overflow=d.documentElement.scrollWidth-w.innerWidth
      const rows=new Set([...d.querySelectorAll('.volume')].map(v=>v.offsetTop)).size
      const collision=globe.left+globe.width*.11<date.right&&date.bottom>globe.top
-     const covered=globe.bottom-globe.height*.11>shab.top&&globe.left+globe.width*.11<shab.right
+     const covered=globe.bottom-globe.height*.11>hayom.top&&globe.left+globe.width*.11<hayom.right
+     if(hayom.bottom>shab.top||hayom.top>600||w.getComputedStyle(d.querySelector('.hayom')).pointerEvents==='none')throw Error('Hayom Yom visibility')
+     if(d.querySelectorAll('.cover svg').length!==6)throw Error('Missing cover')
+     for(const label of d.querySelectorAll('.cover text')){
+       const box=label.getBBox()
+       if(box.x<0||box.x+box.width>92)throw Error('Clipped title '+label.textContent+' '+box.width)
+     }
      const ok=overflow<=1&&!collision&&!covered&&globe.width>90&&rows===(w.innerWidth<=970?3:2)
      for(const section of ['hub','pick','browse','birthdays','wish']){
        w.go(section)

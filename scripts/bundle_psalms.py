@@ -146,6 +146,11 @@ def bundle_torah(book):
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
     list(pool.map(bundle_torah,['Genesis','Exodus','Leviticus','Numbers','Deuteronomy']))
 
+# Show the dated Hayom Yom immediately, even on the first launch without a network.
+# Older Android shells can receive only index.html through their interface updater.
+from bundle_hayom import embed_hayom
+embed_hayom(pathlib.Path('web'))
+
 # Publish the digest of the exact offline-compatible interface.
 manifest=pathlib.Path('web/android-update.json')
 metadata=json.loads(manifest.read_text())

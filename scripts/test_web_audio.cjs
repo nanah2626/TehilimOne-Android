@@ -78,4 +78,5 @@ function engine(android){
 }
 engine(false);engine(true)
 
+require('./test_hayom.cjs')
 require('./test_layout.cjs')

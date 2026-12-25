@@ -8,8 +8,8 @@ android {
         applicationId 'org.tehilimone.app.live'
         minSdk 26
         targetSdk 36
-        versionCode 17
-        versionName '0.12.0'
+        versionCode 18
+        versionName '0.12.1'
         buildConfigField 'String', 'WEB_URL', '"' + url + '"'
     }
     buildTypes { debug { debuggable false } }
