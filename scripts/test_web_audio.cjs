@@ -20,11 +20,11 @@ assert.equal(run('recorded.playbackRate'),1.1);
 const playing=status.textContent;
 run('toggleAudio()');assert.equal(status.textContent,'En pause');assert.equal(pause.textContent,'Reprendre');
 run('toggleAudio()');assert.equal(run('recorded.plays'),2);assert.equal(status.textContent,playing);
-run('recorded.onended()');assert.equal(run('recorded.src'),'/audio/psalms-v1/fr/119/173.mp3?v=1');
+run('recorded.onended()');assert.equal(run('recorded.src'),'/audio/psalms-v1/fr/119/173.mp3?v=siwis2');
 for(let i=0;i<5;i++)run('recorded.onended()');
 assert.equal(status.textContent,'Lecture terminée');assert.equal(Audio.made,1);
 run("page='tanya'; lessons[key]={tanya:{text:'Une étude'}}; startAudio(1)");
-assert.equal(run('recorded.src'),'/audio/studies/2026-12-14-tanya.mp3?v=1');
+assert.equal(run('recorded.src'),'/audio/studies/2026-12-14-tanya.mp3?v=siwis2');
 run('stopAudio()');assert.equal(run('recorded'),null);assert.equal(status.textContent,'Lecture arrêtée');
 console.log('PASS Web audio without system voices: bilingual verses, partial Psalm 119, pause/resume, study and stop.');
 
@@ -40,6 +40,9 @@ function engine(android){
  exec('startAudio(2)')
  assert.equal(calls[0].name,'Hebrew')
  complete()
+ assert.equal(exec('recorded.src'),'/audio/psalms-v1/fr/119/173.mp3?v=siwis2')
+ assert.equal(calls.length,1)
+ exec('recorded.onerror()')
  assert.equal(calls[1].name,'French Natural')
  complete(false)
  assert.equal(calls[2].name,'French local')
@@ -49,14 +52,20 @@ function engine(android){
  complete()
  assert.equal(calls.at(-1).name,'Hebrew')
  exec("stopAudio();page='tanya';lessons[key]={tanya:{text:'Bonjour. Ceci est un essai.'}};startAudio(1)")
+ assert.equal(exec('recorded.src'),'/audio/studies/2026-12-14-tanya.mp3?v=siwis2')
+ exec('recorded.onended()')
+ assert.equal(exec('queue.length'),0)
+ exec('startAudio(1);recorded.onerror()')
  assert.equal(calls.at(-1).text,'Bonjour.')
  complete()
  assert.equal(calls.at(-1).text,'Ceci est un essai.')
  complete()
  exec("lessons[key].tanya.he=['שלום.','זה ניסיון.'];startPairs()")
- for(const part of ['שלום.','Bonjour.','זה ניסיון.','Ceci est un essai.']){
+ for(const [i,part] of ['שלום.','זה ניסיון.'].entries()){
   assert.equal(calls.at(-1).text,part)
   complete()
+  assert.equal(exec('recorded.src'),'/audio/fr/tanya/2026-12-14/'+i+'.mp3?v=siwis2')
+  exec('recorded.onended()')
  }
  exec("page='torahreading';pairedTorah=[{he:'אחד',fr:'Un'},{he:'שניים',fr:'Deux'}];startPairs()")
  for(const part of ['אחד','Un','שניים','Deux']){
@@ -67,11 +76,17 @@ function engine(android){
  exec("previewVoice('fr-FR')")
  assert.equal(calls.at(-1).name,'French local')
  complete(false);complete(false)
- assert.equal(exec('recorded.src'),'/audio/psalms-v1/fr/1/0.mp3?v=1')
+ assert.equal(exec('recorded.src'),'/audio/psalms-v1/fr/1/0.mp3?v=siwis2')
  exec('recorded.onerror()')
  assert.equal(exec('queue.length'),0)
  delete prefs['fr-FR'];sample.navigator.onLine=false
+ if(android)sample.window.location={hostname:'appassets.androidplatform.net'}
  exec("previewVoice('fr-FR')")
+ assert.equal(exec('recorded.src'),(android?'https://tehilim-one.chalomraba.workers.dev':'')+'/audio/psalms-v1/fr/1/0.mp3?v=siwis2')
+ if(android)sample.window.TogetherVoice.hasFrenchNarration=()=>true
+ exec("previewVoice('fr-FR')")
+ assert.equal(exec('recorded.src'),'/audio/psalms-v1/fr/1/0.mp3?v=siwis2')
+ exec('recorded.onerror()')
  assert.equal(calls.at(-1).name,'French local')
  exec("stopAudio()")
  console.log('PASS',android?'Android bridge':'Web Speech','voice selection, pause, failures, bilingual, offline, preview, lesson')
@@ -80,3 +95,4 @@ engine(false);engine(true)
 
 require('./test_hayom.cjs')
 require('./test_layout.cjs')
+require('./test_calendar.cjs')

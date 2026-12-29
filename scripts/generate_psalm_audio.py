@@ -38,9 +38,10 @@ def main():
         raise ValueError("Invalid Psalms corpus")
     if any(not a or len(a) != len(b) for a, b in zip(fr, he)):
         raise ValueError("French and Hebrew verses are not aligned")
-    jobs = [(lang, chapter, index, spoken_hebrew(verse) if lang == "he" else verse)
-            for lang, corpus in [("fr", fr), ("he", he)]
-            for chapter, verses in enumerate(corpus, 1)
+    from psalm_recordings import publish
+    publish()
+    jobs = [("he", chapter, index, spoken_hebrew(verse))
+            for chapter, verses in enumerate(he, 1)
             for index, verse in enumerate(verses)]
     if any(not text.strip() for *_, text in jobs):
         raise ValueError("Empty verse")

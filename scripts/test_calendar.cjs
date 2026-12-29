@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm')
+const html=fs.readFileSync('web/index.html','utf8')
+const ctx=vm.createContext({window:{addEventListener(){}}, document:{getElementById(){}}})
+const run=s=>vm.runInContext(s,ctx)
+run(html.split('<script>')[1].split('zoom(0);refresh()')[0])
+assert.equal(ctx.anniversaries('2026-12-27').length,5)
+assert.equal(ctx.hLabel('2026-12-27',true),'17 Tévet 5787')
+assert.equal(ctx.roshHodesh('2026-12-27').first,'2027-01-09')
+assert.equal(ctx.roshHodesh('2027-02-02').first,'2027-02-07')
+assert.equal(ctx.roshHodesh('2027-02-07').last,'2027-02-08')
+assert.equal(ctx.roshHodesh('2027-02-08').first,'2027-02-07')
+assert.equal(ctx.roshHodesh('2027-02-08').month,'Adar I')
+assert.equal(ctx.observances('2026-09-12').rosh,false)
+assert.equal(ctx.roshHodesh('2026-09-12').month,'‘Hechvan')
+const city=run('defaults[0]')
+const sample=ctx.detailedTimes('2026-12-29',city)
+assert.equal(sample.times.length+sample.durations.length,17)
+assert.ok(sample.times.every(([,v],i,a)=>!i||v>a[i-1][1]))
+assert.equal(ctx.timeDisplay(sample.times[2][1]),'06:41')
+assert.equal(ctx.timeDisplay(sample.times[11][1]),'16:44')
+assert.equal(ctx.timeDisplay(sample.durations[0][1],true),'00:50')
+assert.equal(ctx.timeDisplay(ctx.detailedTimes('2026-12-29',city,{tam:'72'}).times[13][1]),'17:56')
+const arctic=ctx.detailedTimes('2027-06-21',['Tromsø',69.65,18.95,'Europe/Oslo','NO'])
+assert.equal(ctx.timeDisplay(arctic.times[2][1]),'—')
+for(const year of [2026,2027,2028]){
+ const table=JSON.parse(fs.readFileSync('cloudflare/netanya-'+year+'.json'))
+ for(const [day,[zone,...row]] of Object.entries(table.times)){
+  const z=ctx.detailedTimes(day,city)
+  const times=[z.times[2],z.habad[0],z.times[7],z.times[11],z.habad[1]]
+  times.forEach(([,v],i)=>assert.ok(Math.abs(Math.round((v-Date.parse(day+'T'+row[i]+':00'+zone))/60000))<=1,day))
+ }
+}
+if(fs.existsSync('web/dates.json')){
+ ctx.data=JSON.parse(fs.readFileSync('web/dates.json'))
+ run("dates=data;civil='2026-12-27';key=civil;times=localSchedule(civil,city).times")
+ assert.match(run('calScreen()'),/sam\. 9 janvier/)
+ assert.equal(ctx.calEvents('2027-04-29','2027-04-29').some(x=>x.title.startsWith('Pesach VIII')),false)
+ run("city=defaults[2]")
+ assert.ok(ctx.calEvents('2027-04-29','2027-04-29').some(x=>x.title.startsWith('Pesach VIII')))
+}
+console.log('PASS calendar: Netanya 2026–28, polar day, single and double Rosh Chodesh, holidays by region')

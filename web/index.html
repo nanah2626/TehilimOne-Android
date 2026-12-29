@@ -208,6 +208,85 @@ body.psHub{background:#303938;color:#fff;color-scheme:dark;--blue:#45c6f3}
 #paired:disabled{opacity:.55}
 .explainPair{display:block;padding:12px 0;border-bottom:1px solid #d6cdbb}
 .explainPair bdi{display:block;font:1.3em/1.6 Georgia,serif;text-align:right;margin-bottom:5px}
+.praying .listenNote{display:block;min-height:39px;color:#12516c;font-weight:600;border:0;background:#deedf3;margin:9px 0 3px;padding:5px 11px}
+.praying .sidourTransport{display:contents}
+.praying .sidourTransport .row,.praying .sidourTransport small:empty{display:none}
+.praying.playing .sidourTransport{display:block;position:static;padding:6px}
+.praying.playing .sidourTransport .row{display:flex}
+body.praying.playing{padding-bottom:0}
+.player .sampleFr{display:block;width:100%;min-height:44px;font-weight:600;color:#113858;background:#e8f2f5;border:1px solid #aecbd4;margin:9px auto}
+.player select{max-width:100%;text-overflow:ellipsis}
+.sky .calLink{display:flex;align-items:center;width:100%;gap:12px;text-align:left;padding:13px 17px;border-radius:16px;background:linear-gradient(110deg,#183753,#11243c);margin:0 0 12px;border:1px solid #85cfe966;font-weight:650}
+.calLink svg{width:24px;height:24px;color:#9ae1fb}.calLink small{color:#d4e7ff;font-weight:400;margin-top:1px}.calLink svg:last-child{margin-left:auto}
+body.calPage{--cyan:#70dbfa;--cream:#f0dbae;--faint:#b8cfe1;--rule:#93cceb38;--tile:#132335d6;--calInk:#f5faff;--blue:#006d89;--z:clamp(15px,4.4vw,19px);min-height:100vh;color:var(--calInk);background:radial-gradient(ellipse at 84% 46%,#0a2541a1,transparent 63%),#030913;background-attachment:fixed}
+body.calPage.large{--z:clamp(18px,5vw,24px)}
+body.calPage.sunny{--cyan:#016a81;--cream:#744701;--faint:#47647a;--rule:#174a632b;--tile:#e4eef1;--calInk:#102940;background:#fffdf7}
+.calPage main{max-width:710px;isolation:isolate;padding:0 0 calc(100px + env(safe-area-inset-bottom))}
+.calPage button,.calPage input{touch-action:manipulation}
+.calPage button{background:none;padding:6px;border:0;min-height:44px}
+.calPage button:focus-visible,.calPage select:focus-visible,.calDayNav label:focus-within{outline:3px solid #22b2e5;outline-offset:-3px}
+.calPage button:active{background:#70c8ff24}
+.calPage svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cosmicRim{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(1.2px 1.2px at 33% 55%,#cfe8ff91,transparent) 0 0/111px 61px,radial-gradient(1px 1px at 69% 20%,#fff9,transparent) 0 0/65px 95px,radial-gradient(1px 1px at 16% 12%,#89d7ff6b,transparent) 0 0/38px 37px,radial-gradient(1.7px 1.7px at 80% 39%,#feefc876,transparent) 0 0/202px 130px}
+.cosmicRim canvas{position:absolute;width:clamp(650px,100vh,1250px);top:54%;left:calc(50% + min(39vw,285px));transform:translate(-12%,-50%) rotate(-18deg);opacity:.58;filter:saturate(1.08)}
+.sunny .cosmicRim{display:none}
+.calTop{color:#16334c;background:linear-gradient(#fff,#f5fbff);padding:3px 10px 12px;border-bottom:1px solid #adcddd65;box-shadow:0 6px 18px #0002}
+.calTools,.calTools button,.calDayNav,.monthTitle,.zHead,.rcCard,.calForm button,.calShortcuts,.hilloula strong{display:flex;align-items:center;gap:6px;justify-content:center}
+.calTools{justify-content:space-between;gap:3px}
+.calTools button{font-size:14px;font-weight:550;color:#35556c}
+.calTools svg{width:19px;height:19px}
+.calTools button:last-child{width:44px;color:#92641a}
+.calTools .calPlace{max-width:58%;color:#17667b}
+.calPlace span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calDayNav{gap:0}
+.calDayNav label{display:block;position:relative;max-width:100%;font-size:clamp(16px,4.55vw,23px);font-weight:600;line-height:1.25;color:var(--blue)}
+.calDayNav strong{display:block}.calDayNav strong:first-letter,.monthTitle h2:first-letter{text-transform:uppercase}
+.calDayNav input{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;opacity:0}
+.calDayNav input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+.calDayNav button,.monthTitle button{display:grid;place-items:center;flex:0 0 42px;color:var(--blue)}
+.calHeb{font-size:15px;color:#465970}.calHeb bdi{font-size:17px}
+.calTop .toToday{margin-top:7px;font-size:14px;font-weight:600;background:#dcf2fb;color:#08667d;min-height:34px;padding:5px 18px;border-radius:25px}
+.calBody{position:relative;padding:13px clamp(10px,3.7vw,23px) 15px}
+.calPage .rcCard{width:100%;border-radius:14px;min-height:68px;color:var(--calInk);border:1px solid var(--rule);justify-content:space-between;padding:11px 12px;background:linear-gradient(105deg,#ddbd8614,#bdcfe209),var(--tile);font-size:15px}
+.rcCard span span{display:block;margin-top:4px;font-size:.94em}
+.rcCard b{font-size:clamp(15px,4.35vw,19px);font-weight:550;line-height:1.25}
+.rcCard b,.rcCard svg:first-child{color:var(--cream)}.rcCard svg:last-child{width:17px;color:var(--faint)}
+.calPage .hilloula{display:block;width:100%;line-height:1.37;font-size:clamp(15px,4.3vw,19px);color:var(--cyan);padding:16px 0 9px}
+.hilloula strong{font-size:13px;letter-spacing:.4px;font-weight:500;color:var(--faint);margin-bottom:6px}
+.hilloula svg{color:var(--cream);width:17px;height:19px}.hilloula span{display:block;text-wrap:balance;margin:2px 0}
+.dayEvent{color:var(--cream);font-size:16px;line-height:1.35;margin:12px auto 0}
+.calPage h2{font:600 19px/1.35 system-ui;margin:19px 0 11px;color:var(--cyan)}
+.zHead{position:relative;border-top:1px solid var(--rule);margin:10px 4px 1px}
+.zHead h2{margin:9px 0;color:var(--faint);font-weight:500;font-size:16px;letter-spacing:1.25px;text-transform:uppercase}
+.zHead button{position:absolute;right:0;color:var(--cyan);width:42px;font-weight:600}
+.zHead button:after{content:'';position:absolute;width:20px;height:20px;top:11px;left:10px;border:1.5px solid currentColor;border-radius:50%}
+.zRow{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;align-items:center;gap:clamp(12px,5vw,40px);padding:4px max(5%,calc((100% - 410px)/2)) 4px 0;text-align:right;font-size:var(--z);line-height:1.27;color:var(--cream);text-shadow:0 1px 3px #04070b}
+.sunny .zRow{text-shadow:none}
+.zRow b{color:var(--calInk);text-align:left;font-weight:600;font-size:1.1em;letter-spacing:.4px;font-variant-numeric:tabular-nums}
+.zRow.zNext{background:linear-gradient(90deg,#37b3da0c,#3aacc833,#37b3da0a);box-shadow:inset 0 1px #70d7ef88,inset 0 -1px #70d7ef88;border-radius:4px}
+.zNext b{color:var(--cyan)}.zDivider{height:1px;background:var(--rule);margin:7px 10%}
+.calCaption,.calPage small{font-size:13px;line-height:1.55;color:var(--faint);opacity:1}.calCaption{margin:20px auto 0}.calTop small{color:#47647a}
+.calDock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 20px),530px);padding:5px;background:#f7fcfff5;color:#192f43;border-radius:32px;z-index:3;box-shadow:0 3px 26px #0016204d,inset 0 1px white;backdrop-filter:blur(12px)}
+.calDock button{display:flex;align-items:center;justify-content:center;gap:3px;flex-direction:column;min-height:56px;font-size:clamp(11px,3.05vw,13px);font-weight:600;line-height:1.3;border-radius:30px;padding:3px}
+.calDock button[aria-current]{background:#d9eefa;color:#005f88}
+.monthTitle{justify-content:space-between}.monthTitle h2{margin:0}.monthTitle button{color:var(--cyan)}
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:8px 0 16px}.calGrid b{color:var(--faint);font-size:13px;padding-bottom:7px}
+.calGrid button{padding:1px 0;background:var(--tile);border-radius:9px;min-height:58px;font-size:17px;position:relative}
+.calGrid button span{font-size:11px;color:var(--faint);display:block;overflow-wrap:anywhere;line-height:1.1}
+.calGrid .marked:before{content:'';position:absolute;right:4px;top:5px;background:var(--cream);width:5px;height:5px;border-radius:6px}
+.calGrid .picked{outline:2px solid var(--cyan);outline-offset:-2px}.calGrid [aria-current=date]{background:#00779a;color:white}
+.calGrid [aria-current=date] span{color:white}
+.calList{text-align:left;margin:14px 0}
+.calList button{display:grid;grid-template-columns:25% 1fr 17px;align-items:center;gap:10px;padding:12px 7px;width:100%;border-radius:0;text-align:left;border-top:1px solid var(--rule);line-height:1.4;overflow-wrap:anywhere}
+.calList button span:first-child{color:var(--cream);font-weight:600}
+.calList bdi{display:block;text-align:left;font-size:18px;color:var(--faint)}
+.calList svg{color:var(--cyan);width:17px}
+.calForm,.howTimes{background:var(--tile);border-radius:18px;padding:16px;text-align:left;display:grid;gap:12px;margin-top:14px}
+.calPage select,.calForm button,.calShortcuts button{display:flex;gap:8px;width:100%;margin-top:6px;background:#f6fcff;color:#153853;align-items:center;justify-content:center}
+.calPage select{font-size:16px}.calForm label{color:var(--cream)}
+.calShortcuts{margin:12px 0 29px}.howTimes p,.howTimes h2{margin:0}
+@media(min-width:711px){.calTop{border-radius:0 0 24px 24px}.zRow{padding-right:calc((100% - 340px)/2)}.calPage main{max-width:670px}}
+@media(max-width:359px){.zRow{padding-right:0;grid-template-columns:1fr 3.9em}.calPage .rcCard{padding:10px 6px;gap:3px}.calPage .calTools button{font-size:13px}.calDock{width:calc(100% - 8px)}.calDock button{padding:2px}}
 </style><body class="sky"><main id="app"></main><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}
@@ -231,7 +310,7 @@ function observances(key) {
     const h = hebrewDay(shiftedDay(key, -back));
     if (h.month === 'Kislev' && h.day === '25') { hanukkah = back + 1; break; }
   }
-  return {hanukkah, rosh: day === 1 || day === 30};
+  return {hanukkah, rosh: (day === 1 || day === 30) && hebrewDay(key).month !== 'Tishri'};
 }
 function prayerNotes(key) {
   const {hanukkah, rosh} = observances(key);
@@ -244,8 +323,15 @@ let prayerData,office=load('office8',0),original=load('original8',false),fontPt=
 const starts=[9,92,102],titles=['Cha’harit','Min’ha','Arvit']
 const labels={'Upon Arising':'Au réveil','Morning Blessings':'Bénédictions du matin','Tzitzit and Tallit':'Tsitsit et Talit','Tefillin':'Téfilines','Morning Prayer':'Prière du matin','Kaddish DeRabbanan':'Kaddich des sages','Hodu':'Hodou','Pesukei Dezimra':'Pessouké Dezimra','Blessings of the Shema':'Bénédictions du Chéma','The Amidah':'Amida','Amidah':'Amida','Tachnun':'Ta’hanoun','Tachanun':'Ta’hanoun','Torah Reading':'Lecture de la Torah','Ashrei Uva LeZion':'Achré et Ouva Letsion','Song of the Day':'Psaume du jour',"Mourner's Kaddish":'Kaddich','Kaveh':'Kavé','Aleinu':'Alénou','Rabbenu Tam':'Rabbénou Tam','Six Remembrances':'Six souvenirs','Korbanot':'Korbanot','Ashrei':'Achré','Maariv':'Arvit'}
 const notesFR=new Map(Object.entries({"מודעת זאת מעלת קימת חצות לילה שהיא עת רצון למעלה. ומי שאינו יכול לקום בחצות בכל לילה. עכ״פ יתאמץ לקום בחצות באיזה לילה שיכול ולהיות מכלל עבדי ה׳ וכמ״ש כל עבדי ה׳ העומדים בבית ה׳ בלילות דייקא ובאיזה לילה שאינו יכול יתאמץ עכ״פ לקום איזו שעה לפני עמוד השחר כמ״ש אעירה שחר ומיד שיתעורר משנתו כדי שלא יחזור ויישן ירגיל את עצמו להתבונן מיד לפני מי הוא שוכב לפני מלך מלכי המלכים הקב״ה כמ״ש הלא את השמים ואת הארץ אני מלא וכו׳ ואילו היה שוכב לפני מלך בשר ודם היה מתחייב בנפשו וכו׳. וטוב להרגיל עצמו לומר מיד שניעור נוסח זה:": "Le milieu de la nuit est présenté comme un moment favorable à la prière. Si l’on ne peut se lever chaque nuit à cette heure, on essaiera de le faire quand on le peut. Dès le réveil, avant de se lever, on se rappelle que D.ieu est présent partout. On prend l’habitude de dire aussitôt « Modé Ani ».", "ועל ידי זה יזכור את ה׳ הנצב עליו ויקום בזריזות:": "Cette pensée aide à se rappeler que D.ieu est près de nous et à se lever avec empressement.", "לפי שבנוסח זה [מודה אני] אין בו שם מז׳ שמות שאינן נמחקין אין איסור לומר קודם נטילת ידים בעוד שאין ידיו נקיות אבל להזכיר את השם בברכות או להוציא דברי תורה מפיו אסור עד שינקה ידיו. ולהרהר בדברי תורה מותר. מי שישן במלבושיו מאחר שיכול להיות שלא נגעו ידיו במקומות המכוסים שבגופו שדרכן להיות מכוסים לעולם הרי סתם ידים אלו כשרות להזכיר את השם בברכות ולדבר דברי תורה מדין התלמוד ואצ״ל ליגע במלבושיו קודם נטילה אע״פ שרוח רעה שורה עליהם. אך בזוהר החמירו מאוד שלא להזכיר השם בברכות ולא ללמוד וכן שלא ליגע במלבושיו וכן שלא לילך ד׳ אמות בעוד שרוח הטומאה שורה על הידים קודם נטילת ידים שחרית. ומכל מקום אם אירע מקרה שאין לו מים ליטול ידיו ג׳ פעמים כראוי כשמשכים בלילה חלילה לו לבטל מדברי תורה עד שיאיר היום ויטול ידיו כראוי אלא יטול מעט או ינקה בכל דבר שמנקה כדין התלמוד רק יזהר שלא ליגע לעין ולא לאוזן ולא לחוטם ולא לפה ולא לאמה כגון מעטרה ולמטה או לצורך זיווג וכן יזהר שלא יגע במים תוך הכלי ויטמאם וכל שכן שצריך ליזהר מאוד שלא ליגע בשום מאכל או משקה שלא לטמאם וצריך להזהיר על זה הנשים ביותר כי רוב תיקון המאכלים על ידן:": "« Modé Ani » ne contient aucun des sept Noms divins qu’il est interdit d’effacer. On peut donc le dire avant de se laver les mains. Avant de prononcer une bénédiction contenant le Nom divin ou des paroles de Torah, on se nettoie les mains. Le texte précise aussi les précautions à prendre avant les ablutions du matin, notamment avant de toucher des aliments ou des boissons.", "צריך להיות צנוע בבית הכסא שלא יגלה בשרו אלא כמה שצריך ובעת שצריך ולא קודם לכן אפילו רגע ולכן לא יגלה עצמו עד שישב. ולא יגלה כי אם טפח מלאחריו ומלפניו טפחיים וכל שכן שלא בבית הכסא צריך להיות צנוע שלא לגלות בשרו שלא לצורך והכרח ואפילו בלילה כי עיקר הצניעות הוא מפני הבושה מלפני מלך מלכי המלכים הקב״ה אשר מלא כל הארץ כבודו. ולפניו כחשכה כאורה:": "Même dans l’intimité, on garde une attitude pudique et on ne découvre que ce qui est nécessaire, au moment voulu. Cette attention vaut aussi la nuit, car la présence divine remplit le monde.", "כל הברכות הללו מברך אפילו לא נתחייב בהן כגון שניעור כל הלילה ולא פשט בגדיו ולא לבש אחרים אלא שאם ניעור כל הלילה ולא נתחייב בהן אינו מברך אלא אחר שיעלה עמוד השחר אבל אם ישן בלילה ונתחייב בהן יכול לברך מיד שנתחייב בהן ובלבד שיהיה מחצות לילה ואילך ואם ניעור כל הלילה ושמע קול תרנגול מחצות ואילך יכול לברך הנותן לשכוי בינה אבל על שמיעה שקודם חצות לא יברך אלא ימתין עד אחר שיעלה עמוד השחר:": "On récite les bénédictions du matin même si l’on n’a pas accompli chacun des gestes évoqués. Après une nuit entière sans dormir, on attend généralement l’aube. Le texte précise le cas particulier de la bénédiction sur le discernement du coq.", "בתשעה באב וביום הכפורים אין אומרים ברכה זו:": "On omet cette bénédiction à Ticha Beav et à Yom Kippour.", "ברכת התורה צריך ליזהר בה מאד ואסור לדבר ולהוציא דברי תורה מפיו עד שיברך ומי שישן בלילה מברך בקומו מחצות הלילה ואילך ואם ניעור כל הלילה מברך כשיאור היום כמו כל ברכת השחר:": "Avant de prononcer des paroles de Torah, on récite les bénédictions de la Torah. Si l’on a dormi, on les dit au réveil à partir du milieu de la nuit. Après une nuit blanche, on attend le jour.", "אין לברך על הציצית בשחר עד שיכיר בין תכלת שהיתה בציצית ללבן שבה ויש אומרים שהוא כדי שיראה את חבירו הרגיל ואינו רגיל ברחוק ד׳ אמות ויכירנו ולא בערב אחר תחילת השקיעה שאז הוא תחילת בין השמשות:": "Pour la bénédiction des tsitsit, on attend une lumière suffisante pour distinguer le bleu du blanc ou reconnaître une connaissance à quatre coudées. On ne la récite plus après le début du coucher du soleil.", "סדר לבישת טלית גדול": "Comment mettre le grand talit", "בשעת בדיקת הציצית יאמר זה:": "En vérifiant les fils des tsitsit, on dit le passage suivant.", "בהתעטפו יכוין שציונו הקב״ה להתעטף בו כדי שנזכור כל מצותיו לעשותם שנאמר וראיתם אותו וזכרתם וגו׳:": "En s’enveloppant du talit, on pense au sens de cette mitsva. Voir les tsitsit nous rappelle les commandements et nous invite à les accomplir.", "ויכסה ראשו ויתעטף כעטיפת ישמעאלים דהיינו שיכרוך הטלית עם הב׳ כנפות של צד ימין סביב צוארו ויחזירנו לאחוריו דרך צד שמאל וב׳ כנפות האחרים של צד שמאל יהיו דרך הפנים ונמצאו כל הד׳ ציציות מצד שמאל שתים לפניו ושתים לאחריו וצריך שיהא מעוטף מלפניו ומלאחריו עד החזה (ואין צריך לכסות ראשו עד פיו) ויעמוד כך מעוטף לפחות כדי הילוך ארבע אמות אחר הברכה ואח״כ יפשילנו כמנהג המקום ומכל מקום מצוה להיות עטוף בטלית גדול כל זמן התפילה שיכסה בו ראשו וגופו מלפניו ומלאחריו סביב הזרועות שיהא מונח צד ימין על שמאל, וטוב יותר להשליך כנף האחד של ימין על כתף שמאל לאחריו ונמצא כולו מעוטף בו עטיפה גמורה כעטיפת הישמעאלים קצת:": "On couvre la tête avec le talit et on ramène les deux coins de droite vers l’arrière par la gauche. Les quatre franges se trouvent alors du côté gauche. Le texte hébreu détaille la manière de s’en envelopper puis de le disposer sur les épaules.", "ובשעת עטיפת הטלית גדול יאמר זה:": "En s’enveloppant du grand talit, on dit le passage suivant.", "אחר שלבש הטלית גדול יניח תפילין כדי שיהיו עליו לפחות בשעת קריאת שמע ותפילה ויכוין בהנחתם שצונו הקב״ה לכתוב ד׳ פרשיות אלו שיש בהם יחוד שמו ויציאת מצרים כדי שנזכור נסים ונפלאות שעשה עמנו שהם מורים על יחודו ואשר לו הכח והממשלה לעשות בעליונים ובתחתונים כרצונו. וצונו להניחן על הזרוע כנגד הלב ועל הראש נגד המוח כדי שנשעבד הנשמה שהיא במוח וגם תאוות ומחשבות לבנו לעבודתו יתברך שע״י הנחת תפילין יזכור את הבורא וימעיט הנאותיו:": "Après le talit, on met les téfilines pour le Chéma et la prière. Les quatre passages qu’ils contiennent rappellent l’unité de D.ieu et la sortie d’Égypte. Le boîtier près du cœur et celui de la tête invitent à mettre nos sentiments et nos pensées au service de D.ieu.", "יש נוהגין להניח תפלה של יד מיושב מטעם שנתבאר בזוהר ומברכין ג״כ מיושב:": "Selon une coutume évoquée dans le Zohar, certains restent assis pour mettre les téfilines du bras et réciter la bénédiction.", "מקום הנחת תפילין של יד ביד שמאלו בגובה הבשר שבפרק שבין המרפק שקורין עלינבויגי״ן להכתף וזה המקום נקרא קיבורת ולא יניחנה למעלה מחצי הפרק ולא למטה בתחתיתו ממש למטה מן הקיבורת שנאמר ושמתם את דברי אלה על לבבכם צריכה שתהא שימה כנגד הלב וזהו קיבורת שהוא מכוון ממש כנגד הלב. ולכן צריך שיטה את התפלה של יד לצד הגוף מעט בענין שכשיכוף את זרועו למטה תהא התפלה של יד מכוונת נגד לבו ממש ויזהר שלא יהיה דבר חוצץ בין התפילין לבשרו:": "Le texte décrit la pose sur le muscle du bras gauche, entre le coude et l’épaule, dans sa moitié inférieure. On incline le boîtier vers le corps pour qu’il soit face au cœur lorsque le bras est plié. Rien ne doit séparer le boîtier de la peau.", "אסור להסיח דעתו מהתפילין כל זמן שהן עליו ואינו נקרא היסח הדעת אלא כשעומד בקלות ראש או שחוק ושיחה בטילה שהרי זה מפיר יראה אבל אם מתעסק בצרכיו ויראת ה׳ היא תקועה בלבו להזהר מכל חטא ועון בעסקיו שלא למרות עיני כבודו ח״ו לא נקרא היסח הדעת אע״פ שאין דעתו ממש על התפילין ולכן מצות תפילין להיות לבוש בהן כל היום כולו וחייב אדם למשמש בתפילין בכל פעם שנזכר מהם שעל ידי זה יהא נזכר על האזכרות שבהם ויזכור את ה׳ לשעבד לו הלב והמוח ולא יבא לידי היסח הדעת גמור שהוא קלות ראש ושיחה בטלה אך מצוה מן המובחר שלא להסיח דעתו כלל מהן ולמשמש בהן בכל עת גם בעוד שדעתו עליהן בכדי שלא יבא לידי היסח הדעת כלל וכלל. זולת כשעוסק בתורה ובתפלת י״ח שאז אין בהם משום היסח הדעת ואעפ״כ בכל פעם שנזכר מהן ימשמש בהן:": "En portant les téfilines, on évite la légèreté et les conversations futiles. Il est possible de s’occuper de ses affaires en gardant conscience de la présence divine. L’étude de la Torah et la Amida ne constituent pas une distraction.", "ואחר הנחת התפלה של יד על הקיבורת קודם שמהדקה יברך:": "Après avoir posé le boîtier sur le bras et avant de le serrer, on récite cette bénédiction.", "ויכוין לפטור גם את של ראש ואח״כ יהדק הרצועה בתוך הקשר כדי לקיים מצות וקשרתם לאות על ידך שהוא מצות ההידוק על היד עצמו בקשר זה שהרי הידוק זה על היד נעשה עם הקשר ויזהר שלא יזח הקשר של יו״ד מן התפלה של יד ורשאי לכרוך הרצועה סביב התיתורא כדי לחזקה על היד אבל לא סביב הקציצה ואח״כ עושין שבעה כריכות על פרק הזרוע המחובר אל היד ואח״כ יניח את של ראש בגובה הראש ויזהר שיהא באמצע רוחב הראש ממש שהרי אמרו קדש והיה כי יביאך מימין ושמע והיה אם שמוע משמאל ובתפילין דרש״י שהפרשיות כסדרן אין בין ימין לשמאל אלא משהו דהיינו החריץ שבין והיה כי יביאך לשמע על כן צריך ליזהר בזה מאד וגם צריך להשגיח ולראות בחריצים שבין הבתים אם נדבקו מעט בדבק בשגגת הסופר יזהר להפרידם בנחת בראש סכין דקה וחדה שיהיו נפרדים בין בית לבית עד למטה ממש ולכן מעבירין גיד התפירה בין בית לבית למטה ממש בכדי להבדיל בטוב ושלא יתדבקו כדאיתא בגמרא ופוסקים הובאו בב״י ובכתבי האר״י ז״ל:": "En disant la bénédiction, on pense aussi aux téfilines de la tête. On serre ensuite la lanière en gardant le nœud en forme de youd contre le boîtier. Le commentaire hébreu précise la position des boîtiers et la séparation des quatre compartiments de celui de la tête.", "וצריך שיהיה הקשר של תפילין של ראש מאחורי הראש בגובה העורף באמצעו נראה כעין דלי״ת לצד חוץ שהיא לעין הרואה מלאחריו כעין דלי״ת בכתיבתו: ואם שח בין תפלה לתפלה יברך על של ראש:": "On centre le nœud derrière la tête, en haut de la nuque, avec la forme de dalet visible de l’extérieur. Si l’on a parlé entre les deux poses, on tient compte de la précision donnée juste après la bénédiction suivante.", "במה דברים אמורים כשדבר מענינים שאינן לצורך תפילין אבל אם הפסיק בענינים שהם נצרכים לו להנחת תפילין אין צריך לחזור ולברך על של ראש. ולכתחלה אין להפסיק כלל אלא אם כן אי אפשר בענין אחר ולכרוך הרצועה סביב הזרוע לא הוי הפסק כלל שזהו מענין המצוה עצמה אבל בענינים אחרים אפילו הפסיק בדברי קדושה הוי הפסק אף על פי כן אם שמע קדיש או ברכו או קדושה בין תפילין של יד לתפילין של ראש מותר להפסיק ולענות עם הצבור ואע״פ שגורם ברכה אחרת על של ראש ואסור לגרום ברכה שאינה צריכה לפי שיש אומרים שמברכים לעולם על של ראש על מצות תפילין אף אם לא שח בינתים ואף שאין לנהוג כן לכתחלה דספק ברכות להקל מכל מקום לענין איסור גרם ברכה שאינה צריכה כדאי הם לסמוך עליהם שלא לבטל מעניית דבר שבקדושה: אחר שהניח תפילין של ראש יכרוך ג׳ כריכות על אצבע האמצעי. בתחלה כריכה אחת על פרק האמצעי ואח״כ שתי כריכות על הפרק התחתון (וכורך המותר על כף היד) ובסוף הכריכות יקשור:": "La bénédiction supplémentaire concerne une interruption sans rapport avec la pose. On évite de parler entre les deux poses. Le passage décrit aussi les tours de lanière et se termine par trois tours au majeur, un sur la phalange du milieu et deux à la base.", "נכון לומר קודם התפלה:": "Avant la prière, il est recommandé de dire ce qui suit.", "ביום שאין אומרים תחנון אין אומרים זה:": "On omet ce passage les jours où l’on ne dit pas Ta’hanoun.", "נכון מאוד לומר בכל יום פרשת תרומת הדשן וסידור המערכה. ויכול לאמרה אפילו קודם אור היום בחורף. ובקיץ יאמרנה קודם פרשת התמיד:": "Il est recommandé de lire chaque jour les passages sur le retrait des cendres et la préparation de l’autel. En hiver, on peut les dire avant l’aube. En été, on les dit avant le passage du sacrifice quotidien.", "בעשי״ת מיום א׳ דר״ה עד לאחר יו״כ קודם חצי קדיש אומרים זה:": "Pendant les dix jours de repentance, de Roch Hachana à Yom Kippour inclus, on ajoute ce passage avant le demi-Kaddich.", "כשהש״ץ חוזר הש״ע אומרים זה:": "Pendant la répétition de la Amida par l’officiant, on dit ce passage.", "בתענית צבור אומר הש״ץ כאן עננו": "Les jours de jeûne public, l’officiant ajoute ici « Anénou ».", "בראש חודש ובחול המועד אומרים:": "À Roch ‘Hodech et pendant ‘Hol Hamoèd, on ajoute ce passage.", "מודים דרבנן": "Modim derabbanan, la prière de reconnaissance récitée par l’assemblée.", "בחנוכה ופורים אומרים כאן ועל הנסים:": "À ‘Hanouka et à Pourim, on ajoute ici « Al Hanissim ».", "לשליח ציבור:": "Passage réservé à l’officiant.", "אחר שמונה עשרה בשחרית ובמנחה יאמר וידוי:": "Après la Amida du matin et de l’après-midi, on récite le Vidouï les jours où il est prévu.", "לשני וחמישי": "Ajout du lundi et du jeudi", "בתענית ציבור ובעשי״ת אומרים כאן אבינו מלכנו.": "Les jours de jeûne public et pendant les dix jours de repentance, on ajoute ici « Avinou Malkénou ».", "בעשרת ימי תשובה:": "Pendant les dix jours de repentance", "[בתענית ציבור": "Les jours de jeûne public", "הש״ץ אומר חצי קדיש:": "L’officiant récite le demi-Kaddich.", "אין אומרים אל ארך אפים לא בראש חודש ולא בחנוכה ופורים קטן וגדול ב׳ ימים ולא בערב פסח וט׳ באב:": "On omet « El Érekh Apayim » à Roch ‘Hodech, à ‘Hanouka, les deux jours de Pourim et de Pourim Katan, la veille de Pessa’h et à Ticha Beav.", "כשפותחין ארון הקדוש אומרים זה:": "À l’ouverture de l’arche sainte, on dit ce passage.", "ואחר הקריאה יברך:": "Après la lecture, on récite cette bénédiction.", "אחר קריאת התורה אומר חצי קדיש": "Après la lecture de la Torah, on récite le demi-Kaddich.", "ברכת הגומל": "Birkat Hagomel, la bénédiction de reconnaissance", "ארבעה צריכים להודות יורדי הים כשעלו ממנה והולכי מדברות כשיגיעו ליישוב ומי שהיה חולה ונתרפא ומי שהיה חבוש בבית האסורים ויצא. ואומרה על הס״ת לאחר ברכה אחרונה. אם איחר יש לו תשלומין לברך כל זמן שירצה ונכון שלא לאחר שלשה ימים (שו״ע או״ח ריט).": "Le texte cite quatre occasions de remercier D.ieu après avoir traversé la mer ou le désert, guéri d’une maladie ou été libéré de prison. On récite Hagomel après la dernière bénédiction de sa montée à la Torah, de préférence dans les trois jours. Si ce délai est passé, on peut encore la réciter.", "ברכת ברוך שפטרני": "La bénédiction « Baroukh chépetarani »", "מי שהגיע בנו לבן י״ג שנה ויום אחד יברך האב בשעה שבנו עולה לתורה פעם ראשונה ברכה זו בלא שם ומלכות:": "Lorsque son fils monte pour la première fois à la Torah après avoir atteint l’âge de treize ans, le père dit cette bénédiction sans prononcer le Nom divin ni la formule de royauté.", "וכשמגביהין הספר תורה להראות הכתב לעם כל אדם ישתדל לקרב עצמו לתיבה כדי שיוכל לקרא מה שכתוב בספר תורה בעת הגבהת הספר תורה ויאמר:": "Quand on soulève le rouleau de la Torah, on s’approche si possible pour distinguer les lettres et on dit ce qui suit.", "מנהג ספרד שבכל יום שאין בו תחנון ונפילת אפים אין אומרים למנצח יענך ולא תפלה לדוד. דהיינו אפילו כל חדש ניסן ופסח שני שהוא י״ד באייר ול״ג בעומר ומראש חדש סיון עד י״ב בו ועד בכלל דהיינו חמשה ימים אחר חג השבועות כי החג יש לו תשלומין כל שבעה וט״ו באב וערב ראש השנה ומערב יום כיפורים עד סוף תשרי וט״ו בשבט ובכל יום שיש בבית הכנסת מילה או חתן כל שבעת ימי המשתה ואין צריך לומר ט׳ באב ופורים קטן שהוא י״ד וט״ו באדר ראשון ופורים גדול וחנוכה וראש חדש. גם במנחה ערב ראש חדש וערב חנוכה וערב פורים גדול וקטן וערב ל״ג בעומר וערב ט״ו באב וערב ט״ו בשבט אין אומרים תחנון ונפילת אפים. אבל במנחה שלפני ערב ראש השנה וערב יום כפורים וערב פסח שני נופלין:": "Selon l’usage rapporté ici, les jours où l’on omet Ta’hanoun et la prosternation, on omet aussi « Lamnatséa’h yaankha » et « Tefila leDavid ». Le texte hébreu donne la liste des jours concernés et les exceptions pour Min’ha de la veille.", "הש״ץ אומר קדיש שלם": "L’officiant récite le Kaddich complet.", "בשני ובחמישי ושאר ימים שמוציאין ספר תורה אומרים יהללו כשמחזירים הס״ת למקומו. ואומר החזן:": "Le lundi, le jeudi et les autres jours de lecture de la Torah, on dit « Yehalelou » en rapportant le rouleau à l’arche. L’officiant commence.", "שיר של יום": "Psaume du jour", "קדיש יתום:": "Kaddich des personnes en deuil", "בראש חדש אחר שיר של יום אומרים:": "À Roch ‘Hodech, on ajoute ce passage après le psaume du jour.", "קדיש יתום.": "Kaddich des personnes en deuil", "מר״ח אלול עד הושענא רבא אחר שיר של יום אומרים:": "De Roch ‘Hodech Eloul à Hochana Rabba, on ajoute ce passage après le psaume du jour.", "קדיש דרבנן:": "Kaddich des sages", "קדיש יתום": "Kaddich des personnes en deuil", "מנהג להניח תפילין דרבינו תם אחר התפלה בלא ברכה ולקרות קריאת שמע בהם ויש נוהגין לומר גם כן פרשת קדש והיה כי יביאך:": "Après la prière, on a coutume de mettre les téfilines de Rabbénou Tam sans bénédiction et de réciter le Chéma. Certains ajoutent aussi les passages « Kadech » et « Vehaya ki yeviakha ».", "במנחת תשעה באב:": "À Min’ha de Ticha Beav", "בתענית צבור יאמר כאן": "Les jours de jeûne public, on ajoute ici ce passage.", "בתענית ציבור אומר השליח ציבור:": "Les jours de jeûne public, l’officiant dit ce qui suit.", "אחר שמונה עשרה יאמר וידוי:": "Après la Amida, on récite le Vidouï les jours où il est prévu.", "מר״ח אלול עד הושענא רבא אומרים כאן:": "De Roch ‘Hodech Eloul à Hochana Rabba, on ajoute ici ce passage.", "במוצאי שבת ויום טוב אומרים:": "À la sortie de Chabbat et des jours de fête, on dit ce passage.", "הש״ץ אומר קדיש שלם (וכשאומרים ויהי נועם, חצי קדיש)": "L’officiant récite le Kaddich complet. Si l’on dit « Vihi Noam », il récite le demi-Kaddich.", "למוצאי שבת": "À la sortie de Chabbat", "בימים שאין אומרים תחנון אין אומרים תְּפִלָּה לְדָוִד אלא מתחילים בֵּית יַעֲקֹב:": "Les jours où l’on omet Ta’hanoun, on saute « Tefila leDavid » et on commence par « Beit Yaakov »."}))
+const extraNotes=["Lorsqu’on est appelé à la Torah, on dit ce qui suit.","Fin des ajouts du lundi et du jeudi.","À Ticha Beav, on ajoute ici « Na’hem »."]
+const noteTexts=[...notesFR.values(),...extraNotes]
+function readIndication(n){
+ stopAudio()
+ queue=[{lang:'fr-FR',text:noteTexts[n],label:'Indication du Sidour',audio:'/audio/fr/sidour/'+n+'.mp3'}]
+ beginAudio()
+}
 function sidourLine(line,i){
- const note=(fr,he)=>`<div class="indication" data-unit="${i}" dir="ltr" lang="fr">${esc(fr)}<details><summary>Original hébreu</summary><p dir="rtl" lang="he">${esc(he)}</p></details></div>`
+ const note=(fr,he)=>`<div class="indication" data-unit="${i}" dir="ltr" lang="fr">${esc(fr)}<button class="listenNote" onclick="readIndication(${noteTexts.indexOf(fr)})">▶ Écouter en français</button><details><summary>Original hébreu</summary><p dir="rtl" lang="he">${esc(he)}</p></details></div>`
  if(notesFR.has(line))return note(notesFR.get(line),line)
  for(const [he,fr] of [['כשקורין אותו לתורה יאמר זה:','Lorsqu’on est appelé à la Torah, on dit ce qui suit.'],['ע״כ מה שמוסיפין בשני ובחמישי:','Fin des ajouts du lundi et du jeudi.'],['(בתשעה באב אומרים כאן נחם)','À Ticha Beav, on ajoute ici « Na’hem ».']]){
   if(line.includes(he))return line.split(he).map(x=>x.trim()?'<p data-unit="'+i+'">'+esc(x)+'</p>':'').join(note(fr,he))
@@ -322,6 +408,7 @@ function gestures(p){
 }
 function displayBook(at){
  if(page!=='book')return
+ if(queue.length)stopAudio()
  const sections=prayerData?.[office]
  if(!sections)original=true
  const options=original?Array.from({length:137},(_,i)=>'Page '+(i+1)+' / 137'):sections.map(([k])=>labels[k]||k)
@@ -333,6 +420,7 @@ function displayBook(at){
  <div class="readerTools"><select id="jump" aria-label="Aller à" onchange="jumpTo(this.value)">${options.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')}</select>
  <button aria-label="Réduire" onclick="magnify(-1)">A−</button><button aria-label="Taille initiale" id="level" onclick="setMagnification(original?1:29)">${original?Math.round(scale*100)+' %':fontPt+' px'}</button><button aria-label="Agrandir" onclick="magnify(1)">A+</button></div>
  <div id="paper" class="${original?'':'textMode'}" tabindex="0">${content}</div>
+ <div class="sidourTransport transport"><div class="row"><button id="pause" disabled onclick="toggleAudio()">Pause</button><button onclick="stopAudio()">Arrêter</button></div><small id="status" role="status"></small></div>
  <footer>${original?'<button onclick="jumpTo(0)">Couverture</button><small>Tehilat Hachem</small><a href="https://oived.com/SiddurTehilasHashem.pdf">PDF ↗</a>':'<small>Pince pour zoomer · Position enregistrée</small><button onclick="document.getElementById(\'credit\').showModal()">Édition</button>'}</footer>
  <dialog id="credit"><h2>Sidour de semaine ‘Habad</h2><p>Transcription Wikisource via Sefaria, Weekday Siddur Chabad. Mise en page adaptée, titres traduits. Les indications et variantes peuvent différer de Tehilat Hachem. Consulte les pages originales en cas de doute.</p><a href="https://www.sefaria.org/Weekday_Siddur_Chabad">Sefaria ↗</a><a href="https://creativecommons.org/licenses/by-sa/4.0/">Licence Wikisource ↗</a><form method="dialog"><button>Fermer</button></form></dialog>`
  const paper=$('paper');gestures(paper)
@@ -365,7 +453,12 @@ function daily(k){
  return {a,end,label:d===25?'119 · 1–96':d===26?'119 · 97–176':a+'–'+end,first:d===26?96:0,last:d===25?96:undefined}
 }
 const api=async (name,args={})=>{const r=await fetch('/api/library/'+name+'?'+new URLSearchParams(args),{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();return r.json()}
-function choose(i){city=choices[i];save('city6',city);manual='';page='home';refresh()}
+function choose(i){
+ city=choices[i];save('city6',city)
+ if(calCityReturn){calCityReturn=false;page='calendar';calTab='day'}
+ else {manual='';page='home'}
+ refresh();scrollTo(0,0)
+}
 // Solar transit and hour angle, iterated at the event time (NOAA/Meeus).
 function solar(day,lat,lon,angle,sign){
  const rad=Math.PI/180,sin=x=>Math.sin(x*rad),cos=x=>Math.cos(x*rad)
@@ -386,17 +479,19 @@ function solar(day,lat,lon,angle,sign){
  }
  return epoch+min*60000
 }
+function solarAt(d,place,a,s=1){
+ const [,lat,lon,zone]=place
+ // Anchor the solar day on local noon. Dawn or night may cross midnight.
+ const transition=solar(d,lat,lon,.833,0)
+ const test=Number.isFinite(transition)?transition:Date.parse(d+'T12:00Z')-4*lon*60000
+ const local=new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date(test))
+ return solar(local===d?d:shiftedDay(d,local<d?1:-1),lat,lon,a,s)
+}
 function localSchedule(day,place){
- const [name,lat,lon,zone,cc]=place
- const calc=(d,a,s=1)=>{
-  let v=solar(d,lat,lon,a,s)
-  if(!Number.isFinite(v))return NaN
-  const local=new Intl.DateTimeFormat('sv-SE',{timeZone:zone}).format(new Date(v))
-  if(local!==d)v=solar(shiftedDay(d,local<d?1:-1),lat,lon,a,s)
-  return v
- }
+ const [,lat,lon,,cc]=place
+ const calc=(d,a,s=1)=>solarAt(d,place,a,s)
  const rise=calc(day,.833,-1),set=calc(day,.833),early=calc(day,1.583,-1),late=calc(day,1.583)
- const iso=v=>Number.isFinite(v)?new Date(v).toISOString():null
+ const iso=v=>Number.isFinite(v)?new Date(Math.round(v/60000)*60000).toISOString():null
  const times={sunrise:iso(rise),sunset:iso(set),chatzot:iso((rise+set)/2),sofZmanShmaBaalHatanya:iso(early+(late-early)/4),tzaisBaalHatanya:iso(calc(day,6))}
  const items=[],minutes=cc==='IL'&&Math.abs(lat-31.78)<.07&&Math.abs(lon-35.22)<.08?40:18
  for(let i=-1;i<=7;i++){
@@ -429,7 +524,10 @@ async function search(){
 const buttons=()=>choices.map((c,i)=>btn(c[0],'choose('+i+')')).join('')
 function change(d){manual=d;refresh()}
 function effective(){return !manual&&Date.now()>=Date.parse(times.sunset)?shiftedDay(civil,1):civil}
-function update(){key=effective();if(page==='home')render()}
+function update(){
+ key=effective()
+ if(page==='home'||page==='calendar'&&calTab!=='prefs')render()
+}
 async function refresh(){
  const id=++token
  civil=manual||today()
@@ -537,7 +635,7 @@ function earth(canvas){
    }
   }
  }
- const reduce=window.matchMedia('(prefers-reduced-motion: reduce)')
+ const reduce=canvas.id==='calEarth'?{matches:true}:window.matchMedia('(prefers-reduced-motion: reduce)')
  let offset=0,frame=0,start=0,drag=null,view=true,previous=-100
  function paint(time){
   const size=canvas.width,S=size/400
@@ -678,6 +776,244 @@ function hayomCard(){
  <span class="hayomTop"><b>Hayom Yom</b> <bdi lang="he" dir="rtl">היום יום</bdi><small>${text?'En bref':'Texte intégral'}</small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span>
  <span class="hayomText">${esc(text||hayomLinkText)}</span></a>`
 }
+
+/* Kept inline for installed Android shells that update just the reader page. */
+let calTab='day',calMonth='',calCityReturn=false
+const calNames={Tishri:'Tichri',Heshvan:'‘Hechvan',Kislev:'Kislev',Tevet:'Tévet',Shevat:'Chevat',Nisan:'Nissan',Iyar:'Iyar',Sivan:'Sivan',Tamuz:'Tamouz',Av:'Av',Elul:'Eloul'}
+function hLabel(d,year=false){
+ const h=hebrewDay(d)
+ return h.day+' '+(calNames[h.month]||h.month)+(year?' '+fmt(d,{calendar:'hebrew',year:'numeric'}).replace(/\D/g,''):'')
+}
+function roshHodesh(day){
+ for(let i=0;i<65;i++){
+  const d=shiftedDay(day,i),h=hebrewDay(d)
+  if(!['1','30'].includes(h.day))continue
+  const last=h.day==='30'?shiftedDay(d,1):d,month=hebrewDay(last).month
+  if(month==='Tishri')continue
+  const prev=shiftedDay(last,-1),first=hebrewDay(prev).day==='30'?prev:last
+  return {first,last,month:calNames[month]||month}
+ }
+}
+const hiloulot={
+ '13 Tishri':['Rabbi Chmouel de Loubavitch · le Maharach'],
+ '18 Tishri':['Rabbi Na’hman de Breslev'],
+ '19 Tishri':['Rabbi Éliyahou · le Gaon de Vilna'],
+ '9 Kislev':['Rabbi Dovber de Loubavitch · le Mitteler Rebbe'],
+ '19 Kislev':['Rabbi Dov Ber · le Maguid de Mézeritch'],
+ '17 Tevet':['Rabbi Yaakov Krantz · le Maguid de Dubno','Rav Salman Moutsafi de Jérusalem','Rav Avraham Moché Hillel','Rabbi Pin’has Epstein','Rav Moché ben Venisti'],
+ '18 Tevet':['Rabbi Moché Kalfon HaCohen de Djerba','Rabbi Tsvi Elimélekh de Dinov'],
+ '19 Tevet':['Rabbi Arié Leib Heller · le Ketsot Ha’hochen','Rabbi Avraham Chmouel Binyamin Sofer'],
+ '20 Tevet':['Rabbi Moché ben Maïmon · le Rambam','Rabbi Yaakov Abou’hatséra · Abir Yaakov'],
+ '21 Tevet':['Rabbi Matslia’h Mazouz'],'23 Tevet':['Rabbi Avraham Palachi'],
+ '24 Tevet':['Rabbi Chnéour Zalman de Lyadi · le Baal Hatanya'],
+ '27 Tevet':['Rabbi Chimchon Raphaël Hirsch'],
+ '29 Tevet':['Rav Yits’hak Kadouri','Rabbi Yehochoua Leib Diskin'],
+ '10 Shevat':['Rabbi Yossef Its’hak Schneersohn · le Rayats'],
+ '22 Shevat':['Rabbanit ‘Haya Mouchka Schneerson'],
+ '2 Nisan':['Rabbi Chalom Dovber de Loubavitch · le Rachab'],
+ '13 Nisan':['Rabbi Mena’hem Mendel · le Tséma’h Tsédek'],
+ '18 Iyar':['Rabbi Chimon bar Yo’haï'],'6 Sivan':['Rabbi Israël · le Baal Chem Tov'],
+ '3 Tamuz':['Rabbi Mena’hem Mendel Schneerson · le Rabbi de Loubavitch'],
+ '20 Av':['Rabbi Lévi Its’hak Schneerson']
+}
+function anniversaries(d){
+ const h=hebrewDay(d)
+ return hiloulot[h.day+' '+h.month]||[]
+}
+const minute=60000
+function detailedTimes(day,place,settings={}){
+ const at=(a,s=1)=>solarAt(day,place,a,s)
+ const rise=at(.833,-1),set=at(.833)
+ const dawn=at(16.1,-1),night=at(16.1),fixed=settings.mga==='72'
+ const begin=fixed?rise-72*minute:dawn,finish=fixed?set+72*minute:night
+ const gra=(set-rise)/12,mga=(finish-begin)/12,mid=rise+gra*6
+ const early=at(1.583,-1),late=at(1.583)
+ const times=[
+  ['Alot haCha’har',dawn],['Début téfilines et Chéma',at(11.5,-1)],['Hanets · lever du soleil',rise],
+  ['Fin du Chéma · MA',begin+3*mga],['Fin du Chéma · GRA',rise+3*gra],
+  ['Fin de la téfila · MA',begin+4*mga],['Fin de la téfila · GRA',rise+4*gra],
+  ['‘Hatsot · midi solaire',mid],['Min’ha guédola',mid+Math.max(30*minute,gra/2)],
+  ['Min’ha kétana',rise+9.5*gra],['Plag haMin’ha',rise+10.75*gra],['Chekia · coucher du soleil',set],
+  ['Tset hakokhavim',at(settings.stars==='7'?7.083:8.5)],
+  ['Nuit de Rabbénou Tam',settings.tam==='72'?set+72*minute:night],['‘Hatsot · nuit',mid+720*minute]
+ ]
+ const habad=[['Fin du Chéma · Baal Hatanya',early+(late-early)/4],['Nuit · Baal Hatanya',at(6)]]
+ const durations=[['Heure saisonnière · GRA',gra],['Heure saisonnière · MA',mga]]
+ return {times,habad,durations}
+}
+function timeDisplay(v,duration=false){
+ if(!Number.isFinite(v)||duration&&v<=0)return '—'
+ const m=Math.round(v/minute),pad=n=>String(n).padStart(2,'0')
+ return duration?pad(Math.floor(m/60))+':'+pad(m%60):clock(new Date(m*minute).toISOString())
+}
+const calIcons={
+ day:'M3 17h18M6 20h12M6 14a6 6 0 0 1 12 0M12 3v2M3.5 6.5l2 2M20.5 6.5l-2 2M2 12h1m18 0h1',
+ month:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',
+ holidays:'M6 3h12l-.7 6a5.3 5.3 0 0 1-10.6 0ZM12 14.5V21m-4 0h8M7 8h10',
+ more:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1v-5M12 6q5-3 10-1v4M12 6v14m4-9h6m-3-3v6',
+ prefs:'M4 6h6m4 0h6M4 12h1m4 0h11M4 18h10m4 0h2M10 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',
+ left:'M14 5l-7 7 7 7',right:'M10 5l7 7-7 7',
+ pin:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ moon:'M19 16A10 10 0 0 1 8 3a9.5 9.5 0 1 0 11 13ZM17 3v5m-2.5-2.5h5',
+ candle:'M8 11h8v10H8zm4 0V8m0 0c-5-2-1-5 0-7 2 3 4 5 0 7Z',
+ light:'M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9ZM10 20h4m-3 2h2'
+}
+function ci(name){return `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${calIcons[name]}"/></svg>`}
+function calOpts(){return load('calendarSettings',{})}
+function setCalPref(k,v){
+ const opts=calOpts();opts[k]=v;save('calendarSettings',opts)
+ const y=scrollY;render();scrollTo(0,y)
+}
+function calendarView(tab){
+ if(tab==='month')calMonth=civil.slice(0,7)+'-01'
+ calTab=tab
+ if(page!=='calendar')go('calendar')
+ else {render();scrollTo(0,0)}
+}
+function calendarDay(day){
+ if(day&&(!/^\d{4}-\d\d-\d\d$/.test(day)||day<'1900-01-01'||day>'2100-12-31'))return
+ calTab='day';change(day);scrollTo(0,0)
+}
+function stepMonth(n){
+ const d=noon(calMonth);d.setUTCMonth(d.getUTCMonth()+n)
+ if(d.getUTCFullYear()<1900||d.getUTCFullYear()>2100)return
+ calMonth=d.toISOString().slice(0,10);render()
+}
+
+const holidayNames={'Hebrew Language Day':'Journée de la langue hébraïque','Family Day':'Journée de la famille','Shabbat Shirah':'Chabbat Chira','Tu BiShvat':'Tou Bichevat','Purim':'Pourim','Shushan Purim':'Chouchan Pourim','Ta’anit Esther':'Jeûne d’Esther','Ta’anit Bechorot':'Jeûne des premiers-nés','Tzom Gedaliah':'Jeûne de Guédalia','Tzom Tammuz':'Jeûne du 17 Tamouz','Asara B’Tevet':'Jeûne du 10 Tévet','Tish’a B’Av':'Ticha Beav','Lag BaOmer':'Lag Baomer','Yom Kippur':'Yom Kippour','Shmini Atzeret':'Chemini Atséret','Simchat Torah':'Sim’hat Torah','Sukkot VII (Hoshana Raba)':'Hochaana Rabba','Yom HaAtzma’ut':'Yom Haatsmaout','Yom Yerushalayim':'Yom Yérouchalaïm','Tu B’Av':'Tou Beav','Pesach Sheni':'Pessa’h Chéni','Herzl Day':'Journée Herzl','Jabotinsky Day':'Journée Jabotinsky','Ben-Gurion Day':'Journée Ben Gourion','Yitzhak Rabin Memorial Day':'Souvenir d’Yitzhak Rabin'}
+function calTitle(e){
+ const s=e.title||e.hebrew||''
+ if(holidayNames[s])return holidayNames[s]
+ if(/^Rosh Chodesh /.test(s)){
+  const d=e.date.slice(0,10),h=hebrewDay(d),m=h.day==='30'?hebrewDay(shiftedDay(d,1)).month:h.month
+  return 'Roch ‘Hodech '+(calNames[m]||m)
+ }
+ if(s.startsWith('Erev '))return 'Veille de '+calTitle({...e,title:s.slice(5)})
+ return s.replace(/^Chanukah: (\d+) Candles?$/,(_,n)=>'Hanouka · '+n+(n==='1'?' bougie':' bougies')).replace('Chanukah','Hanouka').replace('Rosh Hashana','Roch Hachana').replace('Shavuot','Chavouot').replace('Pesach','Pessa’h').replace('Sukkot','Souccot').replace('(CH’’M)','· ‘Hol Hamoed').replace('Shabbat','Chabbat').replace('Parashat','Paracha').replace('Purim','Pourim')
+}
+function calEvents(start,end,all=false){
+ const feed=dates?.[city[4]==='IL'?'IL':'world']
+ const src=feed&&start>='2020-01-01'&&start<'2041-01-01'?feed:events
+ return (src||[]).filter(e=>e.date.slice(0,10)>=start&&e.date.slice(0,10)<=end&&(['roshchodesh','holiday'].includes(e.category)||all&&e.category==='parashat'))
+}
+function rcCard(){
+ const r=roshHodesh(key)
+ if(!r)return ''
+ const prev=shiftedDay(r.first,-1),short=d=>fmt(d,{weekday:'short',day:'numeric',month:'long'})
+ return `<button class="rcCard" onclick="calendarDay('${r.first}')">${ci('moon')}<span><b>${key>=r.first?'Roch ‘Hodech en cours':'Prochain Roch ‘Hodech'} · ${esc(r.month)}</b><span>Dès ${fmt(prev,{weekday:'long'})} soir · ${short(r.first)}${r.first!==r.last?' et '+short(r.last):''}</span></span>${ci('right')}</button>`
+}
+function calHiloula(){
+ const list=anniversaries(key)
+ return list.length?`<button class="hilloula" onclick="calendarView('more')"><strong>${ci('candle')} Hiloulot · ${hLabel(key)}</strong>${list.map(n=>`<span>${esc(n)}</span>`).join('')}</button>`:''
+}
+function calTimes(){
+ const {times:rows,habad,durations}=detailedTimes(civil,city,calOpts())
+ // Keep the existing city table and these five displayed zmanim in sync.
+ for(const [r,name] of [[rows[2],'sunrise'],[rows[7],'chatzot'],[rows[11],'sunset'],[habad[0],'sofZmanShmaBaalHatanya'],[habad[1],'tzaisBaalHatanya']]){
+  const value=Date.parse(times[name])
+  if(Number.isFinite(value))r[1]=value
+ }
+ const makeRow=([name,value],duration=false)=>{
+  const stamp=Number.isFinite(value)&&!duration?` data-at="${Math.round(value/minute)*minute}"`:''
+  return `<div class="zRow"${stamp}><span>${name}</span><b>${timeDisplay(value,duration)}</b></div>`
+ }
+ const missing=rows.some(([,value])=>!Number.isFinite(value))
+ const info=calEvents(key,key,true).filter(e=>!e.title?.startsWith('Rosh Chodesh')).map(e=>`<p class="dayEvent">${esc(calTitle(e))}${e.hebrew&&e.title?' · <bdi lang="he">'+esc(e.hebrew)+'</bdi>':''}</p>`).join('')
+ return rcCard()+info+calHiloula()+`<div class="zHead"><h2>Zmanim</h2><button onclick="calendarView('prefs')" aria-label="Méthodes de calcul">?</button></div>
+ <div class="zBoard" id="zToday">${rows.map(r=>makeRow(r)).join('')}<div class="zDivider"></div>${durations.map(r=>makeRow(r,true)).join('')}</div>
+ <h2>Selon le Baal Hatanya</h2><div class="zBoard">${habad.map(r=>makeRow(r)).join('')}</div>
+ ${missing?'<p>Le soleil n’atteint pas certains angles à cette date. Les horaires concernés restent vides.</p>':''}
+ <div class="calCaption">Horaires indicatifs · ${esc(city[3])} · ${city[4]==='IL'?'Israël':'Diaspora'}<br>Vérifie les usages de ta communauté.</div>`
+}
+function markNext(){
+ const rows=[...document.querySelectorAll('#zToday .zRow[data-at]')]
+ const now=Date.now()
+ const next=!manual||civil===today()?rows.filter(el=>Number(el.dataset.at)>=now-59999).sort((a,b)=>a.dataset.at-b.dataset.at)[0]:null
+ for(const el of rows)el.classList.toggle('zNext',el===next)
+}
+function calMonthView(){
+ const first=calMonth||civil.slice(0,7)+'-01',n=noon(first).getUTCDay()
+ const d=noon(first);d.setUTCMonth(d.getUTCMonth()+1,0)
+ const last=d.toISOString().slice(0,10),todayKey=today()
+ const days=calEvents(first,last),datesWithEvents=new Set(days.map(e=>e.date.slice(0,10)))
+ let cells='<span></span>'.repeat(n)
+ for(let i=0;i<d.getUTCDate();i++){
+  const dt=shiftedDay(first,i),h=hebrewDay(dt)
+  const label=fmt(dt,{dateStyle:'full'})+' · '+hLabel(dt)
+  cells+=`<button aria-label="${esc(label)}" class="${datesWithEvents.has(dt)?'marked ':''}${civil===dt?'picked':''}" ${dt===todayKey?'aria-current="date"':''} onclick="calendarDay('${dt}')">${i+1}<span>${h.day==='1'?hLabel(dt):h.day}</span></button>`
+ }
+ return `<div class="monthTitle"><button onclick="stepMonth(-1)" aria-label="Mois précédent">${ci('left')}</button><h2>${fmt(first,{month:'long',year:'numeric'})}</h2><button onclick="stepMonth(1)" aria-label="Mois suivant">${ci('right')}</button></div>
+ <p>${hLabel(first)} – ${hLabel(last,true)}</p>
+ <div class="calGrid">${['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'].map(x=>'<b>'+x+'</b>').join('')}${cells}</div>
+ <small>Le nombre du bas indique le jour hébraïque.</small>
+ <div class="calList">${days.map(eventButton).join('')||noFeast()}</div>`
+}
+function noFeast(){return pending?'Chargement des fêtes…':'Aucune fête disponible pour cette période.'}
+function eventButton(e){
+ const d=e.date.slice(0,10)
+ return `<button onclick="calendarDay('${d}')"><span>${fmt(d,{day:'numeric',month:'short'})}<small>${hLabel(d)}</small></span><span>${esc(calTitle(e))}${e.hebrew?'<bdi dir="rtl" lang="he">'+esc(e.hebrew)+'</bdi>':''}</span>${ci('right')}</button>`
+}
+function calMore(){
+ const sat=shiftedDay(key,6-noon(key).getUTCDay()),fri=shiftedDay(sat,-1)
+ const shab=(type,d)=>{
+  const e=events.find(e=>e.category===type&&e.date.startsWith(d))
+  return clock(e?.eventTime||e?.date)
+ }
+ let next=''
+ for(let i=0;i<365;i++){
+  const d=shiftedDay(key,i),names=anniversaries(d)
+  if(names.length)next+=eventButton({date:d,title:names.join(' · ')})
+ }
+ return `<h2>Chabbat · ${fmt(sat,{day:'numeric',month:'long'})}</h2>
+ <div class="zBoard"><div class="zRow"><span>Vendredi · allumage</span><b>${shab('candles',fri)}</b></div>
+ <div class="zRow"><span>Samedi · sortie</span><b>${shab('havdalah',sat)}</b></div></div>
+ <div class="calShortcuts">${btn('Sidour ‘Habad',"go('book')")}${btn('Téhilim du jour',"go('daily')")}</div>
+ <h2>Hiloulot</h2><p>Sélection sur les douze prochains mois</p><div class="calList">${next}</div><small>Sources · FR.Chabad.org, Hiloulots.com, Zechusam et calendrier Breslev.</small>`
+}
+
+function calOptions(){
+ const o=calOpts()
+ const option=(field,title,items)=>`<label>${title}<select onchange="setCalPref('${field}',this.value)">${items.map(([v,l])=>`<option value="${v}" ${o[field]===v?'selected':''}>${l}</option>`).join('')}</select></label>`
+ const angles=[['angle','Soleil à 16,1°'],['72','72 minutes fixes']]
+ return `<h2>Réglages du calendrier</h2><div class="calForm">
+ <button onclick="go('city')">${ci('pin')}${esc(city[0])} ${ci('right')}</button>
+ ${option('theme','Apparence',[['night','Ciel étoilé'],['light','Jour']])}
+ ${option('size','Taille des horaires',[['normal','Standard'],['big','Agrandie']])}
+ ${option('mga','Maguen Avraham (MA)',angles)}
+ ${option('stars','Tset hakokhavim',[['8','Soleil à 8,5°'],['7','Soleil à 7,083°']])}
+ ${option('tam','Rabbénou Tam',angles)}</div>
+ <div class="howTimes"><h2>Comment lire les horaires</h2>
+ <p>Alot est calculé à 16,1° et le début des téfilines à 11,5°. Le GRA divise en douze la période entre lever et coucher du soleil. Pour MA, les limites de la journée dépendent de l’option choisie.</p>
+ <p>Min’ha guédola commence au plus tôt 30 minutes après le midi solaire. Le minuit indiqué vient 12 heures après ce midi. Une heure saisonnière est une durée en heures et minutes.</p>
+ <p>Pour le Baal Hatanya, le Chéma suit les limites à 1,583° et la nuit est donnée à 6°. Les calculs sont arrondis à la minute, sans correction d’altitude.</p>
+ <p>La date hébraïque du jour change au coucher du soleil. Une date choisie manuellement correspond à la journée indiquée. Les fêtes suivent la ville choisie.</p>
+ <small>Calendrier Hebcal · CC BY 4.0 · Calcul solaire NOAA. Les usages varient selon les communautés.</small></div>`
+}
+function calScreen(){
+ const tabs=[['day','Date'],['month','Mois'],['holidays','Fêtes'],['more','Plus'],['prefs','Réglages']]
+ const area=calTab==='day'?calTimes():calTab==='month'?calMonthView():calTab==='more'?calMore():calTab==='prefs'?calOptions():
+  `<h2>Fêtes à venir · ${city[4]==='IL'?'Israël':'Diaspora'}</h2><p>À partir du ${fmt(key,{dateStyle:'long'})}</p>
+   <div class="calList">${calEvents(key,shiftedDay(key,365)).map(eventButton).join('')||noFeast()}</div>`
+ return `<div class="cosmicRim" aria-hidden="true"><canvas id="calEarth" width="500" height="500"></canvas></div>
+ <div class="calTop"><div class="calTools"><button onclick="go('home')" aria-label="Retour à l’accueil">${ci('left')} Accueil</button>
+ <button onclick="go('city')" class="calPlace">${ci('pin')}<span>${esc(city[0])}</span></button>
+ <button onclick="setCalPref('theme',calOpts().theme==='light'?'night':'light')" aria-label="Changer le mode jour ou nuit">${ci('light')}</button></div>
+ <div class="calDayNav"><button aria-label="Jour précédent" onclick="calendarDay(shiftedDay(civil,-1))">${ci('left')}</button>
+ <label><strong>${fmt(civil,{dateStyle:'full'})}</strong><input type="date" aria-label="Choisir une date" min="1900-01-01" max="2100-12-31" value="${civil}" onchange="if(this.value&&this.validity.valid)calendarDay(this.value)"></label>
+ <button aria-label="Jour suivant" onclick="calendarDay(shiftedDay(civil,1))">${ci('right')}</button></div>
+ <div class="calHeb">${hLabel(key,true)} · <bdi lang="he" dir="rtl">${fmt(key,{calendar:'hebrew',day:'numeric',month:'long',year:'numeric'},'he').replace(/\d+/g,letters)}</bdi>${civil!==key?'<small>Après le coucher du soleil</small>':''}</div>
+ ${manual||calTab==='month'?`<button class="toToday" onclick="calendarDay('')">Aujourd’hui</button>`:''}</div>
+ <div class="calBody">${area}</div>
+ <nav class="calDock" aria-label="Calendrier">${tabs.map(([id,title])=>`<button onclick="calendarView('${id}')" ${calTab===id?'aria-current="page"':''}>${ci(id)}${title}</button>`).join('')}</nav>`
+}
+function renderCalendar(){
+ const o=calOpts()
+ document.body.className='calPage'+(o.theme==='light'?' sunny':'')+(o.size==='big'?' large':'')
+ $('app').innerHTML=calScreen()
+ if(calTab==='day')markNext()
+ if(o.theme!=='light')earth($('calEarth'))
+}
+
 function home(){
  const sat=shiftedDay(key,6-noon(key).getUTCDay()),fri=shiftedDay(sat,-1)
  const find=(cat,date)=>events.find(e=>e.category===cat&&e.date.startsWith(date))
@@ -714,6 +1050,7 @@ function home(){
  ${next?'<p class="upcoming">'+icon(calendar,15)+short(next.date.slice(0,10))+' · '+esc(next.title==='Hebrew Language Day'?'Journée de la langue hébraïque':next.title||next.hebrew)+'</p>':''}
  </div><div class="planet"><canvas id="earth" width="400" height="400" tabindex="0" role="img" aria-label="Globe 3D centré sur ${esc(city[0])}. Glissez horizontalement ou utilisez les flèches. Entrée pour recentrer." title="Glisser pour tourner · Double-clic pour recentrer"></canvas><div class="pinLabel">${esc(city[0])}</div></div></div>
  ${prayerNotes(key)}
+ <button class="calLink" onclick="calendarView('day')">${ci('month')}<span>Calendrier et zmanim<small>Roch ‘Hodech · Hiloulot · Fêtes</small></span>${ci('right')}</button>
  <details class="schedule"><summary>${icon('M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v4M3 7l3 3m15-3-3 3')}Horaires de prière <small>${esc(city[3])}</small></summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Calendrier Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Horaires estimés, vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
  <div class="frameTitle"><span>Prières et études ‘Habad</span></div>
  <div class="shelf">${library.map(([id,name,edition,sub,wash,leather,ink])=>`<button class="volume" style="--wash:${wash};--leather:${leather};--ink:${ink}" onclick="go('${id}')">
@@ -740,16 +1077,27 @@ function voices(lang){
  return all.filter(([n])=>n).sort((a,b)=>score(b)-score(a))
  }catch{return []}
 }
-function preferredVoice(lang){return load(lang,'')}
+function preferredVoice(lang){
+ const chosen=load(lang,'')
+ return lang==='fr-FR'&&chosen==='@mp3'?'':chosen
+}
+// An earlier APK intercepts the legacy MP3 URLs and serves its eSpeak files, even when online.
+// Use the published tracks on those shells. New Android builds can serve the files offline.
+function trackUrl(q){
+ if(q.lang!=='fr-FR')return q.audio+'?v=1'
+ const oldShell=window.location?.hostname==='appassets.androidplatform.net'&&!native?.hasFrenchNarration?.()
+ return (oldShell?'https://tehilim-one.chalomraba.workers.dev':'')+q.audio+'?v=siwis2'
+}
 function voiceOptions(lang){
  const preferred=preferredVoice(lang),list=voices(lang)
  const option=(value,name)=>'<option value="'+esc(value)+'" '+(value===preferred?'selected':'')+'>'+esc(name)+'</option>'
- return option('','Automatique')+list.map(([name,online])=>option(name,name+(online?' · Internet':''))).join('')+option('@mp3','Enregistrement de secours')
+ const fr=lang==='fr-FR'
+ return option('',fr?'Voix naturelle · français (IA)':'Automatique')+list.map(([name,online])=>option(name,name+(online?' · Internet':''))).join('')+(fr?'':option('@mp3','Enregistrement intégré'))
 }
 function selectVoice(el){
  save(el.dataset.lang,el.value)
  failedVoices.clear()
- if(queue.length){stopSound();if(!paused)playNext()}
+ if(queue.length){stopSound();for(const q of queue){q.mp3Failed=false;q.errors=0}if(!paused)playNext()}
 }
 function changeRate(el){
  rate=+el.value;save('rate7',rate);el.nextElementSibling.textContent=rate+' ×'
@@ -758,7 +1106,7 @@ function changeRate(el){
 function previewVoice(lang){
  stopAudio()
  const fr=lang==='fr-FR'
- queue=[{lang,label:fr?'Essai en français':'Essai en hébreu',text:fr?'Heureux l’homme qui ne suit pas les conseils des méchants.':'אַשְׁרֵי הָאִישׁ אֲשֶׁר לֹא הָלַךְ בַּעֲצַת רְשָׁעִים.',audio:verseAudio(lang,1,0)}]
+ queue=[{lang,label:fr?'Essai en français':'Essai en hébreu',text:fr?'Heureux l’homme qui ne suit point les conseils des méchants, qui ne se tient pas dans la voie des pécheurs, et ne prend point place dans la société des railleurs.':'אַשְׁרֵי הָאִישׁ אֲשֶׁר לֹא הָלַךְ בַּעֲצַת רְשָׁעִים.',audio:verseAudio(lang,1,0)}]
  beginAudio()
 }
 function player(book){
@@ -768,13 +1116,14 @@ function player(book){
  ${!book?'<button id="paired" '+(page==='torahreading'||!tanyaPairs().length?'disabled':'')+' onclick="startPairs()">▶ Hébreu puis français · '+(page==='torahreading'?'versets':'explication')+'</button>':''}
  ${book||lesson()?'<button onclick="startAudio(1)">▶ '+(book?'Français':'Explication du jour en français')+'</button>':''}
  ${book?'<button onclick="startAudio(2)">▶ Hébreu puis français</button>':''}</div>
+ <button class="sampleFr" onclick="previewVoice('fr-FR')">▷ Essayer la voix française</button>
  <div class="transport"><div class="row"><button id="pause" disabled onclick="toggleAudio()">Pause</button><button onclick="stopAudio()">Arrêter</button></div>
- <small id="status" role="status">Lecture vocale · ${book?'verset par verset':'deux voix de l’appareil pour le bilingue'}</small></div>
+ <small id="status" role="status">Lecture vocale · ${book?'verset par verset':'hébreu et français en alternance'}</small></div>
  <details ontoggle="if(this.open)refreshVoices()"><summary>Voix et vitesse</summary>
  ${languages.map(l=>'<label>'+ (l==='fr-FR'?'Français':'Hébreu')+'<select data-lang="'+l+'" onchange="selectVoice(this)">'+voiceOptions(l)+'</select></label><button data-preview="'+l+'" onclick="previewVoice(this.dataset.preview)">Écouter un essai '+(l==='fr-FR'?'en français':'en hébreu')+'</button>').join('')}
  <label>Vitesse <input type="range" min=".7" max="1.25" step=".05" value="${rate}" oninput="changeRate(this)"><output>${rate} ×</output></label>
- <small>La voix choisie est prioritaire. En cas d’échec, une autre voix de la même langue ou l’enregistrement de secours prend le relais. La vitesse change au prochain passage.</small>
- <small>Études audio selon disponibilité · Piper, corpus SIWIS français (Université d’Édimbourg, CC BY 4.0), synthèse et encodage MP3.</small></details></section>`
+ <small>Par défaut, la lecture française utilise la voix de synthèse du livre. Si le son choisi est indisponible, une autre voix peut prendre le relais. Tu peux ralentir la lecture ici.</small>
+ <small>Narration française · Piper, corpus SIWIS français (Université d’Édimbourg, CC BY 4.0). Les versets du ‘Houmach hors des études récentes utilisent les voix disponibles sur l’appareil.</small></details></section>`
 }
 function refreshVoices(){document.querySelectorAll('[data-lang]').forEach(el=>el.innerHTML=voiceOptions(el.dataset.lang))}
 if(synth)synth.onvoiceschanged=refreshVoices
@@ -798,6 +1147,7 @@ function stopAudio(label='Lecture arrêtée'){
 }
 function progress(){
  const q=queue[pos]
+ if(q.study&&q.fullTrack){message('Explication du jour · '+lastMode);return}
  message(q.label+' · '+(pos+1)+' / '+queue.length+' · '+lastMode)
 }
 function toggleAudio(){
@@ -812,7 +1162,8 @@ function toggleAudio(){
 }
 function candidates(lang){
  const choice=preferredVoice(lang)
- const options=voices(lang).filter(([n,online])=>!(online&&offline())&&!failedVoices.has(lang+n))
+ const options=voices(lang).filter(([n,online])=>!(online&&offline())&&!failedVoices.has(lang+n)&&
+  (lang!=='fr-FR'||n===choice||!/espeak|festival|flite|robot|mbrola/i.test(n)))
  const selected=options.find(o=>o[0]===choice)
  const first=selected||options[0]
  if(!first)return []
@@ -836,8 +1187,9 @@ function playNext(){
  if(pos>=queue.length){stopAudio('Lecture terminée');return}
  const q=queue[pos],{lang,text,anchor}=q,id=++serial
  const choice=preferredVoice(lang),opts=candidates(lang)
- const voice=(q.errors>=2||(choice==='@mp3'&&!q.mp3Failed&&q.audio))?null:opts[0]
- if(!voice&&choice!=='@mp3'&&!q.errors&&!q.waited&&!q.mp3Failed&&pos===0&&(native||synth)&&typeof setTimeout==='function'){
+ const preferTrack=choice==='@mp3'||(lang==='fr-FR'&&(!choice||!failedVoices.has(lang+choice)&&!opts.some(o=>o[0]===choice)))
+ const voice=(q.errors>=2||(preferTrack&&!q.mp3Failed&&q.audio))?null:opts[0]
+ if(!voice&&!(preferTrack&&q.audio)&&!q.errors&&!q.waited&&!q.mp3Failed&&pos===0&&(native||synth)&&typeof setTimeout==='function'){
   q.waited=true
   message('Chargement des voix…')
   guard(id,700,playNext)
@@ -845,18 +1197,21 @@ function playNext(){
  }
  const fallback=!voice&&q.audio&&!q.mp3Failed
  document.querySelector('.spoken')?.classList.remove('spoken')
- const el=anchor&&$(anchor);if(el){el.classList.add('spoken');const box=el.getBoundingClientRect();if(box.bottom>innerHeight||box.top<80)el.scrollIntoView({block:'center',behavior:'smooth'})}
+ const el=anchor&&!(q.study&&fallback)&&$(anchor);if(el){el.classList.add('spoken');const box=el.getBoundingClientRect();if(box.bottom>innerHeight||box.top<80)el.scrollIntoView({block:'center',behavior:'smooth'})}
  if(fallback){
   if(q.study&&q.part>0&&!q.replayed){
    q.replayed=true;message('Reprise de l’explication avec l’enregistrement complet.')
   }
   q.fullTrack=true
-  lastMode=q.replayed?'Enregistrement complet depuis le début':'Enregistrement de secours';progress()
+  lastMode=q.replayed?'Explication depuis le début':lang==='fr-FR'?'Voix naturelle · IA':'Enregistrement en hébreu'
+  if(q.study)document.querySelector('.spoken')?.classList.remove('spoken')
+  progress()
   let a
   const fail=err=>{
    if(id!==serial||paused)return
    if(err?.name==='NotAllowedError'){stopAudio('Lecture bloquée par le navigateur. Relance la lecture.');return}
    q.mp3Failed=true;q.fullTrack=false
+   if(q.study)for(const part of queue)if(part.audio===q.audio)part.mp3Failed=true
    stopSound();playNext()
   }
   try{
@@ -865,7 +1220,7 @@ function playNext(){
    a.onerror=fail
    a.onplaying=a.ontimeupdate=()=>{if(id===serial&&!paused)guard(id,15000,fail)}
    guard(id,15000,fail)
-   a.src=q.audio+'?v=1';a.volume=1;a.muted=false;a.preservesPitch=true;a.playbackRate=rate
+   a.src=trackUrl(q);a.volume=1;a.muted=false;a.preservesPitch=true;a.playbackRate=rate
    a.play()?.catch(fail)
   }catch(e){fail(e)}
   return
@@ -989,7 +1344,8 @@ async function showTorah(){
     return '<div lang="'+langs[k]+'" dir="'+(he?'rtl':'ltr')+'">'+esc(t)+'</div>'
    }).join('')
    const anchor='torah'+c+'_'+n
-   pairs.push({he:columns[0][n-1],fr:columns[1][n-1],anchor,label:titlesFR[i]+' '+c+', '+n})
+   pairs.push({he:columns[0][n-1],fr:columns[1][n-1],anchor,label:titlesFR[i]+' '+c+', '+n,
+     frAudio:!selectedTorah&&passage(lesson()?.ref)?'/audio/fr/torah/'+booksOfTorah[i]+'/'+c+'/'+n+'.mp3':null})
    if(lines)html+='<section id="'+anchor+'"><small>'+c+', '+n+'</small>'+lines+'</section>'
   }
  }
@@ -1075,14 +1431,15 @@ function readingControls(){
 function tanyaPairs(){
  const item=lesson(),parts=item?.text.split(/(?<=[.!?])\s+/)||[]
  if(!Array.isArray(item?.he)||item.he.length!==parts.length||!item.he.every(h=>typeof h==='string'&&h.trim()))return []
- return parts.map((fr,i)=>({fr,he:item.he[i],anchor:'sentence'+i,label:'Tanya · '+(i+1)}))
+ return parts.map((fr,i)=>({fr,he:item.he[i],anchor:'sentence'+i,label:'Tanya · '+(i+1),frAudio:'/audio/fr/tanya/'+key+'/'+i+'.mp3'}))
 }
 function startPairs(){
  stopAudio('Préparation…')
  const rows=page==='torahreading'?pairedTorah:tanyaPairs()
  if(!rows.length){message('Texte bilingue indisponible.');return}
- for(const {he,fr,label,anchor} of rows){
+ for(const {he,fr,label,anchor,frAudio} of rows){
   for(const [lang,line] of [['he-IL',he.replace(/[\u0591-\u05af\u05bd\u05c0\u05c4\u05c5]/g,'').replace(/־/g,' ').replace(/׃/g,'.').replace(/י[\u05b0-\u05bc\u05c1\u05c2]*ה[\u05b0-\u05bc]*ו[\u05b0-\u05bc]*ה/g,'הַשֵּׁם')],['fr-FR',fr]]){
+   if(lang==='fr-FR'&&frAudio){queue.push({lang,text:line,label,anchor,audio:frAudio});continue}
    for(const piece of line.match(/.{1,150}(?:\s+|$)|\S+/gu)||[])if(piece.trim())queue.push({lang,text:piece.trim(),label,anchor})
   }
  }
@@ -1207,13 +1564,15 @@ function psHome(){
 }
 
 function go(p){
+ if(p==='city')calCityReturn=page==='calendar'
+ if(page==='city'&&calCityReturn){calCityReturn=false;if(p==='home')p='calendar'}
  if(psPages.includes(page)&&['daily','all','settings'].includes(p))psBack=page
  else if(page!==p)psBack=''
  if(p!=='daily')customRange=null
  if(p==='pick')draft=favorites()
  if(p==='birthdays')editing=-1
- if(p!=='all')readingBook=null;if(p==='torahreading')selectedTorah=null;if(page==='book')bookmark();stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(p==='home'&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
-window.togetherBack=()=>{if(psBack){go(psBack);return true}if(['wish','birthdays','pick'].includes(page)){go('hub');return true}if(readingBook){go('refua');return true}if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}
+ if(p!=='all')readingBook=null;if(p==='torahreading')selectedTorah=null;if(page==='book')bookmark();stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(['home','calendar'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
+window.togetherBack=()=>{if(page==='calendar'&&calTab!=='day'){calendarView('day');return true}if(psBack){go(psBack);return true}if(['wish','birthdays','pick'].includes(page)){go('hub');return true}if(readingBook){go('refua');return true}if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}
 function zoom(delta){size=Math.max(20,Math.min(48,size+delta));save('size6',size);document.body.style.setProperty('--size',size+'px')}
 function read(){
  const all=page==='all',r=psRange()
@@ -1229,6 +1588,7 @@ function read(){
 function move(d){chapter=Math.max(1,Math.min(150,chapter+d));go(page)}
 function render(){
  stopEarth();stopEarth=()=>{}
+ if(page==='calendar'){renderCalendar();return}
  if(psPages.includes(page)){document.body.className='psHub';$('app').innerHTML=psHome();return}
  if(page==='refua'){document.body.className='';$('app').innerHTML=btn('‹ Calendrier',"go('home')")+community();prayer();return}
  if(page==='book'){document.body.className='praying';$('app').innerHTML='<p>Ouverture du Sidour…</p>';initBook();return}
@@ -1250,8 +1610,11 @@ function render(){
 window.addEventListener('pagehide',()=>{if(page==='book')bookmark();stopAudio()})
 zoom(0);refresh();syncLessons()
 if(window.location?.hash==='#refua')go('refua')
+if(window.location?.hash==='#calendrier')calendarView('day')
+window.addEventListener('hashchange',()=>{if(location.hash==='#calendrier')calendarView('day')})
 function tick(){
- if(!manual&&page==='home'&&(civil!==today()||key!==effective())){
+ if(page==='calendar'&&calTab==='day')markNext()
+ if(!manual&&['home','calendar'].includes(page)&&(civil!==today()||key!==effective())){
   refresh();syncLessons()
  }
 }

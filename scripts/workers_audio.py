@@ -56,34 +56,21 @@ def save(text, relative, bitrate):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(audio)
 
-voice("fr")
-studies = 0
-for day, row in json.loads((WEB / "lessons.json").read_text()).items():
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
-        continue
-    for kind in ("torahreading", "torahreadingIL", "tanya"):
-        if row.get(kind):
-            save(row[kind]["text"], f"studies/{day}-{kind}.mp3", 64)
-            studies += 1
-if not studies:
-    raise RuntimeError("Missing studies")
-print("Recorded studies", studies, flush=True)
+# French verses are checked against the exact bundled translation.
+from psalm_recordings import publish
+publish()
 fr = json.loads((WEB / "fr.json").read_text())
 he = json.loads((WEB / "api/library/offline/psalms").read_text())["chapters"]
 if len(fr) != 150 or len(he) != 150 or len(he[118]) != 176 or any(
         not a or len(a) != len(b) for a,b in zip(fr, he)):
     raise ValueError("Invalid bilingual corpus")
 count = 0
-for lang, corpus in [("fr", fr), ("he", he)]:
-    voice(lang)
-    for chapter, verses in enumerate(corpus, 1):
-        for index, verse in enumerate(verses):
-            save(spoken_hebrew(verse) if lang == "he" else verse,
-                 f"psalms-v1/{lang}/{chapter}/{index}.mp3", 32)
-            count += 1
-        if chapter % 25 == 0:
-            print(lang, chapter, count, flush=True)
-(WEB / "audio/build.txt").write_text(os.environ.get("WORKERS_CI_COMMIT_SHA", "local"))
-
+voice("he")
+for chapter, verses in enumerate(he, 1):
+    for index, verse in enumerate(verses):
+        save(spoken_hebrew(verse), f"psalms-v1/he/{chapter}/{index}.mp3", 32)
+        count += 1
+print("Hebrew verses:", count, flush=True)
 from neural_studies import enhance
 enhance()
+(WEB / "audio/build.txt").write_text(os.environ.get("WORKERS_CI_COMMIT_SHA", "local"))

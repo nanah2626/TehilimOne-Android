@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
           if("/index.html".equals(p)||"/".equals(p)){if(r.isForMainFrame())staged=false;return Updates.index(MainActivity.this);}
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
-          if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya))\\.mp3")){
+          if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya)|fr/sidour/[0-9]{1,3}|fr/tanya/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]{1,3}|fr/torah/(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)/[0-9]{1,3}/[0-9]{1,3})\\.mp3")){
             try {
               InputStream stream=getAssets().open(p.substring(1));
               return new WebResourceResponse("audio/mpeg",null,200,"OK",
@@ -167,6 +167,7 @@ public class MainActivity extends Activity {
     return available;
   }
   public class VoiceBridge {
+    @JavascriptInterface public boolean hasFrenchNarration(){return true;}
     @JavascriptInterface public String installedVersion(){return BuildConfig.VERSION_NAME;}
     @JavascriptInterface public String list(String lang){
       org.json.JSONArray a=new org.json.JSONArray();
