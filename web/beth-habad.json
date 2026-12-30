@@ -1370,14 +1370,14 @@
   },
   {
     "country": "CO",
-    "city": "Bogota",
+    "city": "Bogotá",
     "lat": 4.71,
     "lon": -74.07,
     "centers": [
       {
-        "name": "Casa Lubavitch-Bogota",
+        "name": "Casa Lubavitch · Bogotá",
         "rabbi": "Yehoshua Rosenfeld",
-        "phone": "+57 1 635 8251",
+        "phone": "+57 601 635 8251",
         "address": "Calle 94 #9-52, Bogotá, Capital District, Colombia",
         "url": "https://www.chabad.org/jewish-centers/117813/Bogota/Synagogue/Casa-LubavitchBogota"
       }
@@ -2327,11 +2327,11 @@
     "lon": 30.52,
     "centers": [
       {
-        "name": "Chabad-Lubavitch of Kyiv",
+        "name": "Beit Menachem · Chabad de Kyiv",
         "rabbi": "Yonatan Benyamin Markovitch",
-        "phone": "+380 63 334 770",
+        "phone": "+380 96 852 9991",
         "address": "Saksahanskoho 67, Kyiv, 02000 Ukraine",
-        "url": "https://www.lubavitch.com/centers/117952"
+        "url": "https://fjc-fsu.org/centers/kiev/"
       }
     ]
   },

@@ -172,6 +172,7 @@ public class MainActivity extends Activity {
         "https://chabadnicaragua.com/en/about/",
         "https://chabadsrilanka.org/en/",
         "https://chabadzanzibar.com/en/about/",
+        "https://fjc-fsu.org/centers/kiev/",
         "https://globuskasher.com/en/judaism/chabad-house-ljubljana-slovenia/",
         "https://habadnetanya.fr/qui-sommes-nous",
         "https://kipaonmap.com/madagascar/chabad/",
