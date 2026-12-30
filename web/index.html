@@ -287,6 +287,40 @@ body.calPage.sunny{--cyan:#016a81;--cream:#744701;--faint:#47647a;--rule:#174a63
 .calShortcuts{margin:12px 0 29px}.howTimes p,.howTimes h2{margin:0}
 @media(min-width:711px){.calTop{border-radius:0 0 24px 24px}.zRow{padding-right:calc((100% - 340px)/2)}.calPage main{max-width:670px}}
 @media(max-width:359px){.zRow{padding-right:0;grid-template-columns:1fr 3.9em}.calPage .rcCard{padding:10px 6px;gap:3px}.calPage .calTools button{font-size:13px}.calDock{width:calc(100% - 8px)}.calDock button{padding:2px}}
+.sky .shelf .volume:last-child{grid-column:1/-1;flex-direction:row;align-items:center;padding:12px 22px;gap:22px}
+.shelf .volume:last-child .jacket{width:49px;height:69px;margin:0}
+.shelf .volume:last-child .caption{text-align:left}
+.shelf .volume:last-child>svg{display:block;position:static}
+.shelf .volume:last-child .edition{display:inline-block;margin-right:10px}
+.shelf .volume:last-child small{display:inline-block}
+.dvarPage{padding:4px 0 30px}
+.dvarHero{color:#fff;background:radial-gradient(ellipse at 50% 115%,#3d5676,transparent 78%),linear-gradient(135deg,#142944,#10213d);border:1px solid #405572;box-shadow:inset 0 0 0 5px #102844,inset 0 0 0 6px #d5b16b70;border-radius:19px;padding:16px 10px 19px}
+.dvarHero bdi{font:22px Georgia,serif;color:#ffdc9a}
+.dvarHero h1{font:600 clamp(27px,7vw,34px)/1.2 Georgia,serif;margin:1px 0 5px}
+.dvarHero span{font-size:13px;color:#dbe7f9}
+.dvarPicker{display:flex;gap:8px;margin:16px 0 8px}
+.dvarPicker select{min-width:0;flex:1;background:#fffdf8;border:1px solid #ccb688;font-weight:600}
+.dvarPicker button{padding:6px 10px;font-size:14px}
+.dvarDate{color:#66491e;margin:5px 0 10px;opacity:1}
+.dvarPage h2{line-height:1.2;margin:16px 0 15px;text-wrap:balance}
+.dvarControls{display:flex;gap:8px;flex-wrap:wrap}
+.dvarControls>*{flex:1 1 215px;margin:0;font-size:15px;min-height:46px}
+.dvarControls a,.dvarListen{display:grid;place-items:center;padding:10px 12px;border:1px solid #b6995b;background:#fff9eb}
+.dvarListen{background:#123655;color:white;font-weight:600;border-color:#123655}
+.dvarCopy{overflow-wrap:anywhere;padding:10px 12px}
+.dvarCopy input{margin:8px 0;width:100%}
+body:not(.playing) .dvarPage .transport .row{display:none}
+.dvarPage .transport small:not(:empty){padding-top:6px}
+.dvarText{font:clamp(18px,calc(var(--size,28px) * .75),36px)/1.62 Georgia,serif;color:#202d39;overflow-wrap:anywhere}
+.dvarText p{margin:0 0 .85em}
+.dvarText aside{background:#f4e9d4;border-left:3px solid #b68a40;padding:12px 16px;border-radius:0 14px 14px 0}
+.dvarText aside b{font:600 14px system-ui;color:#785220}
+.dvarText aside p{margin:.1em 0 .25em}
+.dvarVoice label{display:block;margin:10px 0}
+.dvarVoice select{display:block;width:100%;margin-top:6px}
+.dvarVoice input{vertical-align:middle;max-width:45%!important}
+.dvarPage footer a{font-size:15px;display:grid;place-items:center}
+.dvarPage button:focus-visible,.dvarPage a:focus-visible,.dvarPage select:focus-visible{outline:3px solid #a8751c;outline-offset:2px}
 </style><body class="sky"><main id="app"></main><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}
@@ -527,6 +561,7 @@ function effective(){return !manual&&Date.now()>=Date.parse(times.sunset)?shifte
 function update(){
  key=effective()
  if(page==='home'||page==='calendar'&&calTab!=='prefs')render()
+ if(page==='dvar')dvarRefresh()
 }
 async function refresh(){
  const id=++token
@@ -754,6 +789,8 @@ function binding(id){
    face=rule+'<path class="panel" d="M9 35H35Q46 27 57 35H83V82H57Q46 90 35 82H9Z"/>'+title(59,24,'תהלים',64)+title(75,11,'אהל יוסף יצחק',64)+kehot;break
   case 'browse':
    face=panels+plate+title(59,24,'תהלים',64)+title(75,11,'אהל יוסף יצחק',64)+kehot;break
+  case 'dvar':
+   face=rule+plate+title(51,17,'דבר')+title(73,22,'מלכות',61)+'<path d="M34 23L31 13L40 18L46 10L52 18L61 13L58 23ZM35 26H57"/>'+flourish;break
   case 'tanya':
    face='<path class="rule" d="M5 34H87V85H5Z"/><path class="panel" d="M8 50Q8 37 20 37H72Q84 37 84 50V69Q84 82 72 82H20Q8 82 8 69Z"/>'+title(55,13,'לקוטי אמרים',64)+title(75,22,'תניא');break
   case 'torahreading':
@@ -1014,6 +1051,101 @@ function renderCalendar(){
  if(o.theme!=='light')earth($('calEarth'))
 }
 
+// The production build embeds the catalogue before hashing the interface, so
+// Android installations that only update index.html can also read it offline.
+let dvarStudies=/*dvar*/[]/*endDvar*/
+const dvarBooks={berechit:'Béréchit',chemot:'Chémot',vayikra:'Vayikra',bamidbar:'Bamidbar',devarim:'Devarim',fetes:'Fêtes'}
+const dvarById=id=>dvarStudies.find(item=>item.id===id)
+let dvarChoice='',dvarDisplayed=''
+function dvarWeek(day=key){
+ const sat=shiftedDay(day,6-noon(day).getUTCDay())
+ const region=city[4]==='IL'?'IL':'world'
+ const same=e=>e.category==='parashat'&&e.date.slice(0,10)===sat
+ const par=dates?.[region]?.find(same)||events.find(same)
+ const he=(par?.hebrew||'').replace(/[\u0591-\u05bd\u05bf-\u05c7]/g,'').replace(/^פרשת\s+/,'').replace(/[\s-]+/g,'־')
+ const name=(par?.title||'').replace(/^Parashat /,'').replace(/['’]/g,'')
+ const {month,day:num}=hebrewDay(sat)
+ const week=(ids=[],note='')=>({sat,ids,note})
+ if(par){
+  if(name==='Chukat-Balak'||/^(חוקת|חקת)־בלק$/.test(he))return week(['houkat','balak'])
+  if(name==='Haazinu'||he==='האזינו')return week(['tichri'],'Haazinou · étude de Tichri')
+  for(const row of dvarStudies){
+   if(!row.portion)continue
+   const en=row.portion.replace(/['’]/g,'')
+   const paired=row.he.includes('/')
+   if(name===en||he===row.he.replace('/','־')||paired&&(en.split('-').includes(name)||row.he.split('/').includes(he)))return week([row.id])
+  }
+ }
+ // A festival may replace the weekly reading, including a second day abroad.
+ if(month==='Nisan'&&+num>=15&&+num<=(region==='IL'?21:22))return week([+num>=21?'fin-pessah':'pessah'])
+ if(month==='Sivan'&&(+num===6||region==='world'&&+num===7))return week(['chavouot'])
+ if(month==='Tishri'&&(+num<3||+num===10||+num>=15&&+num<=(region==='IL'?22:23)))return week([+num>=22?'simhat-torah':'tichri'])
+ return week()
+}
+function dvarName(week){
+ return week.note||week.ids.map(id=>dvarById(id)?.label).filter(Boolean).join(' – ')
+}
+function selectDvar(id){
+ if(id&&!dvarById(id))return
+ stopAudio();dvarChoice=id;render();scrollTo(0,0)
+}
+function dvarRefresh(){
+ if(page!=='dvar'||dvarChoice||queue.length)return
+ const current=dvarWeek()
+ if((current.ids[0]||'')!==dvarDisplayed||$('dvarWait'))render()
+}
+function dvarLink(url,text){
+ // Older shells only allow a short list of external sites. Give users an
+ // actual copyable address there instead of an unresponsive external link.
+ if(window.location?.hostname==='appassets.androidplatform.net'&&!native?.supportsDvar?.())
+  return '<details class="dvarCopy"><summary>'+esc(text)+'</summary><small>Copie ce lien dans ton navigateur pour lire le document.</small><input readonly aria-label="Lien à copier" onclick="this.select()" value="'+esc(url)+'"><button onclick="copyDvar(this)">Copier le lien</button></details>'
+ return '<a href="'+esc(url)+'" rel="noopener noreferrer" onclick="stopAudio()">'+esc(text)+' ↗</a>'
+}
+async function copyDvar(button){
+ const field=button.previousElementSibling
+ field.select()
+ try{await navigator.clipboard.writeText(field.value);button.textContent='Lien copié'}
+ catch{button.textContent=document.execCommand?.('copy')?'Lien copié':'Maintiens le lien pour le copier'}
+}
+function dvarView(){
+ const week=dvarWeek(),row=dvarById(dvarChoice||week.ids[0]),isWeek=row&&week.ids.includes(row.id)
+ dvarDisplayed=row?.id||''
+ const options=Object.entries(dvarBooks).map(([book,label])=>'<optgroup label="'+label+'">'+dvarStudies.filter(item=>item.book===book).map(item=>'<option value="'+item.id+'" '+(row===item?'selected':'')+'>'+esc(item.label)+'</option>').join('')+'</optgroup>').join('')
+ const picker='<div class="dvarPicker"><select id="dvarSelect" aria-label="Choisir une paracha ou une fête" onchange="selectDvar(this.value)">'+(!row?'<option value="">Choisir une étude</option>':'')+options+'</select>'+
+ (week.ids.length&&!isWeek?btn('Cette semaine',"selectDvar('')"):'')+'</div>'
+ const date='Chabbat '+fmt(week.sat,{day:'numeric',month:'long',year:'numeric'})+' · '+hLabel(week.sat)
+ const head='<div class="dvarPage"><div class="dvarHero"><bdi dir="rtl" lang="he">דבר מלכות</bdi><h1>Dvar Malkhout</h1><span>Enseignements du Rabbi de Loubavitch</span></div>'+picker
+ if(!row)return head+'<p '+(pending?'id="dvarWait"':'')+'>'+(pending?'Recherche de la lecture de la semaine…':'Lecture de la semaine indisponible pour cette date. Choisis une étude dans la liste.')+'</p></div>'
+ const related=isWeek?week.ids.filter(id=>id!==row.id).map(id=>btn('Aussi cette semaine · '+dvarById(id).label,"selectDvar('"+id+"')")).join(''):''
+ const context=isWeek?date+(week.note?' · '+week.note:''):dvarBooks[row.book]+' · Étude au choix'
+ const link=row.book==='fetes'?'':dvarLink('https://dvarmalkhout.netlify.app/'+row.book+'/'+row.id+'.pdf','Lire le livret en français · PDF')
+ return head+'<small class="dvarDate">'+esc(context)+'</small>'+related+
+ '<h2 id="dvarTitle">'+esc(row.title)+'</h2><div class="dvarControls">'+
+ '<button class="dvarListen" onclick="playDvar()">▶ Écouter en français</button>'+link+'</div>'+
+ '<div class="transport"><div class="row"><button id="pause" disabled onclick="toggleAudio()">Pause</button><button onclick="stopAudio()">Arrêter</button></div><small role="status" id="status"></small></div>'+
+ '<article class="dvarText" lang="fr">'+row.paragraphs.map((p,i)=>'<p id="dvarP'+i+'">'+esc(p)+'</p>').join('')+
+ '<aside><b>Pour réfléchir</b><p id="dvarQuestion">'+esc(row.question)+'</p></aside></article>'+
+ '<details class="dvarVoice" ontoggle="if(this.open)refreshVoices()"><summary>Voix et vitesse</summary><label>Voix française<select data-lang="fr-FR" onchange="selectVoice(this)">'+voiceOptions('fr-FR')+'</select></label>'+
+ '<label>Vitesse <input type="range" min=".7" max="1.25" step=".05" value="'+rate+'" oninput="changeRate(this)"><output>'+rate+' ×</output></label><small>Voix de synthèse Piper · SIWIS français, Université d’Édimbourg (CC BY 4.0).</small></details>'+
+ '<footer><small>Résumé pédagogique et question rédigés avec l’aide de l’IA. Pour approfondir, consulte les sources en français.</small>'+
+ (row.extra?dvarLink(row.extra,'L’Édit royal · Extraits du discours en PDF'):'')+dvarLink(row.source,'Étude sur ‘Habadpédia')+
+ (link?'<small>Livret proposé par Dvar Malkhout · Mendel Chalençon</small>':'')+'</footer></div>'
+}
+function playDvar(){
+ const row=dvarById(dvarDisplayed)
+ if(!row)return
+ stopAudio('Préparation…')
+ const audio='/audio/fr/dvar/'+row.id+'.mp3'
+ // Same order as the continuous recording, with sentence fallback on device.
+ const blocks=[[row.title,'dvarTitle'],...row.paragraphs.map((s,i)=>[s,'dvarP'+i]),[row.question,'dvarQuestion']]
+ for(const [block,anchor] of blocks){
+  for(const text of block.split(/(?<=[.!?])\s+/)){
+   queue.push({text,anchor,lang:'fr-FR',label:'Dvar Malkhout · '+row.label,audio,study:true,part:queue.length})
+  }
+ }
+ beginAudio()
+}
+
 function home(){
  const sat=shiftedDay(key,6-noon(key).getUTCDay()),fri=shiftedDay(sat,-1)
  const find=(cat,date)=>events.find(e=>e.category===cat&&e.date.startsWith(date))
@@ -1030,6 +1162,7 @@ function home(){
  ['browse','Livre des Téhilim','Ohel Yossef Yits’hak','150 chapitres','#243e5c','#1d304b','#070e1c'],
  ['torahreading','‘Houmach du jour','Avec Rachi','Lecture et explication','#493629','#77401b','#321a12'],
  ['tanya','Tanya','Likoutei Amarim','Explication du jour','#343645','#29292c','#060609'],
+ ['dvar','Dvar Malkhout','En français',esc(dvarName(dvarWeek())||'Étude de la semaine'),'#413369','#514481','#170e3e'],
  ['refua','Guérison','Refoua Chléma','Lire ensemble','#163f42','#236755','#09352d']]
  return `<div class="mast">
  <div class="brand">${icon('M12 7Q7 3 2 5v14q6-2 10 1 4-3 10-1V5q-5-2-10 2v13M5 9l4 1m6 0 4-1M5 13l4 1m6 0 4-1',32)}together <b lang="he">יחד</b></div>
@@ -1085,7 +1218,8 @@ function preferredVoice(lang){
 // Use the published tracks on those shells. New Android builds can serve the files offline.
 function trackUrl(q){
  if(q.lang!=='fr-FR')return q.audio+'?v=1'
- const oldShell=window.location?.hostname==='appassets.androidplatform.net'&&!native?.hasFrenchNarration?.()
+ const oldShell=window.location?.hostname==='appassets.androidplatform.net'&&
+  (q.audio.startsWith('/audio/fr/dvar/')?!native?.supportsDvar?.():!native?.hasFrenchNarration?.())
  return (oldShell?'https://tehilim-one.chalomraba.workers.dev':'')+q.audio+'?v=siwis2'
 }
 function voiceOptions(lang){
@@ -1147,7 +1281,7 @@ function stopAudio(label='Lecture arrêtée'){
 }
 function progress(){
  const q=queue[pos]
- if(q.study&&q.fullTrack){message('Explication du jour · '+lastMode);return}
+ if(q.study&&q.fullTrack){message(q.label+' · '+lastMode);return}
  message(q.label+' · '+(pos+1)+' / '+queue.length+' · '+lastMode)
 }
 function toggleAudio(){
@@ -1564,6 +1698,8 @@ function psHome(){
 }
 
 function go(p){
+ if(p==='dvar')dvarChoice=''
+ if(page==='dvar'&&p==='home'&&window.location?.hash==='#dvar-malkhout')history.replaceState(null,'',location.pathname+location.search)
  if(p==='city')calCityReturn=page==='calendar'
  if(page==='city'&&calCityReturn){calCityReturn=false;if(p==='home')p='calendar'}
  if(psPages.includes(page)&&['daily','all','settings'].includes(p))psBack=page
@@ -1571,7 +1707,7 @@ function go(p){
  if(p!=='daily')customRange=null
  if(p==='pick')draft=favorites()
  if(p==='birthdays')editing=-1
- if(p!=='all')readingBook=null;if(p==='torahreading')selectedTorah=null;if(page==='book')bookmark();stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(['home','calendar'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
+ if(p!=='all')readingBook=null;if(p==='torahreading')selectedTorah=null;if(page==='book')bookmark();stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(['home','calendar','dvar'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
 window.togetherBack=()=>{if(page==='calendar'&&calTab!=='day'){calendarView('day');return true}if(psBack){go(psBack);return true}if(['wish','birthdays','pick'].includes(page)){go('hub');return true}if(readingBook){go('refua');return true}if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}
 function zoom(delta){size=Math.max(20,Math.min(48,size+delta));save('size6',size);document.body.style.setProperty('--size',size+'px')}
 function read(){
@@ -1594,9 +1730,9 @@ function render(){
  if(page==='book'){document.body.className='praying';$('app').innerHTML='<p>Ouverture du Sidour…</p>';initBook();return}
  document.body.className=page==='home'?'sky':''
  const reader=['daily','all'].includes(page)
- const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
+ const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader||page==='dvar'?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
  if(page==='city')choices=defaults
- $('app').innerHTML=page==='home'?home():head+(page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ $('app').innerHTML=page==='home'?home():head+(page==='dvar'?dvarView():page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
  if(page==='home')earth($('earth'))
  if(page==='torahreading')showTorah()
  if(psBack&&!readingBook)$('app').querySelector('header button').outerHTML=btn('‹ Téhilim','togetherBack()')
@@ -1609,12 +1745,19 @@ function render(){
 }
 window.addEventListener('pagehide',()=>{if(page==='book')bookmark();stopAudio()})
 zoom(0);refresh();syncLessons()
+// A source checkout can also run without the bundling step.
+if(!dvarStudies.length)asset('dvar').then(rows=>{dvarStudies=rows;update()}).catch(()=>{})
+if(window.location?.hash==='#dvar-malkhout')go('dvar')
 if(window.location?.hash==='#refua')go('refua')
 if(window.location?.hash==='#calendrier')calendarView('day')
-window.addEventListener('hashchange',()=>{if(location.hash==='#calendrier')calendarView('day')})
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#calendrier')calendarView('day')
+ else if(location.hash==='#dvar-malkhout')go('dvar')
+ else if(page==='dvar')go('home')
+})
 function tick(){
  if(page==='calendar'&&calTab==='day')markNext()
- if(!manual&&['home','calendar'].includes(page)&&(civil!==today()||key!==effective())){
+ if(!manual&&(['home','calendar'].includes(page)||page==='dvar'&&!dvarChoice&&!queue.length)&&(civil!==today()||key!==effective())){
   refresh();syncLessons()
  }
 }

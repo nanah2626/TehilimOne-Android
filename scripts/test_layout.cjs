@@ -22,13 +22,13 @@ if(browser){
      const collision=globe.left+globe.width*.11<date.right&&date.bottom>globe.top
      const covered=globe.bottom-globe.height*.11>hayom.top&&globe.left+globe.width*.11<hayom.right
      if(hayom.bottom>shab.top||hayom.top>600||w.getComputedStyle(d.querySelector('.hayom')).pointerEvents==='none')throw Error('Hayom Yom visibility')
-     if(d.querySelectorAll('.cover svg').length!==6)throw Error('Missing cover')
+     if(d.querySelectorAll('.cover svg').length!==7)throw Error('Missing cover')
      for(const label of d.querySelectorAll('.cover text')){
        const box=label.getBBox()
        if(box.x<0||box.x+box.width>92)throw Error('Clipped title '+label.textContent+' '+box.width)
      }
-     const ok=overflow<=1&&!collision&&!covered&&globe.width>90&&rows===(w.innerWidth<=970?3:2)
-     for(const section of ['hub','pick','browse','birthdays','wish']){
+     const ok=overflow<=1&&!collision&&!covered&&globe.width>90&&rows===(w.innerWidth<=970?4:3)
+     for(const section of ['dvar','hub','pick','browse','birthdays','wish']){
        w.go(section)
        if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Overflow '+section)
      }

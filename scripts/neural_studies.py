@@ -5,6 +5,7 @@ import re
 import tempfile
 from pathlib import Path
 from french_voice import WEB, Narrator, prepare
+from bundle_dvar import studies
 
 AUDIO = WEB / 'audio'
 
@@ -23,6 +24,18 @@ def render(voice):
     for i, text in enumerate([*notes.values(), *extra]):
         write(f'fr/sidour/{i}', voice.encode(voice.samples(text)))
     print('SIWIS · Sidour', len(notes) + len(extra), flush=True)
+    # Speak the same blocks as playDvar(), including its reflection question.
+    # No requests to the external PDF or article hosts during the build.
+    collection = studies(WEB)
+    for row in collection:
+        paragraphs = [row['title'], *row['paragraphs'], row['question']]
+        pieces = []
+        for block in paragraphs:
+            parts = re.split(r'(?<=[.!?])\s+', block.strip())
+            pieces.append(bytes(int(.15 * voice.hz) * 2).join(voice.samples(s) for s in parts))
+        track = bytes(int(.42 * voice.hz) * 2).join(pieces)
+        write('fr/dvar/' + row['id'], voice.encode(track))
+    print('SIWIS · Dvar Malkhout', len(collection), flush=True)
     rows = json.loads((WEB / 'lessons.json').read_text())
     days = sorted(d for d in rows if re.fullmatch(r'\d{4}-\d\d-\d\d', d))
     if not days:

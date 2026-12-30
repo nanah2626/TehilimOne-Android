@@ -151,6 +151,10 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
 from bundle_hayom import embed_hayom
 embed_hayom(pathlib.Path('web'))
 
+# Android also distributes this page as a standalone interface update.
+from bundle_dvar import embed_dvar
+embed_dvar(pathlib.Path('web'))
+
 # Publish the digest of the exact offline-compatible interface.
 manifest=pathlib.Path('web/android-update.json')
 metadata=json.loads(manifest.read_text())

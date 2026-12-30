@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
           if("/index.html".equals(p)||"/".equals(p)){if(r.isForMainFrame())staged=false;return Updates.index(MainActivity.this);}
           if ("/habad.js".equals(p)) return new WebResourceResponse("application/javascript","UTF-8",getAssets().open("habad.js"));
           if (p != null && p.matches("/siddur/[0-9]{1,3}\\.png")) return new WebResourceResponse("image/png",null,getAssets().open(p.substring(1)));
-          if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya)|fr/sidour/[0-9]{1,3}|fr/tanya/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]{1,3}|fr/torah/(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)/[0-9]{1,3}/[0-9]{1,3})\\.mp3")){
+          if(p!=null && p.matches("/audio/(psalms-v1/(fr|he)/[0-9]{1,3}/[0-9]{1,3}|studies/[0-9]{4}-[0-9]{2}-[0-9]{2}-(torahreadingIL|torahreading|tanya)|fr/dvar/[a-z-]{1,60}|fr/sidour/[0-9]{1,3}|fr/tanya/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]{1,3}|fr/torah/(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)/[0-9]{1,3}/[0-9]{1,3})\\.mp3")){
             try {
               InputStream stream=getAssets().open(p.substring(1));
               return new WebResourceResponse("audio/mpeg",null,200,"OK",
@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
-        if (("https://play.google.com/store/apps/details?id="+getPackageName()).equals(uri.toString()) || "https://tehilim-one.chalomraba.workers.dev/confidentialite".equals(uri.toString()) || "https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
+        if (isDvarLink(uri) || ("https://play.google.com/store/apps/details?id="+getPackageName()).equals(uri.toString()) || "https://tehilim-one.chalomraba.workers.dev/confidentialite".equals(uri.toString()) || "https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
           try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
           return true;
         }
@@ -135,6 +135,18 @@ public class MainActivity extends Activity {
     });
     if(state==null&&"org.tehilimone.app.REFUA".equals(getIntent().getAction()))web.loadUrl(LOCAL+"#refua");
     else if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
+  }
+  // Only open the French study resources in the external browser. Never load
+  // an external document in this WebView, which owns the speech bridge.
+  private static boolean isDvarLink(Uri u) {
+    if (!"https".equals(u.getScheme()) || u.getEncodedQuery()!=null || u.getFragment()!=null) return false;
+    String host=u.getEncodedAuthority(), path=u.getEncodedPath();
+    if (path==null) return false;
+    return ("dvarmalkhout.netlify.app".equals(host)
+        && path.matches("/(berechit|chemot|vayikra|bamidbar|devarim)/[a-z-]{1,60}[.]pdf"))
+      || ("chabadpedia.net".equals(host) && path.matches("/fr/[-A-Za-z0-9_%]+"))
+      || ("dvarmalkhout.e-monsite.com".equals(host)
+        && path.matches("/medias/files/[a-z0-9-]+[.]pdf"));
   }
   volatile boolean staged;
   void applyWhenIdle(){
@@ -167,6 +179,7 @@ public class MainActivity extends Activity {
     return available;
   }
   public class VoiceBridge {
+    @JavascriptInterface public boolean supportsDvar(){return true;}
     @JavascriptInterface public boolean hasFrenchNarration(){return true;}
     @JavascriptInterface public String installedVersion(){return BuildConfig.VERSION_NAME;}
     @JavascriptInterface public String list(String lang){
