@@ -92,7 +92,7 @@ public class MainActivity extends Activity {
             return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(bundled.toString().getBytes("UTF-8")));
           }
           if(p!=null&&p.matches("/torah(Genesis|Exodus|Leviticus|Numbers|Deuteronomy)[.]json"))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
-          if("/prayer.json".equals(p)||"/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
+          if("/beth-habad.json".equals(p)||"/earth-110m.json".equals(p)||"/prayer.json".equals(p)||"/fr.json".equals(p)||"/places.json".equals(p)||"/dates.json".equals(p))return new WebResourceResponse("application/json","UTF-8",getAssets().open(p.substring(1)));
           String prefix="/api/library/";
           if(p==null||!p.startsWith(prefix))return response(404,"Not Found","{}");
           String part=p.substring(prefix.length()), base;
@@ -123,6 +123,20 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
+        // A direct tap can open the dialler or a centre's external link.
+        // The caller decides whether to place a call. No CALL_PHONE permission.
+        if (uri.toString().matches("tel:[+][1-9][0-9]{6,14}") || isDirectoryLink(uri)) {
+          if (r.hasGesture()) {
+            try {
+              String action="tel".equals(uri.getScheme())?Intent.ACTION_DIAL:Intent.ACTION_VIEW;
+              startActivity(new Intent(action,uri));
+            } catch (android.content.ActivityNotFoundException | SecurityException ex) {
+              android.widget.Toast.makeText(MainActivity.this,
+                "Aucune application pour ouvrir ce lien.",android.widget.Toast.LENGTH_SHORT).show();
+            }
+          }
+          return true;
+        }
         if (isDvarLink(uri) || ("https://play.google.com/store/apps/details?id="+getPackageName()).equals(uri.toString()) || "https://tehilim-one.chalomraba.workers.dev/confidentialite".equals(uri.toString()) || "https://www.sefaria.org/Weekday_Siddur_Chabad".equals(uri.toString()) || "https://creativecommons.org/licenses/by-sa/4.0/".equals(uri.toString()) || ("https".equals(uri.getScheme()) && "fr.chabad.org".equals(uri.getHost()) && uri.getPath().startsWith("/dailystudy/")) || "https://oived.com/SiddurTehilasHashem.pdf".equals(uri.toString())) {
           try { startActivity(new Intent(Intent.ACTION_VIEW,uri)); } catch (android.content.ActivityNotFoundException ignored) {}
           return true;
@@ -135,6 +149,41 @@ public class MainActivity extends Activity {
     });
     if(state==null&&"org.tehilimone.app.REFUA".equals(getIntent().getAction()))web.loadUrl(LOCAL+"#refua");
     else if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
+  }
+  private static boolean isDirectoryLink(Uri u) {
+    if(!"https".equals(u.getScheme()) || u.getFragment()!=null) return false;
+    String authority=u.getEncodedAuthority(), path=u.getEncodedPath();
+    if(authority==null || path==null) return false;
+    if("www.google.com".equals(authority))
+      return "/maps/search/".equals(path) && "1".equals(u.getQueryParameter("api"))
+        && u.getQueryParameter("query")!=null && u.getQueryParameterNames().size()==2;
+    if("www.lubavitch.com".equals(authority)) return path.startsWith("/centers/");
+    if(Arrays.asList("www.chabad.org","fr.chabad.org","he.chabad.org","de.chabad.org",
+        "it.chabad.org","es.chabad.org","pt.chabad.org").contains(authority))
+      return path.startsWith("/jewish-centers/");
+    return Arrays.asList(
+        "https://anash.org/qatar-chabad-holds-first-public-menorah-lighting/",
+        "https://chabad.ph/manila/en/chabad-house/",
+        "https://chabadalbania.com/",
+        "https://chabadelsalvador.org/en/chabad-house/",
+        "https://chabadethiopia.ravpage.co.il/member",
+        "https://chabadhonduras.com/Home",
+        "https://chabadnamibia.com/en/",
+        "https://chabadnicaragua.com/en/about/",
+        "https://chabadsrilanka.org/en/",
+        "https://chabadzanzibar.com/en/about/",
+        "https://globuskasher.com/en/judaism/chabad-house-ljubljana-slovenia/",
+        "https://habadnetanya.fr/qui-sommes-nous",
+        "https://kipaonmap.com/madagascar/chabad/",
+        "https://koshertraveling.co/en/san-pedro-belize/chabad/chabad-house-belize",
+        "https://www.chabad.org.il/Branchs/Item.asp?ArticleID=65775&CategoryID=146",
+        "https://www.chabad.org.il/Branchs/Item.asp?ArticleID=65856&CategoryID=146",
+        "https://www.chabadbermuda.com/",
+        "https://www.chabaddelhi.com/en/Contact_Us",
+        "https://www.charidy.com/chabadbolivia",
+        "https://www.jewishthailand.com/templates/articlecco_cdo/aid/913657/jewish/Laos.htm",
+        "https://www.koshertraveldeals.com/browse/chabad_house/turkey/istanbul"
+    ).contains(u.toString());
   }
   // Only open the French study resources in the external browser. Never load
   // an external document in this WebView, which owns the speech bridge.
@@ -179,6 +228,7 @@ public class MainActivity extends Activity {
     return available;
   }
   public class VoiceBridge {
+    @JavascriptInterface public boolean supportsBethHabad(){return true;}
     @JavascriptInterface public boolean supportsDvar(){return true;}
     @JavascriptInterface public boolean hasFrenchNarration(){return true;}
     @JavascriptInterface public String installedVersion(){return BuildConfig.VERSION_NAME;}

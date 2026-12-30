@@ -5,7 +5,7 @@ if(browser){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'together-layout-'))
  try {
  const html=fs.readFileSync('web/index.html','utf8').replace('<script>', '<script>window.fetch=async()=>{throw Error("offline")};')
- const test=`<body><script>
+ const test=`<meta charset="UTF-8"><body><script>
  const html=${JSON.stringify(html).replaceAll('<','\\u003c')};
  const widths=[320,360,390,540,600,768,1024,1440]
  const results=[]
@@ -17,6 +17,7 @@ if(browser){
      const d=el.contentDocument,w=el.contentWindow
      const get=s=>d.querySelector(s).getBoundingClientRect()
      const globe=get('#earth'),date=get('h1'),shab=get('.shab'),hayom=get('.hayom')
+     if(get('.visitGlobe').bottom>hayom.top&&get('.visitGlobe').left<hayom.right)throw Error('Beth Habad overlaps Hayom Yom')
      const overflow=d.documentElement.scrollWidth-w.innerWidth
      const rows=new Set([...d.querySelectorAll('.volume')].map(v=>v.offsetTop)).size
      const collision=globe.left+globe.width*.11<date.right&&date.bottom>globe.top
@@ -31,6 +32,18 @@ if(browser){
      for(const section of ['dvar','hub','pick','browse','birthdays','wish']){
        w.go(section)
        if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Overflow '+section)
+     }
+     if(html.includes('/*globeData*/[')){
+       w.go('globe')
+       if(get('#atEarth').width<200||get('#atEarth').height<150)throw Error('Globe hidden')
+       if(d.documentElement.scrollWidth>w.innerWidth+1||d.querySelector('#atPanel').scrollWidth>get('#atPanel').width+1)throw Error('Globe layout')
+       d.querySelector('#atList').click()
+       if(d.querySelectorAll('[data-group]').length<100)throw Error('Missing countries')
+       const search=d.querySelector('#atQuery')
+       search.value='Natanya'
+       search.dispatchEvent(new w.Event('input'))
+       d.querySelector('[data-city]').click()
+       if(d.querySelector('.atTitle h2').textContent!=='Netanya'||!d.querySelector('.atRabbi').textContent.includes('Rav ')||!d.querySelector('a[href^="tel:+972"]'))throw Error('City contact')
      }
      w.go('browse')
      if(d.querySelectorAll('.psGrid button').length!==150)throw Error('Missing chapters')

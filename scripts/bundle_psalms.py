@@ -155,6 +155,10 @@ embed_hayom(pathlib.Path('web'))
 from bundle_dvar import embed_dvar
 embed_dvar(pathlib.Path('web'))
 
+# Include the offline globe before calculating the interface digest.
+from bundle_globe import embed_globe
+embed_globe(pathlib.Path('web'))
+
 # Publish the digest of the exact offline-compatible interface.
 manifest=pathlib.Path('web/android-update.json')
 metadata=json.loads(manifest.read_text())

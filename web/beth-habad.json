@@ -1,0 +1,3342 @@
+[
+  {
+    "country": "IL",
+    "city": "Netanya",
+    "lat": 32.33,
+    "lon": 34.86,
+    "centers": [
+      {
+        "name": "Or Menahem · Beth Habad francophone",
+        "rabbi": "Yaacov Mazouz · Shalom Attal",
+        "phone": "+972 54 494 1848",
+        "address": "Gad Makhnes 6, Netanya, 42423 Israël",
+        "url": "https://fr.chabad.org/jewish-centers/327814/Netanya/Synagogue/Or-Menachem-Merkaz-Chabad-for-French-Speaking"
+      },
+      {
+        "name": "Beth Habad francophone · Oved Ben Ami",
+        "rabbi": "Chmouel Bokobza · Alexander Saadoun",
+        "phone": "+972 58 627 5173",
+        "address": "Sderot Oved Ben Ami 97, Netanya, 4272701 Israël",
+        "url": "https://www.chabad.org/jewish-centers/1957990/Netanya/Synagogue/Chabad-for-the-French-Speaking"
+      },
+      {
+        "name": "Beth Habad de Nitsa",
+        "rabbi": "Meir Shlomo Glitsenstein · Shalom Dov Ber Malih",
+        "phone": "+972 55 661 5423",
+        "address": "Sderot Nitsa 21, Netanya, Israël",
+        "url": "https://it.chabad.org/jewish-centers/3100761/Netanya/Synagogue/Chabad-of-Nitsa"
+      },
+      {
+        "name": "Beth Habad de Netanya · Merkaz",
+        "rabbi": "Netanel Dreifus",
+        "phone": "+972 9 862 1197",
+        "address": "Samilenski 13, Netanya, 42120 Israël",
+        "url": "https://www.lubavitch.com/centers/118450"
+      },
+      {
+        "name": "Chabad of Chof HaZahav",
+        "rabbi": "Shalom Dov Ber Taichtel",
+        "phone": "+972 55 680 7084",
+        "address": "Levyatan St 4, Netanya, 4268907 Israël",
+        "url": "https://www.chabad.org/jewish-centers/7007140/Netanya/Chabad-of-Chof-HaZahav"
+      },
+      {
+        "name": "Chabad of Netanya – Tzafon",
+        "rabbi": "Tzvi Wilhelm",
+        "phone": "+972 9 884 2943",
+        "address": "Bar Elan 1, Netanya, 42483 Israël",
+        "url": "https://www.lubavitch.com/centers/118127"
+      },
+      {
+        "name": "Chabad of Galei Yam",
+        "rabbi": "Asher Rabinovitch",
+        "phone": "+972 54 777 0596",
+        "address": "HaBrigada HaYehudit Street 46, Netanya, 42019 Israël",
+        "url": "https://www.lubavitch.com/centers/2751625"
+      },
+      {
+        "name": "Chabad of Netanya – Kiryat Nordao",
+        "rabbi": "Menachem Volpo",
+        "phone": "+972 9 865 3770",
+        "address": "Nordao Max Street 16, Netanya, 42347 Israël",
+        "url": "https://www.lubavitch.com/centers/118128"
+      },
+      {
+        "name": "Beth Habad francophone de Kiryat Hasharon",
+        "rabbi": "Raphy Dabi",
+        "phone": "+972 52 575 6772",
+        "address": "HaRav Neriya 16, Netanya",
+        "url": "https://habadnetanya.fr/qui-sommes-nous"
+      },
+      {
+        "name": "Beth Habad francophone de Ramat Poleg et Ir Yamim",
+        "rabbi": "R. Bellaiche",
+        "phone": "+972 58 702 2026",
+        "address": "Netanya, Ramat Poleg et Ir Yamim",
+        "url": "https://habadnetanya.fr/qui-sommes-nous"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Jérusalem",
+    "lat": 31.78,
+    "lon": 35.22,
+    "centers": [
+      {
+        "name": "Chabad of the Western Wall - The Kotel",
+        "rabbi": "Yosef Halperin",
+        "phone": "+972 54 4500 517",
+        "address": "The Kotel, Jerusalem, Israël",
+        "url": "https://www.chabad.org/jewish-centers/119383/Jerusalem/Synagogue/Chabad-of-the-Western-Wall-The-Kotel"
+      },
+      {
+        "name": "Chabad of Old City - Jerusalem",
+        "rabbi": "Menachem Mendel Osdoba",
+        "phone": "+972 2 581 2872",
+        "address": "Jerusalem, Israël",
+        "url": "https://www.chabad.org/jewish-centers/118085/Jerusalem/Synagogue/Chabad-of-Old-City-Jerusalem"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Tel Aviv",
+    "lat": 32.08,
+    "lon": 34.78,
+    "centers": [
+      {
+        "name": "Chabad of North Tel Aviv",
+        "rabbi": "Yosef Yitzchak Piekarski",
+        "phone": "+972 3 605 9518",
+        "address": "Shtriker 35, Tel Aviv, 62003 Israël",
+        "url": "https://www.chabad.org/jewish-centers/832598/Tel-Aviv/Synagogue/Chabad-of-North-Tel-Aviv"
+      },
+      {
+        "name": "Chabad of Yad Eliyahu",
+        "rabbi": "Yitzchak Hadad",
+        "phone": "+972 54 770 6378",
+        "address": "Gush Etzion Street 20/3, Tel Aviv, Israël",
+        "url": "https://www.chabad.org/jewish-centers/2430402/Tel-Aviv/Synagogue/Chabad-of-Yad-Eliyahu"
+      },
+      {
+        "name": "Chabad Hadar Yosef",
+        "rabbi": "Gad Fedlon",
+        "phone": "+972 3 699 1049",
+        "address": "Barely 18, Tel Aviv, 69364 Israël",
+        "url": "https://www.chabad.org/jewish-centers/118171/Tel-Aviv/Synagogue/Chabad-Hadar-Yosef"
+      },
+      {
+        "name": "Chabad House Tel Aviv University",
+        "rabbi": "Yeshayah Gerlitzky",
+        "phone": "+972 54 818 4636",
+        "address": "Chaim Levanon St 20, Tel Aviv, Israël",
+        "url": "https://www.chabad.org/jewish-centers/581550"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Eilat",
+    "lat": 29.56,
+    "lon": 34.96,
+    "centers": [
+      {
+        "name": "Chabad of Eilat",
+        "rabbi": "Mendi Klein",
+        "phone": "+972 52 288 7495",
+        "address": "6 Roded Street, Eilat, 88100 Israël",
+        "url": "https://www.chabad.org/jewish-centers/118024/Eilat/Synagogue/Chabad-of-Eilat"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Haïfa",
+    "lat": 32.79,
+    "lon": 34.99,
+    "centers": [
+      {
+        "name": "Chabad of Haifa",
+        "rabbi": "Yisroel Dovid Hecht",
+        "phone": "+972 54 315 0770",
+        "address": "Ge'ula St 54, Haifa, Israël",
+        "url": "https://www.chabad.org/jewish-centers/118067/Haifa/Synagogue/Chabad-of-Haifa"
+      },
+      {
+        "name": "Chabad Haifa - Karmal Maravi",
+        "rabbi": "Shlomo Chaim Lison",
+        "phone": "+972 4 838 2623",
+        "address": "Ilanot 2, Haifa, 34323 Israël",
+        "url": "https://www.chabad.org/jewish-centers/118322/Haifa/Synagogue/Chabad-Haifa-Karmal-Maravi"
+      },
+      {
+        "name": "Chabad Neot Peres",
+        "rabbi": "Shlomo Kupchik",
+        "phone": "+972 58 420 7543",
+        "address": "Chemda Street 15, Haifa, 3508441 Israël",
+        "url": "https://www.chabad.org/jewish-centers/5351378/Haifa/Chabad-Neot-Peres"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Ashdod",
+    "lat": 31.8,
+    "lon": 34.65,
+    "centers": [
+      {
+        "name": "Chabad on Campus Ashdod",
+        "rabbi": "Chaim Gelbstein",
+        "phone": "+972 53 232 9431",
+        "address": "HaRav Kook 43, Ashdod, Israël",
+        "url": "https://www.chabad.org/jewish-centers/7474436"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Ra’anana",
+    "lat": 32.18,
+    "lon": 34.87,
+    "centers": [
+      {
+        "name": "Chabad Raanana",
+        "rabbi": "Eliyahu Shadmi",
+        "phone": "+972 9 748 6338",
+        "address": "Ahuza 153, Ra'anana, 43467 Israël",
+        "url": "https://www.chabad.org/jewish-centers/118166/Raanana/Synagogue/Chabad-Raanana"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Safed",
+    "lat": 32.96,
+    "lon": 35.5,
+    "centers": [
+      {
+        "name": "Beit Hakneset Tzemach Tzedek",
+        "rabbi": "Gavriel Marzel",
+        "phone": "+972 4 692 1414",
+        "address": "Chatam Sofer, Safed, 13410 Israël",
+        "url": "https://www.chabad.org/jewish-centers/119509/Safed/Synagogue/Beit-Hakneset-Tzemach-Tzedek"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Tibériade",
+    "lat": 32.79,
+    "lon": 35.53,
+    "centers": [
+      {
+        "name": "Chabad City Center",
+        "rabbi": "Yair Paradny",
+        "phone": "+972 54 847 5077",
+        "address": "Kikar Jabotinski 2/9, Tiberias, 14227 Israël",
+        "url": "https://www.chabad.org/jewish-centers/1296881/Tiberias/Synagogue/Chabad-City-Center"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Beer-Sheva",
+    "lat": 31.25,
+    "lon": 34.79,
+    "centers": [
+      {
+        "name": "Chabad of Nave Zeev",
+        "rabbi": "Nitzan Chalak",
+        "phone": "+972 8 643 7259",
+        "address": "Eli'ezer Smoli 1, Be'er Sheva, 84000 Israël",
+        "url": "https://www.chabad.org/jewish-centers/584775/Beer-Sheva/Synagogue/Chabad-of-Nave-Zeev"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Herzliya",
+    "lat": 32.166,
+    "lon": 34.84,
+    "centers": [
+      {
+        "name": "Chabad of Herzliya",
+        "rabbi": "Shlomo Amitai",
+        "phone": "+972 9 954 6146",
+        "address": "Haatzmaut 37, Herzliya, 46381 Israël",
+        "url": "https://www.chabad.org/jewish-centers/118060/Herzliya/Synagogue/Chabad-of-Herzliya-"
+      }
+    ]
+  },
+  {
+    "country": "IL",
+    "city": "Kfar Habad",
+    "lat": 31.99,
+    "lon": 34.85,
+    "centers": [
+      {
+        "name": "Beth Habad 770",
+        "rabbi": "Menachem Mendel Lattard",
+        "phone": "+972 3 960 6402",
+        "address": "Beis Agudas Chasidei Chabad - 770, Kfar Chabad, 72915 Israël",
+        "url": "https://www.chabad.org/jewish-centers/615515/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Paris",
+    "lat": 48.856,
+    "lon": 2.35,
+    "centers": [
+      {
+        "name": "Beth Loubavitch Paris 19ᵉ",
+        "rabbi": "Raphaël Halimi",
+        "phone": "+33 6 27 12 63 91",
+        "address": "74 Avenue Simon Bolivar, Paris, 75019 France",
+        "url": "https://www.chabad.org/jewish-centers/430360/Paris/Synagogue/Beth-Loubavitch-Paris-19"
+      },
+      {
+        "name": "Beth Loubavitch Paris 15",
+        "rabbi": "Yosef Y. Djian",
+        "phone": "+33 1 45 75 39 66",
+        "address": "62 rue Sébastien Mercier, Paris, 75015 France",
+        "url": "https://www.chabad.org/jewish-centers/430349/Paris/Synagogue/Beth-Loubavitch-Paris-15"
+      },
+      {
+        "name": "Beth Loubavitch Chabad 16e",
+        "rabbi": "Sholom Dovber Kesselman",
+        "phone": "+33 7 68 84 60 26",
+        "address": "3 rue de l'Assomption, Paris, 75016 France",
+        "url": "https://www.chabad.org/jewish-centers/3503679/Paris/Synagogue/Beth-Loubavitch-Chabad-16e"
+      },
+      {
+        "name": "Beth Loubavitch Paris 17",
+        "rabbi": "Ygal Elmkies",
+        "phone": "+33 6 50 07 33 09",
+        "address": "78 Rue de Saussure, Paris, 75017 France",
+        "url": "https://www.chabad.org/jewish-centers/430353/Paris/Synagogue/Beth-Loubavitch-Paris-17"
+      },
+      {
+        "name": "Beth Loubavitch Paris 4",
+        "rabbi": "Levi Edelman",
+        "phone": "+33 1 45 26 87 60",
+        "address": "17 Rue De Rosiers, Paris, 75004 France",
+        "url": "https://fr.chabad.org/jewish-centers/119818/Paris/Synagogue/Beth-Loubavitch-Paris-4"
+      },
+      {
+        "name": "Lishka - Bureau Lubavitch European",
+        "rabbi": "Yossef Y. Gorodetsky",
+        "phone": "+33 1 88 81 23 57",
+        "address": "8 Rue Meslay, Paris, 75003 France",
+        "url": "https://www.chabad.org/jewish-centers/5607696/Paris/Synagogue/Lishka-Bureau-Lubavitch-European"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Marseille",
+    "lat": 43.296,
+    "lon": 5.37,
+    "centers": [
+      {
+        "name": "Beth Habad Marseille 11eme",
+        "rabbi": "Shneor Zalman Meir Bueno",
+        "phone": "+33 6 95 59 03 24",
+        "address": "27 Boulevard Notre-Dâme, Marseille, 13011 France",
+        "url": "https://fr.chabad.org/jewish-centers/4551757"
+      },
+      {
+        "name": "Beth Habad Marseille 8ème",
+        "rabbi": "Eliyahu Altabe",
+        "phone": "+33 6 11 60 03 05",
+        "address": "8 Boulevard Mireille Jourdan-Barry, Marseille, 13008 France",
+        "url": "https://fr.chabad.org/jewish-centers/1017875"
+      },
+      {
+        "name": "Beth Habad Marseille 10eme",
+        "rabbi": "Yoseph Attal",
+        "phone": "+33 6 25 07 25 91",
+        "address": "151 Bd Paul Claudel, Marseille, 13010 France",
+        "url": "https://fr.chabad.org/jewish-centers/4410802/Marseille/Synagogue/Beth-Habad-Marseille-10eme"
+      },
+      {
+        "name": "Beth Chabad by the seaside Marseille 7éme",
+        "rabbi": "Chneor Zalman Bitton",
+        "phone": "+33 6 65 22 60 12",
+        "address": "24 Boulevard Sainte-Lucie, 155 Cor Président John Fitzgerald Kennedy, Marseille, 13007 France",
+        "url": "https://fr.chabad.org/jewish-centers/2938148/Marseille/Synagogue/Beth-Chabad-by-the-seaside-Marseille-7eme"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Lyon",
+    "lat": 45.76,
+    "lon": 4.835,
+    "centers": [
+      {
+        "name": "Beth Habad Lyon 3 Part-D.ieu",
+        "rabbi": "Eliezer Gurewitz",
+        "phone": "+33 6 19 18 02 67",
+        "address": "119 Rue Servient, Lyon, 69003 France",
+        "url": "https://www.chabad.org/jewish-centers/6637583/Lyon/Beth-Habad-Lyon-3-Part-Dieu"
+      },
+      {
+        "name": "Chabad on Campus Lyon",
+        "rabbi": "Eliezer Gurewitz",
+        "phone": "+33 6 19 18 02 67",
+        "address": "10 Prom. Léa et Napoléon Bullukian, Lyon, 69008 France",
+        "url": "https://www.chabad.org/jewish-centers/4432086/Lyon/Campus-Chabad-House/Chabad-on-Campus-Lyon"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Nice",
+    "lat": 43.7,
+    "lon": 7.27,
+    "centers": [
+      {
+        "name": "Habad Loubavitch of Nice Côte d'Azur",
+        "rabbi": "Yossef Yitschok Pinson",
+        "phone": "+33 4 93 82 46 86",
+        "address": "22 Rue Rossini, Nice, 06000 France",
+        "url": "https://fr.chabad.org/jewish-centers/117841/Nice/Synagogue/Habad-Loubavitch-of-Nice-Cote-dAzur"
+      },
+      {
+        "name": "Habad Loubavitch Nice Magnan",
+        "rabbi": "Reouven Ouanounou",
+        "phone": "+33 6 13 67 62 08",
+        "address": "73 Boulevard Édouard Herriot, Nice, 06200 France",
+        "url": "https://it.chabad.org/jewish-centers/1674467/Nice/Synagogue/Habad-Loubavitch-Nice-Magnan"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Toulouse",
+    "lat": 43.6,
+    "lon": 1.44,
+    "centers": [
+      {
+        "name": "Jeunesse Lubavitch - Beth Habad Toulouse",
+        "rabbi": "Gavriel Sebag",
+        "phone": "+33 5 61 21 27 87",
+        "address": "17 Rue Alsace Lorraine, Toulouse, 31000 France",
+        "url": "https://he.chabad.org/jewish-centers/117851/Toulouse/Synagogue/Jeunesse-Lubavitch-Beth-Habad-Toulouse"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Strasbourg",
+    "lat": 48.58,
+    "lon": 7.75,
+    "centers": [
+      {
+        "name": "Beth Habad Strasbourg",
+        "rabbi": "Shimon Samama",
+        "phone": "+33 3 88 75 66 05",
+        "address": "59 Rue du Faubourg de Pierre, Strasbourg, 67000 France",
+        "url": "https://www.lubavitch.com/centers/117850"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Bordeaux",
+    "lat": 44.84,
+    "lon": -0.58,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch Bordeaux",
+        "rabbi": "Menachem Mendel Cohen",
+        "phone": "+33 5 54 54 17 70",
+        "address": "6 Rue Guillaume Brochon, Bordeaux, 33000 France",
+        "url": "https://www.chabad.org/jewish-centers/5151318/Bordeaux/Synagogue/Chabad-Lubavitch-Bordeaux"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Cannes",
+    "lat": 43.55,
+    "lon": 7.02,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Cannes",
+        "rabbi": "Yehuda Leib Matusof",
+        "phone": "+33 4 92 98 67 51",
+        "address": "22 Rue du Commandant Vidal, Cannes, 06400 France",
+        "url": "https://www.lubavitch.com/centers/117832"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Montpellier",
+    "lat": 43.61,
+    "lon": 3.88,
+    "centers": [
+      {
+        "name": "Beth Loubavitch Montpellier",
+        "rabbi": "Peretz Partouche",
+        "phone": "+33 4 67 92 86 93",
+        "address": "9 Rue Des Blanquiers, Montpellier, 34000 France",
+        "url": "https://www.lubavitch.com/centers/117840"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Lille",
+    "lat": 50.63,
+    "lon": 3.06,
+    "centers": [
+      {
+        "name": "Chabad on Campus",
+        "rabbi": "Levi Yitshak Dahan",
+        "phone": "+33 7 81 10 39 44",
+        "address": "9 Boulevard Jean-Baptiste Lebas, Lille, 59000 France",
+        "url": "https://fr.chabad.org/jewish-centers/2771528/Lille/Campus-Chabad-House/Chabad-on-Campus"
+      }
+    ]
+  },
+  {
+    "country": "FR",
+    "city": "Grenoble",
+    "lat": 45.187,
+    "lon": 5.72,
+    "centers": [
+      {
+        "name": "Beth Habad de Grenoble",
+        "rabbi": "Yhia Lahiany",
+        "phone": "+33 4 85 02 84 47",
+        "address": "10 Rue Lazare Carnot., Grenoble, 38000 France",
+        "url": "https://www.chabad.org/jewish-centers/117836/Grenoble/Synagogue/Beth-Habad-de-Grenoble"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Brooklyn",
+    "lat": 40.67,
+    "lon": -73.94,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch Headquarters",
+        "rabbi": "Yehuda Krinsky",
+        "phone": "+1 718 774 4000",
+        "address": "770 Eastern Parkway, Brooklyn, NY 11213 USA",
+        "url": "https://www.lubavitch.com/centers/117678"
+      },
+      {
+        "name": "Chabad of Brooklyn Heights",
+        "rabbi": "Aaron Raskin",
+        "phone": "+1 718 596 4840",
+        "address": "117 Remsen Street, Brooklyn, NY 11201 USA",
+        "url": "https://www.lubavitch.com/centers/117665"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "New York",
+    "lat": 40.75,
+    "lon": -73.98,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Midtown Manhattan",
+        "rabbi": "Joshua Metzger",
+        "phone": "+1 212 972 0770",
+        "address": "509 5th Avenue, New York, NY 10017-4905 USA",
+        "url": "https://www.lubavitch.com/centers/117905"
+      },
+      {
+        "name": "The Chabad Loft",
+        "rabbi": "Yakov Bankhalter",
+        "phone": "+1 917 613 1678",
+        "address": "10 E 8th Street, New York, NY 10003 USA",
+        "url": "https://www.lubavitch.com/centers/313119"
+      },
+      {
+        "name": "Chabad of Wall Street",
+        "rabbi": "Shmaya Katz",
+        "phone": "+1 212 786 0068",
+        "address": "139 Fulton Street, New York, NY 10038-2594 USA",
+        "url": "https://www.lubavitch.com/centers/118234"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Los Angeles",
+    "lat": 34.05,
+    "lon": -118.24,
+    "centers": [
+      {
+        "name": "Chabad of Beverlywood",
+        "rabbi": "Dov Newman",
+        "phone": "+1 310 836 6770",
+        "address": "1952 South Robertson Blvd., Los Angeles, CA, 90034 USA",
+        "url": "https://www.chabad.org/jewish-centers/118542/Los-Angeles/Synagogue/Chabad-of-Beverlywood"
+      },
+      {
+        "name": "Chabad West Coast Headquarters",
+        "rabbi": "Boruch S. Cunin",
+        "phone": "+1 310 208 7511",
+        "address": "741 Gayley Avenue, Los Angeles, CA, 90024 USA",
+        "url": "https://www.chabad.org/jewish-centers/117555/Los-Angeles/Synagogue/Chabad-West-Coast-Headquarters"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Miami Beach",
+    "lat": 25.79,
+    "lon": -80.13,
+    "centers": [
+      {
+        "name": "Merkos Lubavitch of Florida",
+        "rabbi": "Fishel Katz",
+        "phone": "+1 305 673 5664",
+        "address": "1140 Alton Road, Miami Beach, FL, 33139 USA",
+        "url": "https://www.chabad.org/jewish-centers/117598/Miami-Beach/Synagogue/Merkos-Lubavitch-of-Florida"
+      },
+      {
+        "name": "Chabad Lubavitch of the Venetian",
+        "rabbi": "Shmuel Mann",
+        "phone": "+1 305 674 8400",
+        "address": "14 Farrey Lane, Miami Beach, FL, 33139 USA",
+        "url": "https://www.chabad.org/jewish-centers/118293/Miami-Beach/Synagogue/Chabad-Lubavitch-of-the-Venetian"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63,
+    "centers": [
+      {
+        "name": "Lubavitch Chabad of Illinois",
+        "rabbi": "Meir Shimon Moscowitz",
+        "phone": "+1 773 262 2770",
+        "address": "2825 W Howard Street, Chicago, IL, 60645-1228 USA",
+        "url": "https://www.chabad.org/jewish-centers/117610/Chicago/Synagogue/Lubavitch-Chabad-of-Illinois"
+      },
+      {
+        "name": "Chabad UIC & West Loop",
+        "rabbi": "Bentzion Shemtov",
+        "phone": "+1 312 733 1383",
+        "address": "1074 West Polk Street, Chicago, IL, 60607-3415 USA",
+        "url": "https://www.chabad.org/jewish-centers/582057/Chicago/Campus-Chabad-House/Chabad-UIC-West-Loop"
+      },
+      {
+        "name": "Bucktown Wicker Park Chabad Jewish Center",
+        "rabbi": "Yosef Moscowitz",
+        "phone": "+1 773 772 3770",
+        "address": "1630 North Milwaukee Avenue, Chicago, IL, 60647-5412 USA",
+        "url": "https://www.chabad.org/jewish-centers/344169/Chicago/Synagogue/Bucktown-Wicker-Park-Chabad-Jewish-Center"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "San Francisco",
+    "lat": 37.77,
+    "lon": -122.42,
+    "centers": [
+      {
+        "name": "Chabad of S. Francisco",
+        "rabbi": "Yosef Langer",
+        "phone": "+1 415 668 6178",
+        "address": "873 Sutter Street, S. Francisco, CA 94109 USA",
+        "url": "https://www.lubavitch.com/centers/117571"
+      },
+      {
+        "name": "Chabad of Noe Valley",
+        "rabbi": "Gedalia Potash",
+        "phone": "+1 415 648 8000",
+        "address": "3781 Cesar Chavez, S. Francisco, CA 94110-4316 USA",
+        "url": "https://www.lubavitch.com/centers/118424"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Boston",
+    "lat": 42.36,
+    "lon": -71.06,
+    "centers": [
+      {
+        "name": "Chabad of Downtown Boston",
+        "rabbi": "Yosef Zaklos",
+        "phone": "+1 617 297 7282",
+        "address": "16 Piedmont Street, Boston, MA, 02116 USA",
+        "url": "https://www.chabad.org/jewish-centers/1681669/Boston/Synagogue/Chabad-of-Downtown-Boston"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Las Vegas",
+    "lat": 36.17,
+    "lon": -115.14,
+    "centers": [
+      {
+        "name": "Chabad of Red Rock",
+        "rabbi": "Yosef Rivkin",
+        "phone": "+1 702 217 2170",
+        "address": "Las Vegas, NV, USA",
+        "url": "https://he.chabad.org/jewish-centers/2900911/Las-Vegas/Synagogue/Chabad-of-Red-Rock"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Seattle",
+    "lat": 47.61,
+    "lon": -122.33,
+    "centers": [
+      {
+        "name": "Chabad Jewish Center of North Seattle",
+        "rabbi": "Shneur Marasow",
+        "phone": "+1 206 779 5610",
+        "address": "2722 NE 115th st, Seattle, WA, 98125 USA",
+        "url": "https://www.chabad.org/jewish-centers/5103013/Seattle/Synagogue/Chabad-Jewish-Center-of-North-Seattle"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Houston",
+    "lat": 29.76,
+    "lon": -95.37,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Texas",
+        "rabbi": "Shimon Lazaroff",
+        "phone": "+1 713 777 2000",
+        "address": "10900 Fondren Road, Houston, TX, 77096 USA",
+        "url": "https://www.chabad.org/jewish-centers/1195765/Houston/Synagogue/Chabad-Lubavitch-of-Texas"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Atlanta",
+    "lat": 33.75,
+    "lon": -84.39,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Georgia",
+        "rabbi": "Yossi New",
+        "phone": "+1 404 843 2464",
+        "address": "5065 Highpoint Road, Atlanta, GA 30342 USA",
+        "url": "https://www.lubavitch.com/centers/117607"
+      },
+      {
+        "name": "Chabad Israeli Center",
+        "rabbi": "Menachem Gurary",
+        "phone": "+1 404 252 9508",
+        "address": "4276 Chamblee Dunwoody Road, Atlanta, GA 30341-1455 USA",
+        "url": "https://www.lubavitch.com/centers/531722"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Washington",
+    "lat": 38.91,
+    "lon": -77.04,
+    "centers": [
+      {
+        "name": "Chabad East DC Jewish Center",
+        "rabbi": "Yitzy Ceitlin",
+        "phone": "+1 202 643 5644",
+        "address": "630 Massachusetts Avenue NE, Washington, DC 20002 USA",
+        "url": "https://www.lubavitch.com/centers/5154542"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Honolulu",
+    "lat": 21.31,
+    "lon": -157.86,
+    "centers": [
+      {
+        "name": "Chabad of Hawaii",
+        "rabbi": "Itchel Krasnjansky",
+        "phone": "+1 808 735 8161",
+        "address": "2241 Kapiolani Blvd 6th Floor, Honolulu, HI 96826 USA",
+        "url": "https://www.lubavitch.com/centers/117608"
+      }
+    ]
+  },
+  {
+    "country": "US",
+    "city": "Anchorage",
+    "lat": 61.22,
+    "lon": -149.9,
+    "centers": [
+      {
+        "name": "Lubavitch Jewish Center of Alaska",
+        "rabbi": "Yosef Greenberg",
+        "phone": "+1 907 279 1200",
+        "address": "1117 East 35th Avenue, Anchorage, AK, 99508-4258 USA",
+        "url": "https://www.chabad.org/jewish-centers/117927/Anchorage/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "CA",
+    "city": "Montréal",
+    "lat": 45.5,
+    "lon": -73.57,
+    "centers": [
+      {
+        "name": "Chabad of the Town",
+        "rabbi": "Moishe Krasnanski",
+        "phone": "+1 514 342 1770",
+        "address": "4054 Rue Jean-Talon O, Montreal, QC, H4P 1V5 Canada",
+        "url": "https://www.chabad.org/jewish-centers/118597/Montreal/Synagogue/Chabad-of-the-Town"
+      },
+      {
+        "name": "Rohr Chabad House of Montreal",
+        "rabbi": "Shmuly Weiss",
+        "phone": "+1 514 845 4443",
+        "address": "3429 Peel Street, Montreal, QC, H3A 1W7 Canada",
+        "url": "https://www.chabad.org/jewish-centers/117804/Montreal/Synagogue/Rohr-Chabad-House-of-Montreal"
+      }
+    ]
+  },
+  {
+    "country": "CA",
+    "city": "Toronto",
+    "lat": 43.65,
+    "lon": -79.38,
+    "centers": [
+      {
+        "name": "Chabad of Downtown Toronto",
+        "rabbi": "Mendel Chaikin",
+        "phone": "+1 416 546 9770",
+        "address": "15A Clarence Square, Toronto, ON M5V 1H1 Canada",
+        "url": "https://www.lubavitch.com/centers/440133"
+      }
+    ]
+  },
+  {
+    "country": "CA",
+    "city": "Vancouver",
+    "lat": 49.28,
+    "lon": -123.12,
+    "centers": [
+      {
+        "name": "Chabad Jewish Student Centre - Vancouver",
+        "rabbi": "Chalom Loeub",
+        "phone": "+1 778 712 7703",
+        "address": "1867 Acadia Road, Vancouver, BC, V6T 1R2 Canada",
+        "url": "https://www.chabad.org/jewish-centers/2026603/Vancouver/Campus-Chabad-House/Chabad-Jewish-Student-Centre-Vancouver"
+      }
+    ]
+  },
+  {
+    "country": "CA",
+    "city": "Ottawa",
+    "lat": 45.42,
+    "lon": -75.7,
+    "centers": [
+      {
+        "name": "Ottawa Torah Centre Chabad",
+        "rabbi": "Menachem Mendel Blum",
+        "phone": "+1 613 843 7770",
+        "address": "111 Lamplighters Drive, Ottawa, ON, K2J 0C2 Canada",
+        "url": "https://www.chabad.org/jewish-centers/118251/Ottawa/Synagogue/Ottawa-Torah-Centre-Chabad"
+      }
+    ]
+  },
+  {
+    "country": "CA",
+    "city": "Québec",
+    "lat": 46.81,
+    "lon": -71.21,
+    "centers": [
+      {
+        "name": "Jewish Community of Quebec City",
+        "rabbi": "Dovid Lewin",
+        "phone": "+1 418 648 9595",
+        "address": "Quebec City, QC, Canada",
+        "url": "https://it.chabad.org/jewish-centers/398220/Quebec-City/Synagogue/Jewish-Community-of-Quebec-City"
+      }
+    ]
+  },
+  {
+    "country": "MX",
+    "city": "Mexico",
+    "lat": 19.43,
+    "lon": -99.13,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch Mexico City",
+        "rabbi": "Mendel Mayzlesh",
+        "phone": "+52 55 5545 6770",
+        "address": "Calderon de la barca 339, Polanco - Miguel Hidalgo, Mexico City, 11550 Mexico",
+        "url": "https://es.chabad.org/jewish-centers/6260059"
+      }
+    ]
+  },
+  {
+    "country": "MX",
+    "city": "Cancún",
+    "lat": 21.16,
+    "lon": -86.85,
+    "centers": [
+      {
+        "name": "Chabad Jewish Center of Cancun",
+        "rabbi": "Mendel Druk",
+        "phone": "+52 998 188 6300",
+        "address": "Kukulcan Plaza, Blvd. Kukulcan Km 13, Cancun, Q.R. 77500 Mexico",
+        "url": "https://www.lubavitch.com/centers/503725"
+      }
+    ]
+  },
+  {
+    "country": "MX",
+    "city": "Playa del Carmen",
+    "lat": 20.63,
+    "lon": -87.07,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch Jewish Center of Playa Del Carmen",
+        "rabbi": "Mendel Goldberg",
+        "phone": "+52 984 147 2387",
+        "address": "10 Avenida Norte (between Calle 6 & 8), Playa Del Carmen, Quintana Roo 77710 Mexico",
+        "url": "https://www.lubavitch.com/centers/1294865"
+      }
+    ]
+  },
+  {
+    "country": "MX",
+    "city": "Tulum",
+    "lat": 20.21,
+    "lon": -87.46,
+    "centers": [
+      {
+        "name": "Chabad of Tulum",
+        "rabbi": "Netanel Binyamini",
+        "phone": "+52 984 246 1111",
+        "address": "Av. Kukulkan 57-lote 3, Tulum, Q.R., 77760 Mexico",
+        "url": "https://fr.chabad.org/jewish-centers/6540954/Tulum/Chabad-of-Tulum"
+      }
+    ]
+  },
+  {
+    "country": "PA",
+    "city": "Panama",
+    "lat": 8.98,
+    "lon": -79.52,
+    "centers": [
+      {
+        "name": "Chabad Panama",
+        "rabbi": "Mendi Karniel",
+        "phone": "+507 6617 8280",
+        "address": "Calle Gil Colunge 9B, Paitilla, Panama City, Panama",
+        "url": "https://www.chabad.org/jewish-centers/2871262/Panama-City/Synagogue/Chabad-Panama"
+      }
+    ]
+  },
+  {
+    "country": "CR",
+    "city": "Escazú",
+    "lat": 9.92,
+    "lon": -84.14,
+    "centers": [
+      {
+        "name": "Jabad Lubavitch de Costa Rica",
+        "rabbi": "Hershel Spalter",
+        "phone": "+506 4010 1515",
+        "address": "Escazú, Entrada Noroeste de Escazú Village Frente al Parqueo de Walmart, Escazú, S. José Costa Rica",
+        "url": "https://www.lubavitch.com/centers/117814"
+      }
+    ]
+  },
+  {
+    "country": "GT",
+    "city": "Guatemala",
+    "lat": 14.63,
+    "lon": -90.51,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch Guatemala",
+        "rabbi": "Shalom Pelman",
+        "phone": "+502 2498 3770",
+        "address": "9 Calle 14-64, Zona 13, Guatemala City, 01013 Guatemala",
+        "url": "https://fr.chabad.org/jewish-centers/118392/Guatemala-City/Synagogue/Chabad-Lubavitch-Guatemala"
+      }
+    ]
+  },
+  {
+    "country": "NI",
+    "city": "San Juan del Sur",
+    "lat": 11.25,
+    "lon": -85.87,
+    "centers": [
+      {
+        "name": "Chabad Nicaragua",
+        "rabbi": "David Atar",
+        "phone": "+505 8678 2629",
+        "address": "San Juan del Sur, Nicaragua",
+        "url": "https://chabadnicaragua.com/en/about/"
+      }
+    ]
+  },
+  {
+    "country": "HN",
+    "city": "Roatán",
+    "lat": 16.3,
+    "lon": -86.59,
+    "centers": [
+      {
+        "name": "Chabad of Honduras",
+        "rabbi": "",
+        "phone": "+1 773 770 5781",
+        "address": "West End, Roatán",
+        "url": "https://chabadhonduras.com/Home"
+      }
+    ]
+  },
+  {
+    "country": "SV",
+    "city": "San Alfonso",
+    "lat": 13.49,
+    "lon": -89.38,
+    "centers": [
+      {
+        "name": "Chabad of El Salvador",
+        "rabbi": "Youdi Brod",
+        "phone": "+503 6024 6461",
+        "address": "San Alfonso, El Salvador",
+        "url": "https://chabadelsalvador.org/en/chabad-house/"
+      }
+    ]
+  },
+  {
+    "country": "BZ",
+    "city": "San Pedro",
+    "lat": 17.92,
+    "lon": -87.97,
+    "centers": [
+      {
+        "name": "Chabad of Belize",
+        "rabbi": "Menahem Mendel Belhamou",
+        "phone": "+501 674 7707",
+        "address": "San Pedro, Belize",
+        "url": "https://koshertraveling.co/en/san-pedro-belize/chabad/chabad-house-belize"
+      }
+    ]
+  },
+  {
+    "country": "JM",
+    "city": "Montego Bay",
+    "lat": 18.47,
+    "lon": -77.92,
+    "centers": [
+      {
+        "name": "Chabad of Jamaica",
+        "rabbi": "Yaakov Y. Raskin",
+        "phone": "+1 876 452 3223",
+        "address": "35 Springfarm Drive Rose Hall, Montego Bay, Jamaica",
+        "url": "https://www.lubavitch.com/centers/2581864"
+      }
+    ]
+  },
+  {
+    "country": "DO",
+    "city": "Puerto Plata",
+    "lat": 19.79,
+    "lon": -70.69,
+    "centers": [
+      {
+        "name": "Chabad of the North Coast DR",
+        "rabbi": "Daniel Silco",
+        "phone": "+1 414 755 9493",
+        "address": "Playa Dorada Mall, Puerto Plata, 57000 Dominican Republic",
+        "url": "https://fr.chabad.org/jewish-centers/6717988/Puerto-Plata/Synagogue/Chabad-of-the-North-Coast-DR"
+      }
+    ]
+  },
+  {
+    "country": "BB",
+    "city": "Holetown",
+    "lat": 13.18,
+    "lon": -59.64,
+    "centers": [
+      {
+        "name": "Chabad of Barbados",
+        "rabbi": "Eli Chaikin",
+        "phone": "+1 246 230 7245",
+        "address": "40 Arica Drive, Holetown, Barbados",
+        "url": "https://www.chabad.org/jewish-centers/3703572/Holetown/Synagogue/Chabad-of-Barbados"
+      }
+    ]
+  },
+  {
+    "country": "BS",
+    "city": "Nassau",
+    "lat": 25.05,
+    "lon": -77.35,
+    "centers": [
+      {
+        "name": "Chabad of the Bahamas",
+        "rabbi": "Sholom Bluming",
+        "phone": "+1 242 424 7879",
+        "address": "West Bay Street, Nassau, Bahamas",
+        "url": "https://www.lubavitch.com/centers/caribbean/bahamas/nassau/"
+      }
+    ]
+  },
+  {
+    "country": "BM",
+    "city": "Hamilton",
+    "lat": 32.29,
+    "lon": -64.78,
+    "centers": [
+      {
+        "name": "Chabad Bermuda",
+        "rabbi": "Chaim Birnhack",
+        "phone": "+1 441 525 5555",
+        "address": "Bermudes",
+        "url": "https://www.chabadbermuda.com/"
+      }
+    ]
+  },
+  {
+    "country": "KY",
+    "city": "George Town",
+    "lat": 19.3,
+    "lon": -81.38,
+    "centers": [
+      {
+        "name": "Chabad Cayman Jewish Community Center",
+        "rabbi": "Berel Pewzner",
+        "phone": "+1 345 516 4474",
+        "address": "215B West Bay Road, Grand Cayman, KY1-1010 Cayman Islands",
+        "url": "https://www.lubavitch.com/centers/2043131"
+      }
+    ]
+  },
+  {
+    "country": "CW",
+    "city": "Willemstad",
+    "lat": 12.11,
+    "lon": -68.93,
+    "centers": [
+      {
+        "name": "Chabad of Curaçao",
+        "rabbi": "Refoel Silver",
+        "phone": "+599 9 665 3355",
+        "address": "Pos Cabai 2, Willemstad, Curaçao",
+        "url": "https://www.lubavitch.com/centers/3764597"
+      }
+    ]
+  },
+  {
+    "country": "AW",
+    "city": "Noord",
+    "lat": 12.57,
+    "lon": -70.04,
+    "centers": [
+      {
+        "name": "Chabad Aruba",
+        "rabbi": "Ahron Blasberg",
+        "phone": "+297 592 7613",
+        "address": "Salina Cerca 31C, Noord, Aruba",
+        "url": "https://fr.chabad.org/jewish-centers/2399960/Noord/Synagogue/Chabad-Aruba"
+      }
+    ]
+  },
+  {
+    "country": "LC",
+    "city": "Rodney Bay",
+    "lat": 14.07,
+    "lon": -60.95,
+    "centers": [
+      {
+        "name": "Chabad of S. Lucia",
+        "rabbi": "Avraham Super",
+        "phone": "+1 758 718 1172",
+        "address": "Rodney Bay, Gros Islet, S. Lucia",
+        "url": "https://de.chabad.org/jewish-centers/4235761/Rodney-Bay/Synagogue/Chabad-of-S-Lucia"
+      }
+    ]
+  },
+  {
+    "country": "GD",
+    "city": "Saint-Georges",
+    "lat": 12.05,
+    "lon": -61.75,
+    "centers": [
+      {
+        "name": "Chabad Grenada",
+        "rabbi": "Boruch Rozmarin",
+        "phone": "+1 473 410 1315",
+        "address": "True Blue Rd, St. George, Grenada",
+        "url": "https://www.lubavitch.com/centers/2466586"
+      }
+    ]
+  },
+  {
+    "country": "SX",
+    "city": "Simpson Bay",
+    "lat": 18.04,
+    "lon": -63.09,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of S. Maarten/Martin",
+        "rabbi": "Moishe Chanowitz",
+        "phone": "+1 475 414 9688",
+        "address": "Simpson Bay Village, St. Maarten",
+        "url": "https://www.chabad.org/jewish-centers/942512/Simpson-Bay-Village/Synagogue/ChabadLubavitch-of-S-MaartenMartin"
+      }
+    ]
+  },
+  {
+    "country": "BL",
+    "city": "Gustavia",
+    "lat": 17.9,
+    "lon": -62.85,
+    "centers": [
+      {
+        "name": "Chabad of S. Barth",
+        "rabbi": "Yitzchok Gurewitch",
+        "phone": "+590 690 71 21 37",
+        "address": "Gustavia, Gustavia, S. Barth, 97133 St Barthelemy",
+        "url": "https://fr.chabad.org/jewish-centers/3101617/Gustavia/Synagogue/Chabad-of-S-Barth"
+      }
+    ]
+  },
+  {
+    "country": "TC",
+    "city": "Providenciales",
+    "lat": 21.8,
+    "lon": -72.27,
+    "centers": [
+      {
+        "name": "Chabad of Turks and Caicos Islands",
+        "rabbi": "Shmulik Berkowitz",
+        "phone": "+1 649 343 1666",
+        "address": "Grace Bay, Providenciales Turks and Caicos Islands",
+        "url": "https://www.lubavitch.com/centers/4564058"
+      }
+    ]
+  },
+  {
+    "country": "PR",
+    "city": "Carolina",
+    "lat": 18.44,
+    "lon": -66.02,
+    "centers": [
+      {
+        "name": "Chabad Jewish Center of Puerto Rico",
+        "rabbi": "Mendel Zarchi",
+        "phone": "+1 787 253 0894",
+        "address": "18 Calle Rosa, Carolina, PR 00979 USA",
+        "url": "https://www.lubavitch.com/centers/118318"
+      }
+    ]
+  },
+  {
+    "country": "VI",
+    "city": "Saint-Thomas",
+    "lat": 18.34,
+    "lon": -64.93,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of the Virgin Islands",
+        "rabbi": "Asher Federman",
+        "phone": "+1 340 998 8889",
+        "address": "8582+HVR Nazareth, St. Thomas, VI 00802 USA",
+        "url": "https://www.lubavitch.com/centers/287605"
+      }
+    ]
+  },
+  {
+    "country": "MQ",
+    "city": "Schœlcher",
+    "lat": 14.62,
+    "lon": -61.1,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Martinique",
+        "rabbi": "Reouven Naparstek",
+        "phone": "+33 7 67 96 19 12",
+        "address": "Schoelcher, Martinique",
+        "url": "https://fr.chabad.org/jewish-centers/1112440"
+      }
+    ]
+  },
+  {
+    "country": "AR",
+    "city": "Buenos Aires",
+    "lat": -34.6,
+    "lon": -58.38,
+    "centers": [
+      {
+        "name": "Jabad En La City",
+        "rabbi": "Chaim Mordechai Jalusi",
+        "phone": "+54 911 6336 8900",
+        "address": "2963 Guemes, 1st floor, Capital Federal, Buenos Aires, 1425 Argentina",
+        "url": "https://www.chabad.org/jewish-centers/477152/Capital-Federal/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "AR",
+    "city": "Bariloche",
+    "lat": -41.13,
+    "lon": -71.31,
+    "centers": [
+      {
+        "name": "Chabad Lubavich Bariloche",
+        "rabbi": "Boaz Klein",
+        "phone": "+54 9 11 3197 1599",
+        "address": "Palacios 480, San Carlos de Bariloche, R8400 Argentina",
+        "url": "https://www.lubavitch.com/centers/477074"
+      }
+    ]
+  },
+  {
+    "country": "BR",
+    "city": "São Paulo",
+    "lat": -23.55,
+    "lon": -46.63,
+    "centers": [
+      {
+        "name": "Chabad for Israelis - S. Paulo",
+        "rabbi": "Menachem Mendel Nisilevitz",
+        "phone": "+55 11 94636 0770",
+        "address": "Rua Guararapes, 228, S. Paulo, SP, 04561 Brazil",
+        "url": "https://www.chabad.org/jewish-centers/3012063/S-Paulo/Chabad-for-Israelis-S-Paulo"
+      },
+      {
+        "name": "Beit Chabad Morumbi",
+        "rabbi": "Y. Dovid Weitman",
+        "phone": "+55 11 3031 4555",
+        "address": "Av. Amarilis, 216 - Cidade Jardim, S. Paulo, SP, 05673-050 Brazil",
+        "url": "https://www.chabad.org/jewish-centers/117773/S-Paulo/Synagogue/Beit-Chabad-Morumbi"
+      }
+    ]
+  },
+  {
+    "country": "BR",
+    "city": "Rio de Janeiro",
+    "lat": -22.91,
+    "lon": -43.17,
+    "centers": [
+      {
+        "name": "Beit Lubavitch Chabad Rio De Janeiro",
+        "rabbi": "Yehoshua Binyomin Goldman",
+        "phone": "+55 21 3543 3770",
+        "address": "Rua General Venancio Flores, 221 Leblon, Rio de Janeiro, RJ 22441-090 Brazil",
+        "url": "https://www.lubavitch.com/centers/117760"
+      },
+      {
+        "name": "Beit Lubavitch Copacabana – Chabad Rio de Janeiro",
+        "rabbi": "Ilan Stiefelmann",
+        "phone": "+55 219 6608 0885",
+        "address": "Rua Maracanaú 11, Rio de Janeiro, RJ 22030-020 Brazil",
+        "url": "https://www.lubavitch.com/centers/665160"
+      }
+    ]
+  },
+  {
+    "country": "CL",
+    "city": "Santiago",
+    "lat": -33.45,
+    "lon": -70.66,
+    "centers": [
+      {
+        "name": "Jabad Lubavitch de Chile",
+        "rabbi": "Menashe Perman",
+        "phone": "+56 2 2216 2770",
+        "address": "1575 Los Cactus La Dehesa, Santiago, Chile",
+        "url": "https://www.lubavitch.com/centers/117811"
+      }
+    ]
+  },
+  {
+    "country": "CO",
+    "city": "Bogota",
+    "lat": 4.71,
+    "lon": -74.07,
+    "centers": [
+      {
+        "name": "Casa Lubavitch-Bogota",
+        "rabbi": "Yehoshua Rosenfeld",
+        "phone": "+57 1 635 8251",
+        "address": "Calle 94 #9-52, Bogotá, Capital District, Colombia",
+        "url": "https://www.chabad.org/jewish-centers/117813/Bogota/Synagogue/Casa-LubavitchBogota"
+      }
+    ]
+  },
+  {
+    "country": "CO",
+    "city": "Carthagène",
+    "lat": 10.4,
+    "lon": -75.5,
+    "centers": [
+      {
+        "name": "Casa Lubavitch Cartagena",
+        "rabbi": "Saadia Globerman",
+        "phone": "+57 350 546 6686",
+        "address": "Carrera 1 #8-210, Bocagrade, Cartagena, Bolívar, Colombia",
+        "url": "https://fr.chabad.org/jewish-centers/3764606/Cartagena/Synagogue/Casa-Lubavitch-Cartagena"
+      }
+    ]
+  },
+  {
+    "country": "EC",
+    "city": "Guayaquil",
+    "lat": -2.17,
+    "lon": -79.92,
+    "centers": [
+      {
+        "name": "Jabad Lubavitch Guayaquil",
+        "rabbi": "Mendy Fried",
+        "phone": "+593 99 455 9063",
+        "address": "Victor Emilio Estrada 204 y Balsamos, Guayaquil, 090507 Ecuador",
+        "url": "https://www.lubavitch.com/centers/4211957"
+      }
+    ]
+  },
+  {
+    "country": "PE",
+    "city": "Lima",
+    "lat": -12.05,
+    "lon": -77.04,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch de Peru",
+        "rabbi": "Schneur Zalman Blumenfeld",
+        "phone": "+51 999 770 994",
+        "address": "Av. Salaverry 3075 Isidro, Lima, 15076 Peru",
+        "url": "https://www.lubavitch.com/centers/117867"
+      }
+    ]
+  },
+  {
+    "country": "PE",
+    "city": "Cusco",
+    "lat": -13.53,
+    "lon": -71.97,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Cusco",
+        "rabbi": "Ofer Kripor",
+        "phone": "+51 84 236 844",
+        "address": "Calle Vitoque 631, Cusco, Peru",
+        "url": "https://www.chabad.org/jewish-centers/544944/Cusco/Synagogue/ChabadLubavitch-of-Cusco"
+      }
+    ]
+  },
+  {
+    "country": "UY",
+    "city": "Montevideo",
+    "lat": -34.9,
+    "lon": -56.16,
+    "centers": [
+      {
+        "name": "Beit Jabad Uruguay",
+        "rabbi": "Eliezer Shemtov",
+        "phone": "+598 27 090 405",
+        "address": "Guayaquí 3193, Montevideo, 11300 Uruguay",
+        "url": "https://www.lubavitch.com/centers/117878"
+      }
+    ]
+  },
+  {
+    "country": "PY",
+    "city": "Asuncion",
+    "lat": -25.26,
+    "lon": -57.58,
+    "centers": [
+      {
+        "name": "Chabad of Paraguay",
+        "rabbi": "Levi Feigelstock",
+        "phone": "+595 21 228 669",
+        "address": "Juan M. Frutos Pane 378, Asuncion, Paraguay",
+        "url": "https://www.lubavitch.com/centers/117866"
+      }
+    ]
+  },
+  {
+    "country": "VE",
+    "city": "Caracas",
+    "lat": 10.48,
+    "lon": -66.9,
+    "centers": [
+      {
+        "name": "Hogar Jabad Lubavitch",
+        "rabbi": "Moshe Perman",
+        "phone": "+58 212 552 0044",
+        "address": "Avenue J Washington QTA Lore No. 8, San Bernardino, Caracas, 1011 Venezuela",
+        "url": "https://www.chabad.org/jewish-centers/117879/San-Bernardino/Synagogue/Hogar-Jabad-Lubavitch"
+      }
+    ]
+  },
+  {
+    "country": "BO",
+    "city": "La Paz",
+    "lat": -16.5,
+    "lon": -68.15,
+    "centers": [
+      {
+        "name": "Chabad Bolivia",
+        "rabbi": "Yosef Yitzchak Kupchik",
+        "phone": "+591 765 69 770",
+        "address": "La Paz, Bolivie",
+        "url": "https://www.charidy.com/chabadbolivia"
+      }
+    ]
+  },
+  {
+    "country": "GB",
+    "city": "Londres",
+    "lat": 51.51,
+    "lon": -0.13,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Islington",
+        "rabbi": "Mendy Korer",
+        "phone": "+44 20 7700 6974",
+        "address": "1-3 Elliott's Place, London, N1 8HX England",
+        "url": "https://www.chabad.org/jewish-centers/1539572/London/Synagogue/Chabad-Lubavitch-of-Islington"
+      },
+      {
+        "name": "Chabad of West London",
+        "rabbi": "Hershi Vogel",
+        "phone": "+44 203 620 9873",
+        "address": "London, England",
+        "url": "https://www.chabad.org/jewish-centers/1366523/London/Synagogue/Chabad-of-West-London"
+      },
+      {
+        "name": "Chabad Camden Town",
+        "rabbi": "Yossi Baitz",
+        "phone": "+44 794 760 0599",
+        "address": "26 Hartland Road, London, NW1 8DD England",
+        "url": "https://www.chabad.org/jewish-centers/4870501/London/Synagogue/Chabad-Camden-Town"
+      }
+    ]
+  },
+  {
+    "country": "GB",
+    "city": "Manchester",
+    "lat": 53.48,
+    "lon": -2.24,
+    "centers": [
+      {
+        "name": "Beis Menachem Chabad Lubavitch",
+        "rabbi": "Mendel Cohen",
+        "phone": "+44 161 883 0792",
+        "address": "Beis Menachem Park Lane, Salford, Manchester, M7 4JD England",
+        "url": "https://www.chabad.org/jewish-centers/308001/Salford/Synagogue/Beis-Menachem-Chabad-Lubavitch"
+      }
+    ]
+  },
+  {
+    "country": "GB",
+    "city": "Édimbourg",
+    "lat": 55.95,
+    "lon": -3.19,
+    "centers": [
+      {
+        "name": "Chabad of Edinburgh",
+        "rabbi": "Pinny Weinman",
+        "phone": "+44 131 201 2010",
+        "address": "35/37 Bread Street, Edinburgh, EH39AL Scotland",
+        "url": "https://www.lubavitch.com/centers/750455"
+      }
+    ]
+  },
+  {
+    "country": "IE",
+    "city": "Dublin",
+    "lat": 53.35,
+    "lon": -6.26,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Ireland",
+        "rabbi": "Zalman S. Lent",
+        "phone": "+353 1 430 6984",
+        "address": "89 Rathmines Road Upper, Dublin, D06 CX89 Ireland",
+        "url": "https://www.lubavitch.com/centers/118401"
+      }
+    ]
+  },
+  {
+    "country": "IS",
+    "city": "Reykjavik",
+    "lat": 64.15,
+    "lon": -21.94,
+    "centers": [
+      {
+        "name": "Chabad of Iceland",
+        "rabbi": "Avraham Feldman",
+        "phone": "+354 766 5330",
+        "address": "Hverfisgata 33, Reykjavik, Islande",
+        "url": "https://www.chabad.org/jewish-centers/3849544/Reykjavik/Synagogue/Chabad-of-Iceland",
+        "messageOnly": true,
+        "phoneSource": "https://www.jewishiceland.com/confirmurgent"
+      }
+    ]
+  },
+  {
+    "country": "PT",
+    "city": "Cascais",
+    "lat": 38.7,
+    "lon": -9.42,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Portugal",
+        "rabbi": "Eli Rosenfeld",
+        "phone": "+351 964 981 170",
+        "address": "Rua Aristides de Sousa Mendes 105, Cascais, 2750-711 Portugal",
+        "url": "https://www.lubavitch.com/centers/1332828"
+      }
+    ]
+  },
+  {
+    "country": "ES",
+    "city": "Barcelone",
+    "lat": 41.39,
+    "lon": 2.17,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch de Barcelona",
+        "rabbi": "Dovid M. M. Libersohn",
+        "phone": "+34 934 100 685",
+        "address": "Calle Montnegre 14, Barcelona, Barcelona, 08029 Spain",
+        "url": "https://fr.chabad.org/jewish-centers/118315/Barcelona/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "ES",
+    "city": "Madrid",
+    "lat": 40.42,
+    "lon": -3.7,
+    "centers": [
+      {
+        "name": "Chabad of Madrid",
+        "rabbi": "Yitzchok Goldstein",
+        "phone": "+34 91 029 1269",
+        "address": "Calle S. Trinidad, #8 Sotano E, Madrid, Community of Madrid 28010 Spain",
+        "url": "https://www.lubavitch.com/centers/117874"
+      }
+    ]
+  },
+  {
+    "country": "ES",
+    "city": "Marbella",
+    "lat": 36.51,
+    "lon": -4.89,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Costa Del Sol - Marbella",
+        "rabbi": "Mendy Attal",
+        "phone": "+34 602 53 24 64",
+        "address": "Calle Ana de Austria, Centro Comercial y Deportivo Azalea, Edificio A Local 1, Marbella, Malaga, 29660 Spain",
+        "url": "https://www.chabad.org/jewish-centers/278340/Marbella/Synagogue/Chabad-Lubavitch-of-Costa-Del-Sol-Marbella"
+      }
+    ]
+  },
+  {
+    "country": "AD",
+    "city": "Andorre-la-Vieille",
+    "lat": 42.51,
+    "lon": 1.52,
+    "centers": [
+      {
+        "name": "Chabad of Andorra",
+        "rabbi": "Yekutiel Kalmenson",
+        "phone": "+376 644 770",
+        "address": "Andorra la Vella, Andorra",
+        "url": "https://fr.chabad.org/jewish-centers/6518150/Andorra-la-Vella/Chabad-of-Andorra"
+      }
+    ]
+  },
+  {
+    "country": "MC",
+    "city": "Monaco",
+    "lat": 43.735,
+    "lon": 7.426,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Monaco",
+        "rabbi": "Tanhoum Matusof",
+        "phone": "+33 6 62 12 23 32",
+        "address": "3 Rue du Berceau, Monte Carlo, 98000 Monaco",
+        "url": "https://www.lubavitch.com/centers/1949364"
+      }
+    ]
+  },
+  {
+    "country": "IT",
+    "city": "Rome",
+    "lat": 41.9,
+    "lon": 12.5,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Rome",
+        "rabbi": "Yitzchok Hazan",
+        "phone": "+39 33 3813 0919",
+        "address": "Rome, RM, Italy",
+        "url": "https://www.chabad.org/jewish-centers/118623/Rome/Synagogue/Chabad-Lubavitch-of-Rome"
+      }
+    ]
+  },
+  {
+    "country": "IT",
+    "city": "Milan",
+    "lat": 45.46,
+    "lon": 9.19,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch",
+        "rabbi": "Avrohom Hazan",
+        "phone": "+39 02 2941 4170",
+        "address": "Via Benvenuto Cellini 2, Milan, 20129 Italy",
+        "url": "https://www.chabad.org/jewish-centers/117861/Milan/Day-School/Chabad-Lubavitch"
+      }
+    ]
+  },
+  {
+    "country": "IT",
+    "city": "Venise",
+    "lat": 45.44,
+    "lon": 12.33,
+    "centers": [
+      {
+        "name": "Chabad of Venice",
+        "rabbi": "Ramy Banin",
+        "phone": "+39 338 101 1540",
+        "address": "1122 Ghetto Vecchio, Venise, Italie",
+        "url": "https://www.chabad.org.il/Branchs/Item.asp?ArticleID=65775&CategoryID=146"
+      }
+    ]
+  },
+  {
+    "country": "IT",
+    "city": "Florence",
+    "lat": 43.77,
+    "lon": 11.26,
+    "centers": [
+      {
+        "name": "Chabad of Tuscany",
+        "rabbi": "Levi Wolvovsky",
+        "phone": "+39 388 999 0549",
+        "address": "Borgo Pinti 8, Firenze, AR 50121 Italy",
+        "url": "https://www.lubavitch.com/centers/1819178"
+      }
+    ]
+  },
+  {
+    "country": "BE",
+    "city": "Bruxelles",
+    "lat": 50.85,
+    "lon": 4.35,
+    "centers": [
+      {
+        "name": "Ohel Menachem",
+        "rabbi": "Shmuel Pinson",
+        "phone": "+32 2 374 4770",
+        "address": "159 Avenue Du Gui, Brussels, 1180 Belgium",
+        "url": "https://www.chabad.org/jewish-centers/220820/Brussels/Semichah-Program/Ohel-Menachem"
+      }
+    ]
+  },
+  {
+    "country": "BE",
+    "city": "Anvers",
+    "lat": 51.22,
+    "lon": 4.4,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Antwerp",
+        "rabbi": "Shabtai Slavaticki",
+        "phone": "+32 3 808 0770",
+        "address": "Belgiëlei 22, Antwerp, 2018 Belgium",
+        "url": "https://www.chabad.org/jewish-centers/117756/Antwerp/Synagogue/Chabad-Lubavitch-of-Antwerp"
+      }
+    ]
+  },
+  {
+    "country": "NL",
+    "city": "Amsterdam",
+    "lat": 52.37,
+    "lon": 4.89,
+    "centers": [
+      {
+        "name": "Chabad Amsterdam Tourists & Israeli Center",
+        "rabbi": "Akiva Camissar",
+        "phone": "+31 610 442 770",
+        "address": "Albert Cuypstraat 165-167, Amsterdam, 1073 BC Netherlands",
+        "url": "https://www.chabad.org/jewish-centers/1400521/Amsterdam/Synagogue/Chabad-Amsterdam-Tourists-Israeli-Center"
+      },
+      {
+        "name": "Chabad Amsterdam South - Financial district",
+        "rabbi": "Yanki Jacobs",
+        "phone": "+31 203 417 398",
+        "address": "Gustav Mahlerplein 2, Amsterdam, 1082MA Netherlands",
+        "url": "https://www.chabad.org/jewish-centers/2445965/Amsterdam/Synagogue/Chabad-Amsterdam-South-Financial-district"
+      }
+    ]
+  },
+  {
+    "country": "NL",
+    "city": "Rotterdam",
+    "lat": 51.92,
+    "lon": 4.48,
+    "centers": [
+      {
+        "name": "Chabad of Rotterdam",
+        "rabbi": "Yehuda Vorst",
+        "phone": "+31 10 265 5530",
+        "address": "A B N Davidsplein 2, Rotterdam, 3039KA Netherlands",
+        "url": "https://www.chabad.org/jewish-centers/118341/Rotterdam/Synagogue/Chabad-of-Rotterdam"
+      }
+    ]
+  },
+  {
+    "country": "LU",
+    "city": "Luxembourg",
+    "lat": 49.61,
+    "lon": 6.13,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch du Luxembourg",
+        "rabbi": "Mendel Edelman",
+        "phone": "+352 28 770 770",
+        "address": "23 Rue Walram, Luxembourg, 2715 Luxembourg",
+        "url": "https://www.chabad.org/jewish-centers/321552/Luxembourg/Synagogue/Chabad-Lubavitch-du-Luxembourg"
+      }
+    ]
+  },
+  {
+    "country": "CH",
+    "city": "Genève",
+    "lat": 46.2,
+    "lon": 6.14,
+    "centers": [
+      {
+        "name": "Institutions Habad Geneve",
+        "rabbi": "M. Mendel Pevzner",
+        "phone": "+41 22 860 8613",
+        "address": "12, Avenue Théodore Weber, Genève, 1208 Switzerland",
+        "url": "https://www.lubavitch.com/centers/117876"
+      }
+    ]
+  },
+  {
+    "country": "CH",
+    "city": "Zurich",
+    "lat": 47.38,
+    "lon": 8.54,
+    "centers": [
+      {
+        "name": "Chabad Minjan/Esra",
+        "rabbi": "Sholom Rosenfeld",
+        "phone": "+41 44 383 9304",
+        "address": "Rehalpstrasse 89, Zurich, 8008 Switzerland",
+        "url": "https://www.chabad.org/jewish-centers/119592/Zurich/Synagogue/Chabad-MinjanEsra"
+      }
+    ]
+  },
+  {
+    "country": "AT",
+    "city": "Vienne",
+    "lat": 48.21,
+    "lon": 16.37,
+    "centers": [
+      {
+        "name": "Chabad Haus",
+        "rabbi": "Mordechay Segal",
+        "phone": "+43 676 831 81771",
+        "address": "Taborstrase 20A, Vienna, 1020 Austria",
+        "url": "https://www.chabad.org/jewish-centers/1968276/Vienna/Synagogue/Chabad-Haus"
+      },
+      {
+        "name": "Habait - Chabad House for Israelis in Vienna",
+        "rabbi": "Menachem Mendel Weinfeld",
+        "phone": "+43 6656 596 1922",
+        "address": "Vienna, Austria",
+        "url": "https://www.chabad.org/jewish-centers/5478805/Vienna/Synagogue/Habait-Chabad-House-for-Israelis-in-Vienna"
+      }
+    ]
+  },
+  {
+    "country": "DE",
+    "city": "Berlin",
+    "lat": 52.52,
+    "lon": 13.405,
+    "centers": [
+      {
+        "name": "Jewish Community Chabad Berlin",
+        "rabbi": "Yehuda Tiechtel",
+        "phone": "+49 30 2128 0830",
+        "address": "Münstersche Straße 6, Berlin, 10709 Germany",
+        "url": "https://www.chabad.org/jewish-centers/118212"
+      },
+      {
+        "name": "Chabad Friedrichshain",
+        "rabbi": "Moshe Zuckermann",
+        "phone": "+49 159 0630 5743",
+        "address": "Büschingstraße 35, Berlin, 10249 Germany",
+        "url": "https://www.chabad.org/jewish-centers/6133495/Berlin/Chabad-Friedrichshain"
+      }
+    ]
+  },
+  {
+    "country": "DE",
+    "city": "Munich",
+    "lat": 48.14,
+    "lon": 11.58,
+    "centers": [
+      {
+        "name": "Chabad for Students Munich",
+        "rabbi": "Levi Freedman",
+        "phone": "+49 89 442 52879",
+        "address": "91 Prinzregenten Street, Munich, 81677 Germany",
+        "url": "https://www.chabad.org/jewish-centers/3293476/Munich/Campus-Chabad-House/Chabad-for-Students-Munich"
+      }
+    ]
+  },
+  {
+    "country": "DE",
+    "city": "Francfort",
+    "lat": 50.11,
+    "lon": 8.68,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Frankfurt",
+        "rabbi": "S. Zalman Gurevitch",
+        "phone": "+49 69 2100 0002",
+        "address": "Reuterweg 86, Frankfurt am Main, 60323 Germany",
+        "url": "https://www.lubavitch.com/centers/117852"
+      }
+    ]
+  },
+  {
+    "country": "DE",
+    "city": "Hambourg",
+    "lat": 53.55,
+    "lon": 9.99,
+    "centers": [
+      {
+        "name": "Chabad Lubawitch Hamburg",
+        "rabbi": "Shlomo Bistritzky",
+        "phone": "+49 40 414 24190",
+        "address": "Rothenbaumchaussee 19, Hamburg, 20148 Germany",
+        "url": "https://www.chabad.org/jewish-centers/118652/Hamburg/Synagogue/Chabad-Lubawitch-Hamburg"
+      }
+    ]
+  },
+  {
+    "country": "PL",
+    "city": "Varsovie",
+    "lat": 52.23,
+    "lon": 21.01,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Poland",
+        "rabbi": "Shalom DovBer Stambler",
+        "phone": "+48 22 637 53 52",
+        "address": "Slominskiego 19 Suite 508, Warsaw, 00-195 Poland",
+        "url": "https://www.lubavitch.com/centers/331526"
+      }
+    ]
+  },
+  {
+    "country": "PL",
+    "city": "Cracovie",
+    "lat": 50.06,
+    "lon": 19.94,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Krakow",
+        "rabbi": "Eliezer Gurary",
+        "phone": "+48 12 430 2222",
+        "address": "Ul. Sw. Sebastiana 23, Kraków, 31-039 Poland",
+        "url": "https://www.lubavitch.com/centers/419504"
+      }
+    ]
+  },
+  {
+    "country": "CZ",
+    "city": "Prague",
+    "lat": 50.08,
+    "lon": 14.43,
+    "centers": [
+      {
+        "name": "Chabad of Prague",
+        "rabbi": "Manis Barash",
+        "phone": "+420 728 186 832",
+        "address": "U Milosrdných 6, Praha 1, 11000 Czech Republic",
+        "url": "https://www.chabad.org/jewish-centers/118213/Praha-1/Synagogue/Chabad-of-Prague"
+      }
+    ]
+  },
+  {
+    "country": "SK",
+    "city": "Bratislava",
+    "lat": 48.15,
+    "lon": 17.11,
+    "centers": [
+      {
+        "name": "Chabad of Slovakia",
+        "rabbi": "Baruch Myers",
+        "phone": "+421 905 964 155",
+        "address": "Bratislava, Slovakia",
+        "url": "https://www.chabad.org/jewish-centers/117972/Bratislava/Synagogue/Chabad-of-Slovakia"
+      }
+    ]
+  },
+  {
+    "country": "HU",
+    "city": "Budapest",
+    "lat": 47.5,
+    "lon": 19.04,
+    "centers": [
+      {
+        "name": "Lubavitch of Hungary",
+        "rabbi": "Boruch Oberlander",
+        "phone": "+36 1 268 0183",
+        "address": "Károly körút 20., Budapest, 1052 Hungary",
+        "url": "https://www.chabad.org/jewish-centers/117858/Budapest/Synagogue/Lubavitch-of-Hungary"
+      }
+    ]
+  },
+  {
+    "country": "RO",
+    "city": "Bucarest",
+    "lat": 44.43,
+    "lon": 26.1,
+    "centers": [
+      {
+        "name": "Chabad Lyubavitsh of Romania",
+        "rabbi": "Naftali Deutsch",
+        "phone": "+40 742 148 821",
+        "address": "Strada Tache Ionescu 9, Sector 1, Bucharest, 010352 Romania",
+        "url": "https://www.chabad.org/jewish-centers/118397/Bucharest/Synagogue/Chabad-Lyubavitsh-of-Romania"
+      }
+    ]
+  },
+  {
+    "country": "BG",
+    "city": "Sofia",
+    "lat": 42.7,
+    "lon": 23.32,
+    "centers": [
+      {
+        "name": "The Rohr Chabad Jewish Community Center",
+        "rabbi": "Yosef Salamon",
+        "phone": "+359 88 879 7833",
+        "address": "Stara Planina Street 38, Sofia, 1504 Bulgaria",
+        "url": "https://www.lubavitch.com/centers/118478"
+      }
+    ]
+  },
+  {
+    "country": "SI",
+    "city": "Ljubljana",
+    "lat": 46.06,
+    "lon": 14.51,
+    "centers": [
+      {
+        "name": "Chabad de Ljubljana",
+        "rabbi": "Ariel Hadad",
+        "phone": "+386 1 252 1836",
+        "address": "Križevniška ulica 3, Ljubljana, Slovénie",
+        "url": "https://globuskasher.com/en/judaism/chabad-house-ljubljana-slovenia/"
+      }
+    ]
+  },
+  {
+    "country": "HR",
+    "city": "Zagreb",
+    "lat": 45.81,
+    "lon": 15.98,
+    "centers": [
+      {
+        "name": "Chabad of Croatia",
+        "rabbi": "Pinchas Zaklas",
+        "phone": "+385 98 974 7966",
+        "address": "Rokova 4, Zagreb, 10000 Croatia",
+        "url": "https://www.lubavitch.com/centers/279285"
+      }
+    ]
+  },
+  {
+    "country": "RS",
+    "city": "Belgrade",
+    "lat": 44.82,
+    "lon": 20.46,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Serbia",
+        "rabbi": "Yehoshua Kaminetzky",
+        "phone": "+381 11 2641 471",
+        "address": "Kneza Milosa 61, Belgrade, 11000 Serbia",
+        "url": "https://www.lubavitch.com/centers/660981"
+      }
+    ]
+  },
+  {
+    "country": "ME",
+    "city": "Podgorica",
+    "lat": 42.43,
+    "lon": 19.26,
+    "centers": [
+      {
+        "name": "Lubavitch of Montenegro",
+        "rabbi": "Ari Edelkopf",
+        "phone": "+382 67 027 770",
+        "address": "5 Vaka Ðurovica, Podgorica, 81000 Monténégro",
+        "url": "https://www.chabad.org/jewish-centers/3829725/Podgorica/Synagogue/Lubavitch-of-Montenegro"
+      }
+    ]
+  },
+  {
+    "country": "AL",
+    "city": "Tirana",
+    "lat": 41.33,
+    "lon": 19.82,
+    "centers": [
+      {
+        "name": "Chabad Albania",
+        "rabbi": "Yossi Fridman",
+        "phone": "+355 69 808 9888",
+        "address": "Tirana, Albanie",
+        "url": "https://chabadalbania.com/"
+      }
+    ]
+  },
+  {
+    "country": "GR",
+    "city": "Athènes",
+    "lat": 37.98,
+    "lon": 23.73,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Athens Greece",
+        "rabbi": "Mendel Hendel",
+        "phone": "+30 210 323 3825",
+        "address": "Aisopou 10, Athens, 10554 Greece",
+        "url": "https://www.lubavitch.com/centers/118477"
+      }
+    ]
+  },
+  {
+    "country": "GR",
+    "city": "Thessalonique",
+    "lat": 40.64,
+    "lon": 22.94,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Thessaloniki",
+        "rabbi": "Yoel Kaplan",
+        "phone": "+30 693 986 5991",
+        "address": "9 Salaminos Street (Corner of Tsimiski Avenue), Thessaloniki, 54626 Greece",
+        "url": "https://www.lubavitch.com/centers/792557"
+      }
+    ]
+  },
+  {
+    "country": "MT",
+    "city": "Sliema",
+    "lat": 35.91,
+    "lon": 14.5,
+    "centers": [
+      {
+        "name": "Chabad of Malta",
+        "rabbi": "Chaim Segal",
+        "phone": "+356 2759 3527",
+        "address": "118 Manwel Dimech, Sliema, Malta",
+        "url": "https://www.lubavitch.com/centers/2015539"
+      }
+    ]
+  },
+  {
+    "country": "CY",
+    "city": "Larnaca",
+    "lat": 34.92,
+    "lon": 33.63,
+    "centers": [
+      {
+        "name": "Chabad – CJCC – Cyprus Jewish Community Centres",
+        "rabbi": "Arie Zeev Raskin",
+        "phone": "+357 24 668 753",
+        "address": "Apollodorou 4, Larnaca, 6020 Cyprus",
+        "url": "https://www.lubavitch.com/centers/118616"
+      }
+    ]
+  },
+  {
+    "country": "CY",
+    "city": "Limassol",
+    "lat": 34.68,
+    "lon": 33.04,
+    "centers": [
+      {
+        "name": "Chabad House of Limassol",
+        "rabbi": "Yair Baitz",
+        "phone": "+357 25 363 770",
+        "address": "Porfyriou Dikaiou 5, Limassol, 3095 Cyprus",
+        "url": "https://www.chabad.org/jewish-centers/2975830/Limassol/Synagogue/Chabad-House-of-Limassol"
+      }
+    ]
+  },
+  {
+    "country": "CY",
+    "city": "Paphos",
+    "lat": 34.77,
+    "lon": 32.42,
+    "centers": [
+      {
+        "name": "Chabad Paphos",
+        "rabbi": "Itzik Eisenbach",
+        "phone": "+357 9998 1770",
+        "address": "5 Othellou Street, Paphos, 8042 Cyprus",
+        "url": "https://www.lubavitch.com/centers/3693118"
+      }
+    ]
+  },
+  {
+    "country": "DK",
+    "city": "Copenhague",
+    "lat": 55.68,
+    "lon": 12.57,
+    "centers": [
+      {
+        "name": "Chabad of Denmark",
+        "rabbi": "Yitzchok Loewenthal",
+        "phone": "+45 3316 1850",
+        "address": "Ole Suhrs Gade 10, Copenhagen, 1352 Denmark",
+        "url": "https://www.lubavitch.com/centers/118216"
+      }
+    ]
+  },
+  {
+    "country": "SE",
+    "city": "Stockholm",
+    "lat": 59.33,
+    "lon": 18.07,
+    "centers": [
+      {
+        "name": "Chabad of Stockholm",
+        "rabbi": "Chaim Greisman",
+        "phone": "+46 8 679 7067",
+        "address": "Gotlandsgatan 61, Stockholm, 116 38 Sweden",
+        "url": "https://de.chabad.org/jewish-centers/118454/Stockholm/Synagogue/Chabad-of-Stockholm"
+      }
+    ]
+  },
+  {
+    "country": "NO",
+    "city": "Oslo",
+    "lat": 59.91,
+    "lon": 10.75,
+    "centers": [
+      {
+        "name": "Lubavitch of Norway",
+        "rabbi": "Shaul Wilhelm",
+        "phone": "+47 22 599 463",
+        "address": "Oslo, 0362 Norway",
+        "url": "https://www.lubavitch.com/centers/118650"
+      }
+    ]
+  },
+  {
+    "country": "FI",
+    "city": "Helsinki",
+    "lat": 60.17,
+    "lon": 24.94,
+    "centers": [
+      {
+        "name": "Lubavitch of Finland",
+        "rabbi": "Benyamin Wolff",
+        "phone": "+358 9 444 770",
+        "address": "Mariankatu 3, Helsinki, 00170 Finland",
+        "url": "https://www.chabad.org/jewish-centers/118639/Helsinki/Synagogue/Lubavitch-of-Finland"
+      }
+    ]
+  },
+  {
+    "country": "EE",
+    "city": "Tallinn",
+    "lat": 59.44,
+    "lon": 24.75,
+    "centers": [
+      {
+        "name": "Estonian Jewish Center",
+        "rabbi": "Shmuel Kot",
+        "phone": "+372 662 30 50",
+        "address": "16 Karu Street, Tallinn, 10124 Estonia",
+        "url": "https://www.lubavitch.com/centers/118417"
+      }
+    ]
+  },
+  {
+    "country": "LV",
+    "city": "Riga",
+    "lat": 56.95,
+    "lon": 24.1,
+    "centers": [
+      {
+        "name": "Chabad of Latvia",
+        "rabbi": "Mordechai Glazman",
+        "phone": "+371 2036 17 61",
+        "address": "Dzirnavu Street 29, Riga, LV-1010 Latvia",
+        "url": "https://www.lubavitch.com/centers/117907"
+      }
+    ]
+  },
+  {
+    "country": "LT",
+    "city": "Vilnius",
+    "lat": 54.69,
+    "lon": 25.28,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Lithuania",
+        "rabbi": "Sholom Ber Krinsky",
+        "phone": "+370 615 83814",
+        "address": "Šv. Kazimiero g. 12, Vilnius, 01126 Lithuania",
+        "url": "https://www.chabad.org/jewish-centers/117978/Vilnius/Synagogue/Chabad-Lubavitch-of-Lithuania"
+      }
+    ]
+  },
+  {
+    "country": "UA",
+    "city": "Kyiv",
+    "lat": 50.45,
+    "lon": 30.52,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Kyiv",
+        "rabbi": "Yonatan Benyamin Markovitch",
+        "phone": "+380 63 334 770",
+        "address": "Saksahanskoho 67, Kyiv, 02000 Ukraine",
+        "url": "https://www.lubavitch.com/centers/117952"
+      }
+    ]
+  },
+  {
+    "country": "UA",
+    "city": "Odessa",
+    "lat": 46.48,
+    "lon": 30.73,
+    "centers": [
+      {
+        "name": "Jewish Chabad Center on Fountain",
+        "rabbi": "Menachem Mendel Wolff",
+        "phone": "+380 66 881 5251",
+        "address": "4/1 Avdeeva-Chornomorskovo Street, Odessa, 65016 Ukraine",
+        "url": "https://he.chabad.org/jewish-centers/5358211/Odessa/Jewish-Chabad-Center-on-Fountain"
+      }
+    ]
+  },
+  {
+    "country": "MD",
+    "city": "Chișinău",
+    "lat": 47.01,
+    "lon": 28.86,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Moldova",
+        "rabbi": "Zushe Abelsky",
+        "phone": "+373 22 541 023",
+        "address": "Strada Habad Liubavici 8, Kishinev, 2012 Moldova",
+        "url": "https://www.lubavitch.com/centers/117940"
+      }
+    ]
+  },
+  {
+    "country": "BY",
+    "city": "Minsk",
+    "lat": 53.9,
+    "lon": 27.56,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Minsk",
+        "rabbi": "Shneor Deitch",
+        "phone": "+375 29 330 6675",
+        "address": "22 Kropotkina Street, Minsk, 220002 Belarus",
+        "url": "https://www.lubavitch.com/centers/117882"
+      }
+    ]
+  },
+  {
+    "country": "RU",
+    "city": "Moscou",
+    "lat": 55.75,
+    "lon": 37.62,
+    "centers": [
+      {
+        "name": "Beit Chabad Sokolniki",
+        "rabbi": "Mendel Bekerman",
+        "phone": "+7 903 972 6614",
+        "address": "Ulitsa Oleniy val 3s1, Moscow, 107076 Russia",
+        "url": "https://www.chabad.org/jewish-centers/251070/Moscow/Synagogue/Beit-Chabad-Sokolniki"
+      },
+      {
+        "name": "Chabad House Chaverim",
+        "rabbi": "Mamash Skalka",
+        "phone": "+7 495 767 3917",
+        "address": "Prospekt Lomonosocsky 25, Bldg. 3, Moscow, 119311 Russia",
+        "url": "https://www.chabad.org/jewish-centers/251073/Moscow/Campus-Chabad-House/Chabad-House-Chaverim"
+      }
+    ]
+  },
+  {
+    "country": "RU",
+    "city": "Saint-Pétersbourg",
+    "lat": 59.93,
+    "lon": 30.32,
+    "centers": [
+      {
+        "name": "Maor Jewish Community Center of S. Petersburg",
+        "rabbi": "Ben Tzion Lipsker",
+        "phone": "+7 812 703 37 67",
+        "address": "Gribalovy Street 12, S. Petersburg, 194100 Russia Ул. Новолитовская, 7А, Россия",
+        "url": "https://www.chabad.org/jewish-centers/707139/S-Petersburg/Synagogue/Maor-Jewish-Community-Center-of-S-Petersburg"
+      }
+    ]
+  },
+  {
+    "country": "RU",
+    "city": "Novossibirsk",
+    "lat": 55.01,
+    "lon": 82.93,
+    "centers": [
+      {
+        "name": "Jewish Community of Novosibirsk",
+        "rabbi": "Shneur Zalmen Zaklos",
+        "phone": "+7 3832 22 20 23",
+        "address": "Novossibirsk, Russie",
+        "url": "https://www.lubavitch.com/centers/118304"
+      }
+    ]
+  },
+  {
+    "country": "GE",
+    "city": "Tbilissi",
+    "lat": 41.72,
+    "lon": 44.79,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Georgia",
+        "rabbi": "Meir Kozlovsky",
+        "phone": "+995 32 2429770",
+        "address": "25 Kote Afkhazi Street, Tbilisi, 0105 Georgia",
+        "url": "https://www.chabad.org/jewish-centers/237922/Tbilisi/Synagogue/Chabad-Lubavitch-of-Georgia"
+      }
+    ]
+  },
+  {
+    "country": "GE",
+    "city": "Batoumi",
+    "lat": 41.65,
+    "lon": 41.64,
+    "centers": [
+      {
+        "name": "Chabad of Batumi",
+        "rabbi": "Zeev Mendelzon",
+        "phone": "+995 551 122 369",
+        "address": "10 V. Gorgasali Street, Batumi, 0160 Georgia",
+        "url": "https://www.lubavitch.com/centers/3962588"
+      }
+    ]
+  },
+  {
+    "country": "AM",
+    "city": "Erevan",
+    "lat": 40.18,
+    "lon": 44.51,
+    "centers": [
+      {
+        "name": "Jewish Community of Yerevan",
+        "rabbi": "Gershon Meir Burshtein",
+        "phone": "+374 94 407 798",
+        "address": "23 Nar-Dos, Erevan, Arménie",
+        "url": "https://www.chabad.org.il/Branchs/Item.asp?ArticleID=65856&CategoryID=146"
+      }
+    ]
+  },
+  {
+    "country": "AZ",
+    "city": "Bakou",
+    "lat": 40.41,
+    "lon": 49.87,
+    "centers": [
+      {
+        "name": "Jewish Community of Baku",
+        "rabbi": "Shneor Segal",
+        "phone": "+994 12 597 91 90",
+        "address": "Dilara Alieva Street 171, Baku, 1014 Azerbaijan",
+        "url": "https://www.lubavitch.com/centers/118599"
+      }
+    ]
+  },
+  {
+    "country": "TR",
+    "city": "Istanbul",
+    "lat": 41.01,
+    "lon": 28.98,
+    "centers": [
+      {
+        "name": "Chabad d’Istanbul",
+        "rabbi": "Mendy Chitrik",
+        "phone": "+90 533 513 7402",
+        "address": "Istanbul, Turquie",
+        "url": "https://www.koshertraveldeals.com/browse/chabad_house/turkey/istanbul"
+      }
+    ]
+  },
+  {
+    "country": "KZ",
+    "city": "Almaty",
+    "lat": 43.24,
+    "lon": 76.95,
+    "centers": [
+      {
+        "name": "Bais Chabad Levi Yitzchak",
+        "rabbi": "Mordechay Cohen",
+        "phone": "+7 701 588 8488",
+        "address": "Kabanbai Batyr Street 68, Almaty, 050000 Kazakhstan",
+        "url": "https://www.chabad.org/jewish-centers/4936734/Almaty/Synagogue/Bais-Chabad-Levi-Yitzchak"
+      }
+    ]
+  },
+  {
+    "country": "KZ",
+    "city": "Astana",
+    "lat": 51.17,
+    "lon": 71.43,
+    "centers": [
+      {
+        "name": "Chabad Astana",
+        "rabbi": "Shmuel Karnaukh",
+        "phone": "+7 776 512 4770",
+        "address": "Pushkin 8, Astana, Kazakhstan",
+        "url": "https://www.lubavitch.com/centers/4936725"
+      }
+    ]
+  },
+  {
+    "country": "KG",
+    "city": "Bichkek",
+    "lat": 42.87,
+    "lon": 74.57,
+    "centers": [
+      {
+        "name": "Jewish Community of Bishkek",
+        "rabbi": "Arye Raichman",
+        "phone": "+996 312 68 19 66",
+        "address": "193 Karpinskogo Street, Bishkek, 720001 Kyrgyzstan",
+        "url": "https://fr.chabad.org/jewish-centers/249363/Bishkek/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "UZ",
+    "city": "Tachkent",
+    "lat": 41.3,
+    "lon": 69.28,
+    "centers": [
+      {
+        "name": "Lubavitch in Uzbekistan & Central Asia",
+        "rabbi": "Abba D. Gurevitch",
+        "phone": "+998 71 152 5978",
+        "address": "30 Shokhzhakhon Street, Tashkent, 100100 Uzbekistan",
+        "url": "https://www.lubavitch.com/centers/117887"
+      }
+    ]
+  },
+  {
+    "country": "AE",
+    "city": "Dubaï",
+    "lat": 25.2,
+    "lon": 55.27,
+    "centers": [
+      {
+        "name": "Jewish Community Center - Dubai",
+        "rabbi": "Levi Duchman",
+        "phone": "+971 56 958 2971",
+        "address": "Dubai, United Arab Emirates",
+        "url": "https://www.chabad.org/jewish-centers/4920147/Dubai/Synagogue/Jewish-Community-Center-Dubai"
+      }
+    ]
+  },
+  {
+    "country": "QA",
+    "city": "Doha",
+    "lat": 25.29,
+    "lon": 51.53,
+    "centers": [
+      {
+        "name": "Communauté juive du Qatar",
+        "rabbi": "Eli Chitrik",
+        "phone": "",
+        "address": "Doha, Qatar",
+        "url": "https://anash.org/qatar-chabad-holds-first-public-menorah-lighting/"
+      }
+    ]
+  },
+  {
+    "country": "IN",
+    "city": "Mumbai",
+    "lat": 18.92,
+    "lon": 72.83,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Mumbai",
+        "rabbi": "Israel Kozlovsky",
+        "phone": "+91 976 906 0840",
+        "address": "Nariman House, 5 Hormustji Street. opp 4th Pasta Lane, Mumbai, Maharashtra, 400-005 India",
+        "url": "https://www.chabad.org/jewish-centers/118651/Mumbai/Synagogue/ChabadLubavitch-of-Mumbai"
+      }
+    ]
+  },
+  {
+    "country": "IN",
+    "city": "New Delhi",
+    "lat": 28.63,
+    "lon": 77.22,
+    "centers": [
+      {
+        "name": "Chabad of Delhi",
+        "rabbi": "Akiva Soudry",
+        "phone": "+91 965 4431 770",
+        "address": "T-432 (5090) Main Bazaar, Pahar Ganj, New Delhi 110055",
+        "url": "https://www.chabaddelhi.com/en/Contact_Us"
+      }
+    ]
+  },
+  {
+    "country": "NP",
+    "city": "Katmandou",
+    "lat": 27.72,
+    "lon": 85.32,
+    "centers": [
+      {
+        "name": "Chabad House of Kathmandu",
+        "rabbi": "Chezky Lifshitz",
+        "phone": "+977 98 4092 6559",
+        "address": "Gha-2-516-4, Thamel, Kathmandu, Nepal",
+        "url": "https://fr.chabad.org/jewish-centers/118561/Thamel/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "LK",
+    "city": "Colombo",
+    "lat": 6.93,
+    "lon": 79.86,
+    "centers": [
+      {
+        "name": "Chabad de Colombo",
+        "rabbi": "Shneur Maidanchik",
+        "phone": "+94 77 340 9048",
+        "address": "Colombo, Sri Lanka",
+        "url": "https://chabadsrilanka.org/en/"
+      }
+    ]
+  },
+  {
+    "country": "TH",
+    "city": "Bangkok",
+    "lat": 13.76,
+    "lon": 100.5,
+    "centers": [
+      {
+        "name": "Chabad of Bangkok - Ohr Menachem",
+        "rabbi": "Nechemya Wilhelm",
+        "phone": "+66 2 629 2770",
+        "address": "18 Phra Athit Road, Khwaeng Chana Songkhram, Bangkok, 10200 Thailand",
+        "url": "https://www.chabad.org/jewish-centers/118405/Bangkok/Synagogue/Chabad-of-Bangkok-Ohr-Menachem"
+      }
+    ]
+  },
+  {
+    "country": "TH",
+    "city": "Phuket",
+    "lat": 7.9,
+    "lon": 98.3,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Phuket",
+        "rabbi": "Sholom Dovber Glitzenstein",
+        "phone": "+66 8 1110 5209",
+        "address": "9/6 Rat-u-thit 200 Pee Road, Patong, Kathu, Phuket, 83150 Thailand",
+        "url": "https://fr.chabad.org/jewish-centers/564778/Phuket/Synagogue/Chabad-Lubavitch-of-Phuket"
+      }
+    ]
+  },
+  {
+    "country": "TH",
+    "city": "Chiang Mai",
+    "lat": 18.79,
+    "lon": 98.99,
+    "centers": [
+      {
+        "name": "Chabad of Chiang Mai",
+        "rabbi": "Yossi Pikel",
+        "phone": "+66 5 327 9015",
+        "address": "189/15 Chang-Klan Road, Between Empress Hotel and Shangri-la Hotel, Chiang Mai, 50100 Thailand",
+        "url": "https://www.chabad.org/jewish-centers/118404/Chiang-Mai/Israeli-Center/Chabad-of-Chiang-Mai"
+      }
+    ]
+  },
+  {
+    "country": "TH",
+    "city": "Koh Samui",
+    "lat": 9.53,
+    "lon": 100.05,
+    "centers": [
+      {
+        "name": "Chabad of Koh Samui",
+        "rabbi": "Shmuel Frenkel",
+        "phone": "+972 53 770 9061",
+        "address": "15, 15, Maret, Koh Samui, 84310 Thailand",
+        "url": "https://fr.chabad.org/jewish-centers/7407963/Koh-Samui/Chabad-of-Koh-Samui"
+      },
+      {
+        "name": "Chabad of Koh Samui",
+        "rabbi": "Mendy Goldshmid",
+        "phone": "+66 81 824 0588",
+        "address": "Chaweng Beach Moo 3 39\\8 T.Bophut, Koh Samui, Surat Thani, 84320 Thailand",
+        "url": "https://fr.chabad.org/jewish-centers/164331/Koh-Samui/Israeli-Center/Chabad-of-Koh-Samui"
+      }
+    ]
+  },
+  {
+    "country": "KH",
+    "city": "Phnom Penh",
+    "lat": 11.56,
+    "lon": 104.93,
+    "centers": [
+      {
+        "name": "Chabad Cambodia",
+        "rabbi": "Bentzion Butman",
+        "phone": "+855 85 807 205",
+        "address": "419 Preah Sisowath Quay, Khan Daun Penh, Phnom Penh, 12600 Cambodia",
+        "url": "https://www.chabad.org/jewish-centers/992232/Phnom-Penh/Synagogue/Chabad-Cambodia"
+      }
+    ]
+  },
+  {
+    "country": "VN",
+    "city": "Hô Chi Minh-Ville",
+    "lat": 10.78,
+    "lon": 106.7,
+    "centers": [
+      {
+        "name": "Chabad of Vietnam",
+        "rabbi": "Menachem Hartman",
+        "phone": "+84 28 39100181",
+        "address": "5A (villa) Nguyen Dinh Chieu St. Saigon Ward, District 1, Ho Chi Minh City, Vietnam",
+        "url": "https://www.lubavitch.com/centers/420832"
+      }
+    ]
+  },
+  {
+    "country": "VN",
+    "city": "Hanoï",
+    "lat": 21.03,
+    "lon": 105.85,
+    "centers": [
+      {
+        "name": "Chabad of Hanoi",
+        "rabbi": "Levi Laine",
+        "phone": "+84 83 872 8225",
+        "address": "98 Ð. Tô Ngọc Vân 3rd Floor, Hanoi, Vietnam",
+        "url": "https://www.lubavitch.com/centers/2547475"
+      }
+    ]
+  },
+  {
+    "country": "SG",
+    "city": "Singapour",
+    "lat": 1.3,
+    "lon": 103.85,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch de Singapour",
+        "rabbi": "Mordechai Abergel",
+        "phone": "+65 6 332 3012",
+        "address": "24, Waterloo Street, Singapore, 187950 Singapore",
+        "url": "https://www.lubavitch.com/centers/118003"
+      }
+    ]
+  },
+  {
+    "country": "PH",
+    "city": "Manille",
+    "lat": 14.56,
+    "lon": 121.03,
+    "centers": [
+      {
+        "name": "Chabad House Manila",
+        "rabbi": "Yosef Yitzchak HaLevi Levi",
+        "phone": "+63 917 825 5770",
+        "address": "2862 East Zobel, Makati, Metro Manila",
+        "url": "https://chabad.ph/manila/en/chabad-house/"
+      }
+    ]
+  },
+  {
+    "country": "HK",
+    "city": "Hong Kong",
+    "lat": 22.28,
+    "lon": 114.16,
+    "centers": [
+      {
+        "name": "Chabad of Hong Kong",
+        "rabbi": "Mordechai Avtzon",
+        "phone": "+852 2523 9770",
+        "address": "7-9 Macdonnell Road, Hoover Court 1st Floor, Hong Kong, China",
+        "url": "https://www.chabad.org/jewish-centers/117857/Hong-Kong/Synagogue/Chabad-of-Hong-Kong"
+      }
+    ]
+  },
+  {
+    "country": "CN",
+    "city": "Pékin",
+    "lat": 39.9,
+    "lon": 116.41,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Beijing",
+        "rabbi": "Shimon Freundlich",
+        "phone": "+86 10 8470 8238",
+        "address": "Fang Yuan Xi Lu, next to the south gate of Si De Park Chao Yang District, Beijing, 100016 China",
+        "url": "https://www.lubavitch.com/centers/118511"
+      }
+    ]
+  },
+  {
+    "country": "CN",
+    "city": "Shanghai",
+    "lat": 31.23,
+    "lon": 121.47,
+    "centers": [
+      {
+        "name": "Shanghai Jewish Center",
+        "rabbi": "Shalom D. Greenberg",
+        "phone": "+86 21 6278 0225",
+        "address": "87 South ShuiCheng Road Villa #1, Shanghai, 200336 China",
+        "url": "https://www.lubavitch.com/centers/118285"
+      }
+    ]
+  },
+  {
+    "country": "CN",
+    "city": "Shenzhen",
+    "lat": 22.54,
+    "lon": 114.06,
+    "centers": [
+      {
+        "name": "Chabad of Shenzhen",
+        "rabbi": "Sholem Ber Chazan",
+        "phone": "+86 755 8207 0712",
+        "address": "B8, Lanyi Garden, South East Haibin Road Shekou, Shenzhen, Nanshan District 518001 China",
+        "url": "https://www.lubavitch.com/centers/358634"
+      }
+    ]
+  },
+  {
+    "country": "TW",
+    "city": "Taipei",
+    "lat": 25.04,
+    "lon": 121.56,
+    "centers": [
+      {
+        "name": "Chabad Taipei",
+        "rabbi": "Shlomi Tabib",
+        "phone": "+886 923 923 770",
+        "address": "No. 6, Alley 1, Lane 24, Section 3, Ren'ai Rd, Da’an District, Taipei City, 106 Taiwan",
+        "url": "https://www.lubavitch.com/centers/2850083"
+      }
+    ]
+  },
+  {
+    "country": "JP",
+    "city": "Tokyo",
+    "lat": 35.68,
+    "lon": 139.69,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch Tokyo-Japan",
+        "rabbi": "Mendi Sudakevich",
+        "phone": "+81 3 5789 2846",
+        "address": "1-5-23 Takanawa, Tokyo, Minato-ku, 108-0074 Japan",
+        "url": "https://www.chabad.org/jewish-centers/118403/Tokyo/Synagogue/Chabad-Lubavitch-TokyoJapan"
+      }
+    ]
+  },
+  {
+    "country": "KR",
+    "city": "Séoul",
+    "lat": 37.57,
+    "lon": 126.98,
+    "centers": [
+      {
+        "name": "The Chabad Jewish Community of Korea",
+        "rabbi": "Osher Litzman",
+        "phone": "+82 10 7 730 3770",
+        "address": "29 Jangmun-ro, Yongsan-Gu, Seoul, 04392 South Korea 장문로 29, 용산구, 04348 Korea",
+        "url": "https://www.chabad.org/jewish-centers/665144/Seoul/Synagogue/The-Chabad-Jewish-Community-of-Korea"
+      }
+    ]
+  },
+  {
+    "country": "AU",
+    "city": "Sydney",
+    "lat": -33.87,
+    "lon": 151.21,
+    "centers": [
+      {
+        "name": "CBDChabad Sydney",
+        "rabbi": "Danny Yaffe",
+        "phone": "+61 4 2515 2404",
+        "address": "Sydney, NSW, Australia",
+        "url": "https://www.chabad.org/jewish-centers/466657"
+      }
+    ]
+  },
+  {
+    "country": "AU",
+    "city": "Melbourne",
+    "lat": -37.81,
+    "lon": 144.96,
+    "centers": [
+      {
+        "name": "Chabad Jewish Community Centre",
+        "rabbi": "Shloimeh Nathanson",
+        "phone": "+61 3 9636 3321",
+        "address": "South Yarra, VIC, Australia",
+        "url": "https://www.chabad.org/jewish-centers/1022909/South-Yarra/Synagogue/Chabad-Jewish-Community-Centre"
+      }
+    ]
+  },
+  {
+    "country": "AU",
+    "city": "Perth",
+    "lat": -31.95,
+    "lon": 115.86,
+    "centers": [
+      {
+        "name": "Chabad of Western Australia",
+        "rabbi": "Shalom White",
+        "phone": "+61 8 9275 3500",
+        "address": "11 Garson Court, Perth, WA, 6062 Australia",
+        "url": "https://www.chabad.org/jewish-centers/273337/Perth/Synagogue/Chabad-of-Western-Australia"
+      }
+    ]
+  },
+  {
+    "country": "AU",
+    "city": "Brisbane",
+    "lat": -27.47,
+    "lon": 153.03,
+    "centers": [
+      {
+        "name": "Chabad Brisbane",
+        "rabbi": "Levi Jaffe",
+        "phone": "+61 7 3843 6770",
+        "address": "Brisbane, QLD, Australia",
+        "url": "https://fr.chabad.org/jewish-centers/118204/Brisbane/Synagogue/Chabad-Brisbane"
+      }
+    ]
+  },
+  {
+    "country": "NZ",
+    "city": "Auckland",
+    "lat": -36.85,
+    "lon": 174.76,
+    "centers": [
+      {
+        "name": "Chabad Hebrew NZ",
+        "rabbi": "Aharon Elyakim Hacohen",
+        "phone": "+64 2235 06622",
+        "address": "788 Remuera Road, Auckland, 1050 New Zealand",
+        "url": "https://fr.chabad.org/jewish-centers/5700888/Auckland/Synagogue/Chabad-Hebrew-NZ"
+      }
+    ]
+  },
+  {
+    "country": "NC",
+    "city": "Nouméa",
+    "lat": -22.27,
+    "lon": 166.45,
+    "centers": [
+      {
+        "name": "Chabad New Caledonia",
+        "rabbi": "Menachem Sabbach",
+        "phone": "+687 266 831",
+        "address": "4 Bis Rue du Capitaine Perraud, Nouméa, 98800 New Caledonia",
+        "url": "https://www.lubavitch.com/centers/3252539"
+      }
+    ]
+  },
+  {
+    "country": "MA",
+    "city": "Casablanca",
+    "lat": 33.57,
+    "lon": -7.59,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch au Maroc",
+        "rabbi": "Levi Banon",
+        "phone": "+212 5 22 26 90 37",
+        "address": "174 Boulevard Ziraoui, Casablanca, 20000 Morocco",
+        "url": "https://www.chabad.org/jewish-centers/117865"
+      }
+    ]
+  },
+  {
+    "country": "MA",
+    "city": "Marrakech",
+    "lat": 31.63,
+    "lon": -8,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch House – Beth Habad Marrakech",
+        "rabbi": "Chimon Lahiany",
+        "phone": "+212 674 955 563",
+        "address": "Rue Oued Eddahab Lotissement Errachidia, Marrakesh, 40000 Morocco",
+        "url": "https://www.lubavitch.com/centers/5100834"
+      }
+    ]
+  },
+  {
+    "country": "TN",
+    "city": "Tunis",
+    "lat": 36.81,
+    "lon": 10.18,
+    "centers": [
+      {
+        "name": "Chabad Loubavitch de Tunisie",
+        "rabbi": "",
+        "phone": "+216 71 782 536",
+        "address": "73 rue de Palestine, Tunis, Tunisie",
+        "url": "https://www.lubavitch.com/centers/117877"
+      }
+    ]
+  },
+  {
+    "country": "ZA",
+    "city": "Johannesburg",
+    "lat": -26.2,
+    "lon": 28.05,
+    "centers": [
+      {
+        "name": "Chabad House of Johannesburg",
+        "rabbi": "Dovid Masinter",
+        "phone": "+27 11 440 6600",
+        "address": "27 Aintree Avenue, Savoy Estate, Johannesburg, 2090 South Africa",
+        "url": "https://www.chabad.org/jewish-centers/118240/Savoy-Estate/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "ZA",
+    "city": "Le Cap",
+    "lat": -33.92,
+    "lon": 18.42,
+    "centers": [
+      {
+        "name": "Chabad Centre of Cape Town",
+        "rabbi": "Mendel Popack",
+        "phone": "+27 21 434 3740",
+        "address": "20 St. Johns Road, Sea Point, Cape Town, 8005 South Africa",
+        "url": "https://he.chabad.org/jewish-centers/117869/Cape-Town/Synagogue/Chabad-Centre-of-Cape-Town"
+      }
+    ]
+  },
+  {
+    "country": "KE",
+    "city": "Nairobi",
+    "lat": -1.29,
+    "lon": 36.82,
+    "centers": [
+      {
+        "name": "Jewish Center - Chabad of Kenya",
+        "rabbi": "Levi Yitzchak Notik",
+        "phone": "+254 799 770 770",
+        "address": "Nairobi, Kenya",
+        "url": "https://www.chabad.org/jewish-centers/6651789/Nairobi/Synagogue/Chabad-Lubavitch-of-Kenya"
+      }
+    ]
+  },
+  {
+    "country": "UG",
+    "city": "Kampala",
+    "lat": 0.35,
+    "lon": 32.58,
+    "centers": [
+      {
+        "name": "Chabad of Uganda",
+        "rabbi": "Moshe Raskin",
+        "phone": "+256 783 989 938",
+        "address": "Luthuli Avenu 118, Bugoloobi, Kampala, Uganda",
+        "url": "https://www.chabad.org/jewish-centers/3972088/Kampala/Synagogue/Chabad-of-Uganda"
+      }
+    ]
+  },
+  {
+    "country": "TZ",
+    "city": "Nungwi",
+    "lat": -5.73,
+    "lon": 39.3,
+    "centers": [
+      {
+        "name": "Chabad de Zanzibar",
+        "rabbi": "Mendi Neeman",
+        "phone": "+972 58 607 7050",
+        "address": "Nungwi, Zanzibar, Tanzanie",
+        "url": "https://chabadzanzibar.com/en/about/"
+      }
+    ]
+  },
+  {
+    "country": "ET",
+    "city": "Addis-Abeba",
+    "lat": 9.03,
+    "lon": 38.74,
+    "centers": [
+      {
+        "name": "Chabad d’Éthiopie",
+        "rabbi": "Eliyahou Habib",
+        "phone": "+251 90 123 3770",
+        "address": "Addis-Abeba, Éthiopie",
+        "url": "https://chabadethiopia.ravpage.co.il/member"
+      }
+    ]
+  },
+  {
+    "country": "RW",
+    "city": "Kigali",
+    "lat": -1.94,
+    "lon": 30.06,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Rwanda",
+        "rabbi": "Chaim Bar Sela",
+        "phone": "+250 785 638 767",
+        "address": "Kg 566 Street, Kigali, Rwanda",
+        "url": "https://fr.chabad.org/jewish-centers/4462618/Kigali/Synagogue/Chabad-Lubavitch-of-Rwanda"
+      }
+    ]
+  },
+  {
+    "country": "NG",
+    "city": "Abuja",
+    "lat": 9.06,
+    "lon": 7.43,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Nigeria",
+        "rabbi": "Israel Uzan",
+        "phone": "+234 81 6651 7796",
+        "address": "Jabi, Abuja Nigeria",
+        "url": "https://www.lubavitch.com/centers/1667024"
+      }
+    ]
+  },
+  {
+    "country": "GH",
+    "city": "Accra",
+    "lat": 5.6,
+    "lon": -0.19,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Ghana",
+        "rabbi": "Yisroel Noach Majesky",
+        "phone": "+233 54 329 0055",
+        "address": "Accra, Ghana",
+        "url": "https://www.chabad.org/jewish-centers/3059640/Accra/Synagogue/"
+      }
+    ]
+  },
+  {
+    "country": "CI",
+    "city": "Abidjan",
+    "lat": 5.35,
+    "lon": -4.02,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Côte-d’Ivoire",
+        "rabbi": "Yerachmiel Bensaid",
+        "phone": "+225 076 805 0000",
+        "address": "Cocody, Abidjan, Ivory Coast",
+        "url": "https://www.lubavitch.com/centers/4088988"
+      }
+    ]
+  },
+  {
+    "country": "AO",
+    "city": "Luanda",
+    "lat": -8.84,
+    "lon": 13.23,
+    "centers": [
+      {
+        "name": "Chabad Lubavitch of Angola",
+        "rabbi": "Levi itshak Chekly",
+        "phone": "+244 921 359 464",
+        "address": "Luanda, Angola",
+        "url": "https://it.chabad.org/jewish-centers/2756949/Luanda/Synagogue/Chabad-Lubavitch-of-Angola"
+      }
+    ]
+  },
+  {
+    "country": "CD",
+    "city": "Kinshasa",
+    "lat": -4.32,
+    "lon": 15.31,
+    "centers": [
+      {
+        "name": "Chabad-Lubavitch of Central Africa",
+        "rabbi": "Shlomo Bentolila",
+        "phone": "+243 848 406 000",
+        "address": "Kinshasa, RD Congo",
+        "url": "https://www.lubavitch.com/centers/117894"
+      }
+    ]
+  },
+  {
+    "country": "ZM",
+    "city": "Lusaka",
+    "lat": -15.4,
+    "lon": 28.28,
+    "centers": [
+      {
+        "name": "Chabad of Zambia",
+        "rabbi": "Mendy Hertzel",
+        "phone": "+1 718 213 9750",
+        "address": "Ibex Hill, Lusaka, Zambia",
+        "url": "https://he.chabad.org/jewish-centers/5626382/Lusaka/Synagogue/Chabad-of-Zambia"
+      }
+    ]
+  },
+  {
+    "country": "NA",
+    "city": "Windhoek",
+    "lat": -22.56,
+    "lon": 17.08,
+    "centers": [
+      {
+        "name": "Chabad of Namibia",
+        "rabbi": "Yosef Rachimi",
+        "phone": "+264 81 675 6951",
+        "address": "625 Nokeng Street, Windhoek, Namibie",
+        "url": "https://chabadnamibia.com/en/"
+      }
+    ]
+  },
+  {
+    "country": "MG",
+    "city": "Nosy Be",
+    "lat": -13.37,
+    "lon": 48.21,
+    "centers": [
+      {
+        "name": "Beth Habad de Madagascar",
+        "rabbi": "Nimrod Zouta",
+        "phone": "+972 54 580 9403",
+        "address": "Nosy Be, Madagascar",
+        "url": "https://kipaonmap.com/madagascar/chabad/"
+      }
+    ]
+  },
+  {
+    "country": "MU",
+    "city": "Grand Baie",
+    "lat": -20.01,
+    "lon": 57.58,
+    "centers": [
+      {
+        "name": "Chabad Mauritius",
+        "rabbi": "Laima Barber",
+        "phone": "+230 5490 2362",
+        "address": "Grand Baie, Maurice",
+        "url": "https://www.lubavitch.com/centers/africa/mauritius/grand-baie/"
+      }
+    ]
+  },
+  {
+    "country": "RE",
+    "city": "Saint-Denis",
+    "lat": -20.88,
+    "lon": 55.45,
+    "centers": [
+      {
+        "name": "Chabad La Réunion",
+        "rabbi": "Menahem Mendel Sibony",
+        "phone": "+262 693 45 04 55",
+        "address": "6 Rue Du Four à Chaux, Saint-Denis, 97400 Réunion",
+        "url": "https://www.lubavitch.com/centers/4379754"
+      }
+    ]
+  },
+  {
+    "country": "LA",
+    "city": "Luang Prabang",
+    "lat": 19.88,
+    "lon": 102.14,
+    "centers": [
+      {
+        "name": "Chabad of Luang Prabang",
+        "rabbi": "Moishi Belinov",
+        "phone": "+972 54 866 8526",
+        "address": "Ban Visoun Oupparath Xiengkong Road, Luang Prabang, 01000 Laos",
+        "url": "https://www.jewishthailand.com/templates/articlecco_cdo/aid/913657/jewish/Laos.htm"
+      }
+    ]
+  },
+  {
+    "country": "CN",
+    "city": "Canton",
+    "lat": 23.13,
+    "lon": 113.26,
+    "centers": [
+      {
+        "name": "Chabad of Guangzhou",
+        "rabbi": "Eli Rozenberg",
+        "phone": "+86 137 1050 5049",
+        "address": "Guangzhou, Chine",
+        "url": "https://www.lubavitch.com/centers/176735"
+      }
+    ]
+  },
+  {
+    "country": "UY",
+    "city": "Punta del Este",
+    "lat": -34.96,
+    "lon": -54.95,
+    "centers": [
+      {
+        "name": "Beit Jabad - Punta del Este",
+        "rabbi": "Eliezer Shemtov",
+        "phone": "+598 96 613 770",
+        "address": "Punta Del Este, Maldonado, Uruguay",
+        "url": "https://www.chabad.org/jewish-centers/119075/Punta-Del-Este/Synagogue/Beit-Jabad-Punta-del-Este"
+      }
+    ]
+  }
+]
