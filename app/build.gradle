@@ -8,8 +8,8 @@ android {
         applicationId 'org.tehilimone.app.live'
         minSdk 26
         targetSdk 36
-        versionCode 21
-        versionName '0.15.0'
+        versionCode 22
+        versionName '0.15.1'
         buildConfigField 'String', 'WEB_URL', '"' + url + '"'
     }
     buildTypes { debug { debuggable false } }
@@ -30,7 +30,7 @@ tasks.register('preparePlayAssets', Sync) {
         filteringCharset = 'UTF-8'
         filter { String line ->
             line.replace("original=load('original8',false)", "original=false")
-                .replace('if(!sections)original=true',"""if(!sections){\$('app').innerHTML=btn('‹ Accueil',"go('home')")+' Sidour indisponible.';return}""")
+                .replace('if(!sections)original=true',"""if(!sections){\$('app').innerHTML='Sidour indisponible.';return}""")
                 .replace('<button onclick="flipBook()"','<button hidden style="display:none" onclick="flipBook()"')
                 .replace('Consulte les pages originales en cas de doute.', 'Consulte le texte source en cas de doute.')
         }

@@ -29,12 +29,30 @@ if(browser){
        if(box.x<0||box.x+box.width>92)throw Error('Clipped title '+label.textContent+' '+box.width)
      }
      const ok=overflow<=1&&!collision&&!covered&&globe.width>90&&rows===(w.innerWidth<=970?4:3)
-     for(const section of ['dvar','hub','pick','browse','birthdays','wish']){
+     const nav=()=>{
+       const back=get('#navBack'),home=get('#navHome'),bar=get('#routeNav')
+       if(back.width<44||home.width<44||bar.top!==0||back.right>home.left||home.right>w.innerWidth||back.left<0||d.querySelector('#routeNav').scrollWidth>w.innerWidth+1)throw Error('Navigation width')
+       if(w.getComputedStyle(d.querySelector('#routeNav')).position!=='fixed')throw Error('Navigation scroll')
+     }
+     const start=()=>{
+       d.querySelector('#navHome').click()
+       if(!d.querySelector('#earth')||!d.querySelector('#routeNav').hidden)throw Error('Accueil')
+     }
+     if(!d.querySelector('#routeNav').hidden)throw Error('Redundant home bar')
+     for(const section of ['dvar','hub','pick','browse','birthdays','wish','settings','city','book']){
        w.go(section)
+       nav()
        if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Overflow '+section)
      }
+     start()
+     // Check that a real shortcut returns to the right calendar tab.
+     w.calendarView('day');w.calendarView('more')
+     d.querySelector('.calShortcuts button').click();nav()
+     d.querySelector('#navBack').click()
+     if(!d.querySelector('.calShortcuts'))throw Error('Sidour return route')
+     d.querySelector('.calPlace').click();start()
      if(html.includes('/*globeData*/[')){
-       w.go('globe')
+       w.go('globe');nav()
        if(get('#atEarth').width<200||get('#atEarth').height<150)throw Error('Globe hidden')
        if(d.documentElement.scrollWidth>w.innerWidth+1||d.querySelector('#atPanel').scrollWidth>get('#atPanel').width+1)throw Error('Globe layout')
        d.querySelector('#atList').click()
@@ -44,8 +62,13 @@ if(browser){
        search.dispatchEvent(new w.Event('input'))
        d.querySelector('[data-city]').click()
        if(d.querySelector('.atTitle h2').textContent!=='Netanya'||!d.querySelector('.atRabbi').textContent.includes('Rav ')||!d.querySelector('a[href^="tel:+972"]'))throw Error('City contact')
+       d.querySelector('#navBack').click()
+       if(d.querySelector('#atQuery').value!=='Natanya'||!d.querySelector('[data-city]'))throw Error('Lost globe search')
+       start()
      }
      w.go('browse')
+     d.querySelector('.psGrid button').click();nav()
+     d.querySelector('#navBack').click()
      if(d.querySelectorAll('.psGrid button').length!==150)throw Error('Missing chapters')
      results.push([width,overflow,rows,collision,covered,ok?'PASS':'FAIL'])
     }catch(e){results.push([width,String(e),'FAIL'])}

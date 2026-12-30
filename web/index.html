@@ -1,13 +1,12 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>together יחד</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=18" type="image/svg+xml"><meta name="theme-color" content="#102b48"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="together יחד"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#132639;background:#faf6ec;font:16px/1.5 system-ui,sans-serif}body.sky{color:white;background:radial-gradient(ellipse 51% 68% at 135% 53%,#081526 80%,#184067 91%,#77d6ff 96%,#296292 97%,transparent 100%),radial-gradient(1px 1px at 37px 22px,#fff9,transparent) 0 0/113px 89px,radial-gradient(1px 1px at 5px 8px,#93ceff,transparent) 0 0/83px 123px,linear-gradient(145deg,#071122,#102a43 65%,#040b18) fixed;min-height:100vh}
-main{margin:auto;max-width:660px;padding:14px;text-align:center}button,select,input,a{font:inherit;color:inherit;border:1px solid #879db561;background:#7aa1c618;min-height:46px;border-radius:14px;padding:9px 13px;cursor:pointer;text-decoration:none}button:active,a:active{background:#ac813f55}a{display:block;margin:10px 0}h1,h2{font: bold 26px Georgia,serif;margin:16px 0 6px}.sky h1{color:#ffe8ad;font-size:clamp(30px,9vw,46px)}.sky h2{font-size:29px;margin:4px}.sky input{color-scheme:dark}small{display:block;font-size:13px;opacity:.85}section:not(:empty),details{background:#809ebe14;padding:13px;border:1px solid #9ec5ea42;border-radius:20px;margin:12px 0}.sky section{background:#0c2036db}.gold{color:#ffe2a4}.row,.book-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.row>*{flex:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid>*{margin:0;text-align:left;background:#102941ed;padding:13px;font-weight:600}.grid small{font-weight:400;color:#b5d6ee}.grid b{display:block;color:#f4d496;font:25px Georgia;margin-bottom:5px}.grid :first-child{grid-column:span 2}.grid :first-child b{float:right}.scan{width:100%;display:block;margin:10px auto}.card{padding:0!important}summary{cursor:pointer}.read{font:var(--size,28px)/1.85 serif;text-align:right;background:white;padding:14px;border-radius:12px}.read span{font:14px system-ui;color:#80642b}header{position:sticky;top:0;background:#faf6ec;padding:6px 0;z-index:1}input{max-width:100%}#results button{display:block;width:100%;margin:6px 0}.bar{display:flex;justify-content:space-between;gap:4px;align-items:center}.bar button{font-size:22px}.bar input{min-width:0;width:156px;padding:5px}footer{margin:22px 0;overflow-wrap:anywhere}p{margin:8px 0}.sky .date{color:#a3dbff;margin:16px 0 0}.sky summary{color:#c7e7ff}
-.player{background:#fffaf1!important;border:1px solid #d3bf96!important}.player .row:first-child button{background:#113858;color:white}.player .row{margin:5px 0}.player select{display:block;width:100%;margin:5px 0}.player details{padding:7px}.player input{vertical-align:middle}.player button:disabled{opacity:.45}.spoken{background:#ffe39e;border-radius:5px}article{text-align:left;line-height:1.8;font-size:20px;margin:18px 4px}header{flex-wrap:nowrap!important}header button{padding:7px 10px}.read .tr{display:block;font:18px/1.6 system-ui;text-align:left;margin:6px 0 18px;color:#29435d}body.playing{padding-bottom:100px}body.playing .transport{position:fixed;bottom:0;left:0;right:0;background:#fcf6e9;z-index:5;padding:4px 14px 10px;border-top:1px solid #ccb383}body.playing .transport .row{max-width:550px;margin:auto}body.playing .transport small{margin-top:4px}
+main{margin:auto;max-width:660px;padding:14px;text-align:center}button,select,input,a{font:inherit;color:inherit;border:1px solid #879db561;background:#7aa1c618;min-height:46px;border-radius:14px;padding:9px 13px;cursor:pointer;text-decoration:none}button:active,a:active{background:#ac813f55}a{display:block;margin:10px 0}h1,h2{font: bold 26px Georgia,serif;margin:16px 0 6px}.sky h1{color:#ffe8ad;font-size:clamp(30px,9vw,46px)}.sky h2{font-size:29px;margin:4px}.sky input{color-scheme:dark}small{display:block;font-size:13px;opacity:.85}section:not(:empty),details{background:#809ebe14;padding:13px;border:1px solid #9ec5ea42;border-radius:20px;margin:12px 0}.sky section{background:#0c2036db}.gold{color:#ffe2a4}.row,.book-controls{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.row>*{flex:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.grid>*{margin:0;text-align:left;background:#102941ed;padding:13px;font-weight:600}.grid small{font-weight:400;color:#b5d6ee}.grid b{display:block;color:#f4d496;font:25px Georgia;margin-bottom:5px}.grid :first-child{grid-column:span 2}.grid :first-child b{float:right}.scan{width:100%;display:block;margin:10px auto}.card{padding:0!important}summary{cursor:pointer}.read{font:var(--size,28px)/1.85 serif;text-align:right;background:white;padding:14px;border-radius:12px}.read span{font:14px system-ui;color:#80642b}input{max-width:100%}#results button{display:block;width:100%;margin:6px 0}.bar{display:flex;justify-content:space-between;gap:4px;align-items:center}.bar button{font-size:22px}.bar input{min-width:0;width:156px;padding:5px}footer{margin:22px 0;overflow-wrap:anywhere}p{margin:8px 0}.sky .date{color:#a3dbff;margin:16px 0 0}.sky summary{color:#c7e7ff}
+.player{background:#fffaf1!important;border:1px solid #d3bf96!important}.player .row:first-child button{background:#113858;color:white}.player .row{margin:5px 0}.player select{display:block;width:100%;margin:5px 0}.player details{padding:7px}.player input{vertical-align:middle}.player button:disabled{opacity:.45}.spoken{background:#ffe39e;border-radius:5px}article{text-align:left;line-height:1.8;font-size:20px;margin:18px 4px}.read .tr{display:block;font:18px/1.6 system-ui;text-align:left;margin:6px 0 18px;color:#29435d}body.playing{padding-bottom:100px}body.playing .transport{position:fixed;bottom:0;left:0;right:0;background:#fcf6e9;z-index:5;padding:4px 14px 10px;border-top:1px solid #ccb383}body.playing .transport .row{max-width:550px;margin:auto}body.playing .transport small{margin-top:4px}
 
 body.praying{overflow:hidden;background:#fbf7ef}
 .praying main{display:flex;flex-direction:column;max-width:920px;height:100vh;height:100dvh;padding:0;overflow:hidden}
-.praying header{position:static;display:flex;padding:6px 10px;align-items:center;gap:8px;border-bottom:1px solid #dccfb8}
-.praying header strong{flex:1;font:600 20px Georgia}
+
 .praying button,.praying select{min-height:42px;border-radius:12px;padding:7px 10px;font-size:15px}
 .praying button[aria-pressed=true]{background:#103650;color:white;border-color:#103650}
 #office,.readerTools{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px}
@@ -30,10 +29,10 @@ body.praying{overflow:hidden;background:#fbf7ef}
 .praying footer{margin:0;padding:5px 9px;display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid #d9ccba}
 .praying footer a{margin:0;min-height:auto;font-size:14px;padding:8px}
 .praying footer small{flex:1}
-@media(max-width:355px){.praying header strong{font-size:16px}.praying button{padding:6px 7px;font-size:14px}#office,.readerTools{gap:4px;padding-inline:5px}}
-@media(max-height:490px){.praying footer{display:none}.praying header{padding:2px 8px}.praying button,.praying select{min-height:34px;padding:4px 8px}#office{padding:2px 10px}}
+@media(max-width:355px){.praying button{padding:6px 7px;font-size:14px}#office,.readerTools{gap:4px;padding-inline:5px}}
+@media(max-height:490px){.praying footer{display:none}.praying button,.praying select{min-height:34px;padding:4px 8px}#office{padding:2px 10px}}
 dialog{max-width:min(92vw,460px);border:none;border-radius:20px;color:#162c40}dialog::backdrop{background:#001c31aa}
-.praying header strong{min-width:0}.praying #paper{padding:0}.praying #prayers p{white-space:pre-line}
+.praying #paper{padding:0}.praying #prayers p{white-space:pre-line}
 .portion{margin:16px 0;padding:14px;border:1px solid #d3bf96;border-radius:18px;background:#fffdf8}.portion select{max-width:100%}.portion progress{width:90%;accent-color:#146558}#verses section{border-top:1px solid #decfb5;padding:14px 2px;text-align:left}#verses [lang=he]{font:28px/1.8 serif;text-align:right}#verses [lang=fr]{font:20px/1.55 Georgia,serif;margin-top:6px}
 #prayers .indication{font:clamp(16px,.7em,26px)/1.55 system-ui;color:#513d20;text-align:left;background:#f7f0df;border-inline-start:3px solid #bc9353;padding:.7em;border-radius:9px;margin:.75em 0}
 #prayers .indication details{margin:5px 0 0;padding:0;border:0;background:none;text-align:left;font-size:.9em}
@@ -187,7 +186,6 @@ body.psHub{background:#303938;color:#fff;color-scheme:dark;--blue:#45c6f3}
 .psTop{gap:6px;padding:10px max(6px,calc((100% - 720px)/2));background:#202121}
 .psTop strong{flex:1;text-align:left;color:var(--blue);text-transform:uppercase;font-size:clamp(15px,4.5vw,21px)}
 .psTop button,.psTabs button{background:none;box-shadow:none;border:0;border-radius:0;min-width:44px;padding:6px;display:grid;place-items:center}
-.psTop button:first-child{font:32px/1 system-ui}
 .psTabs button{flex:1;max-width:360px;text-transform:uppercase;min-height:54px;font-size:15px;font-weight:600;color:#c1cbca;border-bottom:5px solid transparent}
 .psTabs button[aria-current=true]{border-color:var(--blue);color:white}
 .psBody{width:min(86%,580px);margin:clamp(22px,4vh,42px) auto;display:grid;gap:16px;font-size:clamp(17px,4.7vw,20px)}
@@ -339,10 +337,7 @@ body.atlas{background:#061228;color:#f4f8ff;--sand:#ffe1a5;--muted:#aac8e2;--hai
 .atlas :focus-visible{outline:2px solid var(--sand);outline-offset:-3px}
 .atlas [hidden]{display:none!important}
 .atlas button:disabled{opacity:.46}
-.atHead{display:flex;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,42px);border-bottom:1px solid var(--hair);background:#0a1e38;gap:14px}
-.atHead h1{margin:0;font:600 clamp(23px,2.9vw,33px)/1.15 Georgia,serif;flex:1;letter-spacing:-.4px;color:var(--sand)}
-.atHead #atList{font-weight:550;font-size:15px}
-.atHead #atBack{padding:0;border-radius:50%}
+
 .atLayout{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr minmax(355px,1fr)}
 .atVisual{isolation:isolate;overflow:hidden;position:relative;min-height:0;min-width:0;background:radial-gradient(1px 1px at 17px 12px,#cbebffab,transparent) 0 0/73px 77px,radial-gradient(1.34px 1.34px at 47px 23px,#f5e1b385,transparent) 0 0/121px 159px,radial-gradient(1px 1px at 38px 59px,#a3ccff85,transparent) 0 0/53px 101px,radial-gradient(ellipse at 50% 43%,#183d68 5%,#0c2344 46%,#061228 84%)}
 #atEarth{width:100%;height:100%;display:block;touch-action:none;cursor:grab;position:absolute;inset:0;user-select:none;-webkit-user-select:none}
@@ -388,7 +383,7 @@ body.atlas{background:#061228;color:#f4f8ff;--sand:#ffe1a5;--muted:#aac8e2;--hai
 @media(hover:hover){.atlas .atRow:hover,.atlas button:hover:not(:disabled),.atlas a:hover{filter:brightness(1.14);background-color:#2b5076}}
 @media(max-width:800px) and (orientation:portrait),(max-width:640px){
  .atLayout{display:flex;flex-direction:column}
- .atHead{padding:8px 14px;gap:11px}
+ 
  .atVisual{height:clamp(176px,39vh,520px);height:clamp(150px,39dvh,520px);flex-shrink:0}
  .atPane{flex:1;padding:12px 13px 0;border:1px solid var(--hair);border-width:1px 0 0;border-radius:22px 22px 0 0}
  .atTools{right:9px;gap:4px}.atTools button{width:40px;min-width:40px;min-height:41px;border-radius:13px}
@@ -400,20 +395,68 @@ body.atlas{background:#061228;color:#f4f8ff;--sand:#ffe1a5;--muted:#aac8e2;--hai
  .atCard p{margin:7px 0 11px}
 }
 @media(max-width:365px){
- .atHead h1{font-size:21px}.atHead{gap:9px;padding-inline:10px}
+ 
  .atActions a,.atActions button{font-size:13px;gap:4px}
  .atCard{padding:12px}
 }
 @media(max-height:525px) and (min-width:500px){
  .atLayout{display:grid;grid-template-columns:1fr 1.1fr}
- .atVisual{height:auto}.atHead{padding:4px 12px}.atHead h1{font-size:22px}
+ .atVisual{height:auto}
  .atPane{padding:8px 10px 0;border-radius:0}.atTools{right:7px}
  .atTip{font-size:11px;bottom:3px}.atActions a,.atActions button{font-size:12px}
 }
-@media(max-height:500px) and (max-width:499px){.atVisual{height:26dvh}.atTools{flex-direction:row;top:auto;bottom:3px;right:4px;transform:none}.atTools #atReset{margin:0}.atTip{display:none}.atHead{padding:4px 10px}}
+@media(max-height:500px) and (max-width:499px){.atVisual{height:26dvh}.atTools{flex-direction:row;top:auto;bottom:3px;right:4px;transform:none}.atTools #atReset{margin:0}.atTip{display:none}}
 @media(max-height:340px) and (max-width:499px){.atVisual{display:none}}
 
-</style><body class="sky"><main id="app"></main><script>
+/* Keep both exits available while a chapter, list or map scrolls. */
+:root{--navHeight:calc(60px + env(safe-area-inset-top,0px));scroll-padding-top:var(--navHeight)}
+body:not(.sky){padding-top:var(--navHeight)}
+#routeNav[hidden]{display:none}
+#routeNav{position:fixed;inset:0 0 auto;z-index:20;height:var(--navHeight);padding-top:env(safe-area-inset-top,0px);color:#f5f9ff;background:linear-gradient(110deg,#0a1d36,#123458);box-shadow:0 1px 0 #82b7de40,0 3px 14px #03142c1c}
+#routeNav .navLine{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;margin:auto;max-width:1110px;padding:0 clamp(9px,3vw,24px)}
+#routeNav button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;gap:6px;box-shadow:none;border-radius:14px;border:1px solid #99c3e451;color:#fff;background:#193958;font:600 15px/1.15 system-ui,sans-serif;padding:6px 12px;white-space:nowrap;touch-action:manipulation}
+#routeNav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#routeNav #navHome{background:linear-gradient(120deg,#ffe8ba,#f8ce8d);border-color:#ffe1aa;color:#112b46}
+#routeNav button:focus-visible{outline:3px solid #81ddff;outline-offset:1px}
+#routeNav button:active{filter:brightness(1.18);transform:translateY(1px)}
+#routeNav .navCenter,#navActions{display:flex;align-items:center;justify-content:center;min-width:0;gap:5px}
+#navTitle{font:600 clamp(17px,4.75vw,22px)/1.1 Georgia,serif;color:#ffe4b4;text-align:center;overflow-wrap:anywhere}
+#navActions:empty{display:none}
+#routeNav #navActions button{background:#08203c94;padding:5px 8px;font-size:15px}
+#routeNav #navActions button:disabled{opacity:.6}
+#navActions:not(:empty){margin-left:9px}
+#navActions .shortLabel{display:none}
+#routeNav + main .savePs{top:calc(var(--navHeight) + 5px)}
+body.praying main,body.atlas main{height:calc(100vh - var(--navHeight));height:calc(100dvh - var(--navHeight))}
+.atlas #atList{position:absolute;top:10px;left:12px;font-size:14px;font-weight:600;background:#0c2646ef;gap:6px;padding:6px 11px;box-shadow:0 2px 8px #0002}
+.calTools .calPlace{max-width:calc(100% - 50px)}
+@media(max-width:580px){
+ #navActions:not(:empty){margin-left:0}
+ #routeNav .hasTools #navTitle{display:none}
+ #routeNav button{padding-inline:10px}
+ #navActions .shortLabel{display:inline}
+ #navActions .longLabel{display:none}
+}
+@media(max-width:369px){
+ #routeNav .navLine{padding-inline:5px;gap:3px}
+ #routeNav button{padding-inline:6px;font-size:14px;gap:4px}
+ #routeNav svg{width:17px;height:17px}
+ #navTitle{font-size:16px}
+ #navActions{gap:3px}
+}
+@media(max-width:289px){#routeNav button svg{display:none}}
+@media(max-height:490px){
+ :root{--navHeight:calc(50px + env(safe-area-inset-top,0px))}
+ .atlas #atList{left:5px;top:5px;min-height:36px}
+}
+
+</style><body class="sky"><nav id="routeNav" aria-label="Navigation principale" hidden>
+ <div class="navLine">
+  <button type="button" id="navBack" onclick="togetherBack()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Retour</button>
+  <div class="navCenter"><strong id="navTitle"></strong><div id="navActions"></div></div>
+  <button type="button" id="navHome" onclick="toHome()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>Accueil</button>
+ </div>
+</nav><main id="app"></main><script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},load=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}
 const words=f=>f,t=k=>({morning:'Cha’harit',afternoon:'Min’ha',evening:'Arvit'})[k],btn=(label,action)=>'<button onclick="'+action+'">'+esc(label)+'</button>'
@@ -541,8 +584,9 @@ function displayBook(at){
  const content=original?'<div id="leaves" style="width:'+100*scale+'%">'+options.map((label,i)=>'<figure data-page="'+(i+1)+'" data-unit="'+i+'"><img loading="lazy" decoding="async" width="450" height="'+(i===0?616:748)+'" src="/siddur/'+(i+1)+'.png" alt="'+label+'"></figure>').join('')+'</div>':
  '<div id="prayers" dir="rtl" lang="he" style="font-size:'+fontPt+'px"><div class="guide" dir="ltr">Sidour ‘Habad · Semaine<br>Indications résumées en français</div><div dir="ltr">'+prayerNotes(key)+'</div>'+
  sections.map(([k,lines],i)=>'<h2 dir="auto" data-unit="'+i+'">'+esc(labels[k]||k)+'</h2>'+lines.map(s=>sidourLine(s,i)).join('')).join('')+'</div>'
- $('app').innerHTML=`<header><button onclick="go('home')" aria-label="Retour au calendrier">‹ Accueil</button><strong>Sidour</strong><button onclick="flipBook()" ${prayerData?'':'disabled'}>${original?'Mode texte':'Pages originales'}</button></header>
- <div id="office">${titles.map((s,i)=>'<button aria-pressed="'+(i===office)+'" onclick="changeOffice('+i+')">'+s+'</button>').join('')}</div>
+ $('navActions').innerHTML=`<button onclick="flipBook()" ${prayerData?'':'disabled'} aria-label="${original?'Mode texte':'Pages originales'}"><span class="shortLabel">${original?'Texte':'Pages'}</span><span class="longLabel">${original?'Mode texte':'Pages originales'}</span></button>`
+ $('navTitle').parentElement.classList.toggle('hasTools',!!$('navActions').querySelector('button:not([hidden])'))
+ $('app').innerHTML=`<div id="office">${titles.map((s,i)=>'<button aria-pressed="'+(i===office)+'" onclick="changeOffice('+i+')">'+s+'</button>').join('')}</div>
  <div class="readerTools"><select id="jump" aria-label="Aller à" onchange="jumpTo(this.value)">${options.map((v,i)=>'<option value="'+i+'">'+esc(v)+'</option>').join('')}</select>
  <button aria-label="Réduire" onclick="magnify(-1)">A−</button><button aria-label="Taille initiale" id="level" onclick="setMagnification(original?1:29)">${original?Math.round(scale*100)+' %':fontPt+' px'}</button><button aria-label="Agrandir" onclick="magnify(1)">A+</button></div>
  <div id="paper" class="${original?'':'textMode'}" tabindex="0">${content}</div>
@@ -581,8 +625,12 @@ function daily(k){
 const api=async (name,args={})=>{const r=await fetch('/api/library/'+name+'?'+new URLSearchParams(args),{signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();return r.json()}
 function choose(i){
  city=choices[i];save('city6',city)
- if(calCityReturn){calCityReturn=false;page='calendar';calTab='day'}
- else {manual='';page='home'}
+ const calendar=routeTrail[routeTrail.length-1]?.page==='calendar'
+ routeTrail.length=0
+ if(calendar){
+  routeTrail.push({page:'home',y:0})
+  page='calendar';calTab='day'
+ }else {manual='';page='home'}
  refresh();scrollTo(0,0)
 }
 // Solar transit and hour angle, iterated at the event time (NOAA/Meeus).
@@ -871,7 +919,6 @@ function earth(canvas){
  stopEarth=()=>{cancelAnimationFrame(frame);observer?.disconnect();window.removeEventListener('resize',size);document.removeEventListener('visibilitychange',restart);reduce.removeEventListener?.('change',restart)}
 }
 
-
 // The build embeds the directory and map for offline use and legacy WebViews.
 let globeData=/*globeData*/null/*endGlobeData*/,sphereMap,atlasUI
 const globeRadian=Math.PI/180
@@ -1009,13 +1056,12 @@ function leaveGlobe(){
 async function showGlobe(){
  document.body.className='atlas'
  const box=$('app')
- const backButton='<button id="atBack" aria-label="Retour à l’accueil" onclick="leaveGlobe()">'+globeGlyph('back')+'</button>'
  if(!globeData){
-  box.innerHTML=backButton+'<p>Ouverture du globe…</p>'
+  box.innerHTML='<p>Ouverture du globe…</p>'
   try{
    globeData=await Promise.all(['beth-habad','earth-110m'].map(name=>asset(name)))
   }catch{
-   if(page==='globe')box.innerHTML=backButton+'<p>Impossible d’ouvrir le globe.</p><button onclick="showGlobe()">Réessayer</button>'
+   if(page==='globe')box.innerHTML='<p>Impossible d’ouvrir le globe.</p><button onclick="showGlobe()">Réessayer</button>'
    return
   }
  }
@@ -1029,12 +1075,11 @@ async function showGlobe(){
  }
  const total=items=>items.reduce((n,x)=>n+x.centers.length,0)
  const btn=(id,glyph,title)=>'<button id="'+id+'" aria-label="'+title+'" title="'+title+'">'+globeGlyph(glyph)+'</button>'
- box.innerHTML=`<div class="atHead">${backButton}<h1>Beth Habad</h1>
- <button id="atList">${globeGlyph('list')}Pays</button></div>
- <div class="atLayout">
+ box.innerHTML=`<div class="atLayout">
   <div class="atVisual" id="atVisual">
    <canvas id="atEarth" role="img" tabindex="0" aria-label="Globe 3D des Beth Habad. Flèches pour tourner, plus et moins pour zoomer. Les villes sont aussi accessibles par la recherche ou le bouton Pays."></canvas>
    <div id="atLabel" hidden></div>
+   <button id="atList">${globeGlyph('list')}Pays</button>
    <div class="atTools">${btn('atPlus','plus','Zoom avant')}${btn('atMinus','minus','Zoom arrière')}${btn('atReset','reset','Recentrer le globe')}</div>
    <div class="atTip" id="atTip">Touche un point · Pince pour zoomer</div>
   </div>
@@ -1126,6 +1171,7 @@ async function showGlobe(){
  const foot=()=>'<div class="atFoot">'+link(locator,legacy?'Copier le lien de l’annuaire':'Annuaire complet de Chabad.org','out')+
   '<small>Les points situent les villes. Cette sélection reprend les coordonnées publiques des centres. Vérifie la fiche avant de te déplacer.</small><small>Carte de Natural Earth · Domaine public</small></div>'
  function display(title,count,extra,html){
+  lastPanel=[title,count,extra,html]
   panel.innerHTML='<div class="atTitle"><div><h2 aria-live="polite">'+esc(title)+'</h2><small>'+esc(count)+'</small></div>'+extra+'</div>'+html+foot()+'<div id="atNotice" role="status"></div>'
   panel.scrollTop=0;panel.parentElement.scrollTop=0
   drawSoon()
@@ -1176,7 +1222,8 @@ async function showGlobe(){
  }
  function searchGlobe(){
   const q=globeKey(query.value)
-  if(!q){openCity(selected||current,false);return}
+  if(!q){if(mode==='search')back();return}
+  if(mode!=='search')rememberPanel()
   mode='search';$('atClear').hidden=false
   const terms=q.split(' '),scores=p=>globeKey(p.city)===q?0:globeKey(p.city).startsWith(q)?1:globeKey(p.name)===q?2:3
   sourceItems=sorted(rows.filter(p=>terms.every(word=>p.key.includes(word)))).sort((a,b)=>scores(a)-scores(b))
@@ -1190,12 +1237,28 @@ async function showGlobe(){
   }).join('')
   display('Recherche',items.length===1?'1 ville':items.length+' villes',backToAll,result||'<p class="atEmpty">Aucune fiche dans cette sélection. Essaie une autre ville ou consulte l’annuaire complet.</p>')
  }
+ // Reuse the rendered directory rows when returning from a centre. Only the
+ // first keystroke creates a search screen, not each letter of the query.
+ const trail=[]
+ let lastPanel
+ function rememberPanel(){
+  if(!lastPanel)return
+  trail.push({mode,selected,sourceItems,view:lastPanel,scroll:panel.scrollTop,
+   query:mode==='search'?query.value:'',lat,lon,scale})
+  if(trail.length>12)trail.shift()
+ }
  function reset(){
+  trail.length=0
   openCity(current,false);fly(city[1],city[2],1)
  }
  function back(){
-  if(mode==='city')return false
-  reset();return true
+  const old=trail.pop()
+  if(!old)return false
+  mode=old.mode;selected=old.selected;sourceItems=old.sourceItems
+  query.blur();query.value=old.query;$('atClear').hidden=!old.query
+  display(...old.view);panel.scrollTop=old.scroll
+  fly(old.lat,old.lon,old.scale)
+  return true
  }
  async function copy(button){
   const value=button.dataset.copy
@@ -1213,17 +1276,18 @@ async function showGlobe(){
  panel.onclick=e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.copy){copy(b);return}
+  rememberPanel()
   if(b.hasAttribute('data-city'))openCity(rows[+b.dataset.city],true,+b.dataset.person)
   if(b.dataset.group)region(groups.get(b.dataset.group),b.dataset.group)
   if(b.hasAttribute('data-all'))allCountries()
-  if(b.dataset.copy)copy(b)
  }
  query.oninput=searchGlobe
  query.onkeydown=e=>{
   if(e.key==='Enter'&&sourceItems?.length)panel.querySelector('[data-city]')?.click()
   if(e.key==='Escape'){e.stopPropagation();reset()}
  }
- $('atClear').onclick=reset;$('atList').onclick=()=>allCountries();$('atReset').onclick=reset
+ $('atClear').onclick=reset;$('atList').onclick=()=>{if(mode!=='world')rememberPanel();allCountries()};$('atReset').onclick=reset
  const pointers=new Map()
  let moved=false,origin=null,previous=null
  const position=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
@@ -1244,6 +1308,7 @@ async function showGlobe(){
   const near=marks.map(m=>({...m,d:Math.hypot(m.x-pos.x,m.y-pos.y)}))
    .filter(m=>m.d<=21).sort((a,b)=>a.d-b.d)
   if(!near.length){focusZoom(scale*1.65,pos);return}
+  rememberPanel()
   const {p,d}=near[0]
   if(p===selected&&d<7)return openCity(p)
   if(near.length>1&&near[1].d<d+5){
@@ -1348,7 +1413,7 @@ function hayomCard(){
 }
 
 /* Kept inline for installed Android shells that update just the reader page. */
-let calTab='day',calMonth='',calCityReturn=false
+let calTab='day',calMonth=''
 const calNames={Tishri:'Tichri',Heshvan:'‘Hechvan',Kislev:'Kislev',Tevet:'Tévet',Shevat:'Chevat',Nisan:'Nissan',Iyar:'Iyar',Sivan:'Sivan',Tamuz:'Tamouz',Av:'Av',Elul:'Eloul'}
 function hLabel(d,year=false){
  const h=hebrewDay(d)
@@ -1435,6 +1500,7 @@ function setCalPref(k,v){
  const y=scrollY;render();scrollTo(0,y)
 }
 function calendarView(tab){
+ if(page==='calendar'&&calTab!==tab)rememberRoute('calendar',tab)
  if(tab==='month')calMonth=civil.slice(0,7)+'-01'
  calTab=tab
  if(page!=='calendar')go('calendar')
@@ -1442,6 +1508,7 @@ function calendarView(tab){
 }
 function calendarDay(day){
  if(day&&(!/^\d{4}-\d\d-\d\d$/.test(day)||day<'1900-01-01'||day>'2100-12-31'))return
+ if(calTab!=='day')routeTrail.push(currentRoute())
  calTab='day';change(day);scrollTo(0,0)
 }
 function stepMonth(n){
@@ -1565,7 +1632,7 @@ function calScreen(){
   `<h2>Fêtes à venir · ${city[4]==='IL'?'Israël':'Diaspora'}</h2><p>À partir du ${fmt(key,{dateStyle:'long'})}</p>
    <div class="calList">${calEvents(key,shiftedDay(key,365)).map(eventButton).join('')||noFeast()}</div>`
  return `<div class="cosmicRim" aria-hidden="true"><canvas id="calEarth" width="500" height="500"></canvas></div>
- <div class="calTop"><div class="calTools"><button onclick="go('home')" aria-label="Retour à l’accueil">${ci('left')} Accueil</button>
+ <div class="calTop"><div class="calTools">
  <button onclick="go('city')" class="calPlace">${ci('pin')}<span>${esc(city[0])}</span></button>
  <button onclick="setCalPref('theme',calOpts().theme==='light'?'night':'light')" aria-label="Changer le mode jour ou nuit">${ci('light')}</button></div>
  <div class="calDayNav"><button aria-label="Jour précédent" onclick="calendarDay(shiftedDay(civil,-1))">${ci('left')}</button>
@@ -2149,7 +2216,7 @@ async function syncLessons(force=false){
 }
 
 const psPages=['hub','browse','pick','birthdays','wish']
-let psBack='',draft=[],editing=-1
+let draft=[],editing=-1
 const favorites=()=>load('myPsalms',[]),birthdays=()=>load('psBirthdays',[])
 const weeks=[[1,29],[30,50],[51,72],[73,89],[90,106],[107,119],[120,150]]
 function openPsalm(n){
@@ -2227,21 +2294,72 @@ function psMenu(){
 }
 function psHome(){
  const browse=page==='browse'
- return '<div class="psTop"><button aria-label="Retour" onclick="togetherBack()">‹</button><strong>'+fmt(key,{calendar:'hebrew',day:'numeric',month:'long',year:'numeric'})+'</strong><svg width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="white" stroke-width="1.6" aria-hidden="true"><path d="M6 9H26M10 9V29M14 9V31M18 9V31M22 9V29"/><path stroke="#45c6f3" stroke-width="3" d="M16 32C-5 31 13 11 5 5Q2 3 2 8M16 32C37 31 19 11 27 5Q30 3 30 8M8 35H24"/></svg><button aria-label="Paramètres" onclick="go(&quot;settings&quot;)"><svg width="27" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2"><path d="M1 5h26M1 14h26M1 23h26"/><path stroke-width="5" d="M18 1v8M8 10v8M20 19v8"/></svg></button></div><div class="psTabs"><button aria-current="'+!browse+'" onclick="go(&quot;hub&quot;)">Quotidien</button><button aria-current="'+browse+'" onclick="go(&quot;browse&quot;)">Parcourir</button></div><div class="psBody">'+psMenu()+'</div>'
+ return '<div class="psTop"><strong>'+fmt(key,{calendar:'hebrew',day:'numeric',month:'long',year:'numeric'})+'</strong><svg width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="white" stroke-width="1.6" aria-hidden="true"><path d="M6 9H26M10 9V29M14 9V31M18 9V31M22 9V29"/><path stroke="#45c6f3" stroke-width="3" d="M16 32C-5 31 13 11 5 5Q2 3 2 8M16 32C37 31 19 11 27 5Q30 3 30 8M8 35H24"/></svg><button aria-label="Paramètres" onclick="go(&quot;settings&quot;)"><svg width="27" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2"><path d="M1 5h26M1 14h26M1 23h26"/><path stroke-width="5" d="M18 1v8M8 10v8M20 19v8"/></svg></button></div><div class="psTabs"><button aria-current="'+!browse+'" onclick="go(&quot;hub&quot;)">Quotidien</button><button aria-current="'+browse+'" onclick="go(&quot;browse&quot;)">Parcourir</button></div><div class="psBody">'+psMenu()+'</div>'
 }
 
-function go(p){
+// Return follows the actual route, including the tab and the list's scroll
+// position. Home skips every intermediate screen, even inside the city picker.
+const routeNames={
+ book:'Sidour',hub:'Téhilim',browse:'Téhilim',pick:'Chapitres',birthdays:'Téhilim',wish:'Téhilim',
+ daily:'Téhilim',all:'Téhilim',torahreading:'‘Houmach',tanya:'Tanya',dvar:'Dvar Malkhout',
+ refua:'Guérison',globe:'Beth Habad',settings:'Réglages',city:'Ville',calendar:'Calendrier'
+}
+const routeTrail=[]
+function topNavigation(){
+ const bar=$('routeNav')
+ bar.hidden=page==='home'
+ $('navTitle').textContent=routeNames[page]||''
+ const zoomable=['all','daily','dvar'].includes(page)
+ $('navActions').innerHTML=zoomable?
+  '<button type="button" aria-label="Réduire le texte" onclick="zoom(-2)">A−</button><button type="button" aria-label="Agrandir le texte" onclick="zoom(2)">A+</button>':''
+ $('navTitle').parentElement.classList.toggle('hasTools',zoomable)
+}
+function currentRoute(){return {page,tab:calTab,month:calMonth,y:window.scrollY||0}}
+function rememberRoute(target,tab){
+ // When a menu links back to an ancestor (e.g. saving favourite chapters),
+ // close the intermediate screens instead of adding a loop.
+ const index=routeTrail.findIndex(x=>x.page===target&&(target!=='calendar'||x.tab===tab))
+ if(index>=0){routeTrail.length=index;return}
+ routeTrail.push(currentRoute())
+}
+function toHome(){
+ if(page==='globe')leaveGlobe()
+ else go('home')
+}
+function go(p,previous=null){
+ if(p==='home'){
+  routeTrail.length=0
+  if(['#calendrier','#refua','#dvar-malkhout','#beth-habad'].includes(window.location?.hash))
+   history.replaceState(null,'',location.pathname+location.search)
+ }else if(!previous&&p!==page)rememberRoute(p,calTab)
+ if(previous&&p==='calendar'){calTab=previous.tab;calMonth=previous.month}
  if(p==='dvar')dvarChoice=''
- if(page==='dvar'&&p==='home'&&window.location?.hash==='#dvar-malkhout')history.replaceState(null,'',location.pathname+location.search)
- if(p==='city')calCityReturn=page==='calendar'
- if(page==='city'&&calCityReturn){calCityReturn=false;if(p==='home')p='calendar'}
- if(psPages.includes(page)&&['daily','all','settings'].includes(p))psBack=page
- else if(page!==p)psBack=''
  if(p!=='daily')customRange=null
- if(p==='pick')draft=favorites()
- if(p==='birthdays')editing=-1
- if(p!=='all')readingBook=null;if(p==='torahreading')selectedTorah=null;if(page==='book')bookmark();stopAudio();page=p;if(p==='tanya'||p==='torahreading')syncLessons();if(['home','calendar','dvar'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh();render();scrollTo(0,0)}
-window.togetherBack=()=>{if(page==='globe'){if(!atlasUI?.back())leaveGlobe();return true}if(page==='calendar'&&calTab!=='day'){calendarView('day');return true}if(psBack){go(psBack);return true}if(['wish','birthdays','pick'].includes(page)){go('hub');return true}if(readingBook){go('refua');return true}if(page==='home'&&manual){change('');return true}if(page==='home')return false;go('home');return true}
+ if(p==='pick'&&!previous)draft=favorites()
+ if(p==='birthdays'&&!previous)editing=-1
+ if(p!=='all')readingBook=null
+ if(p==='torahreading')selectedTorah=null
+ if(page==='book')bookmark()
+ stopAudio()
+ page=p
+ if(p==='tanya'||p==='torahreading')syncLessons()
+ if(['home','calendar','dvar'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh()
+ render()
+ scrollTo(0,previous?.y||0)
+}
+window.togetherBack=()=>{
+ if(page==='home'){
+  if(!manual)return false
+  change('');return true
+ }
+ if(page==='globe'){
+  if(!atlasUI?.back())leaveGlobe()
+  return true
+ }
+ const previous=routeTrail.pop()
+ go(previous?.page||'home',previous)
+ return true
+}
 function zoom(delta){size=Math.max(20,Math.min(48,size+delta));save('size6',size);document.body.style.setProperty('--size',size+'px')}
 function read(){
  const all=page==='all',r=psRange()
@@ -2256,26 +2374,24 @@ function read(){
 }
 function move(d){chapter=Math.max(1,Math.min(150,chapter+d));go(page)}
 function render(){
+ topNavigation()
  stopEarth();stopEarth=()=>{}
  if(page==='globe'){showGlobe();return}
  if(page==='calendar'){renderCalendar();return}
  if(psPages.includes(page)){document.body.className='psHub';$('app').innerHTML=psHome();return}
- if(page==='refua'){document.body.className='';$('app').innerHTML=btn('‹ Calendrier',"go('home')")+community();prayer();return}
+ if(page==='refua'){document.body.className='';$('app').innerHTML=community();prayer();return}
  if(page==='book'){document.body.className='praying';$('app').innerHTML='<p>Ouverture du Sidour…</p>';initBook();return}
  document.body.className=page==='home'?'sky':''
  const reader=['daily','all'].includes(page)
- const head='<header class="row"><button onclick="go(\'home\')">‹ Calendrier</button>'+(reader||page==='dvar'?btn('A−','zoom(-2)')+btn('A+','zoom(2)'):'')+'</header>'
  if(page==='city')choices=defaults
- $('app').innerHTML=page==='home'?home():head+(page==='dvar'?dvarView():page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ $('app').innerHTML=page==='home'?home():(page==='dvar'?dvarView():page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
  if(page==='home')earth($('earth'))
  if(page==='torahreading')showTorah()
- if(psBack&&!readingBook)$('app').querySelector('header button').outerHTML=btn('‹ Téhilim','togetherBack()')
  if(readingBook&&reader){
-  $('app').querySelector('header').insertAdjacentHTML('afterend',intention(readingBook))
-  $('app').querySelector('header button').outerHTML=btn('‹ Demandes',"go('refua')")
+  $('app').insertAdjacentHTML('afterbegin',intention(readingBook))
   if(psalms)$('app').insertAdjacentHTML('beforeend',readingControls())
  }
- if(reader&&!psalms)Promise.all([api('offline/psalms'),asset('fr').catch(()=>null)]).then(([data,fr])=>{frText=fr;return data}).then(data=>{if(data.chapters?.length!==150)throw Error();psalms=data;if(['daily','all'].includes(page))render()}).catch(()=>{if(['daily','all'].includes(page))$('app').innerHTML=head+'Livre indisponible. '+btn('Réessayer','render()')})
+ if(reader&&!psalms)Promise.all([api('offline/psalms'),asset('fr').catch(()=>null)]).then(([data,fr])=>{frText=fr;return data}).then(data=>{if(data.chapters?.length!==150)throw Error();psalms=data;if(['daily','all'].includes(page))render()}).catch(()=>{if(['daily','all'].includes(page))$('app').innerHTML='Livre indisponible. '+btn('Réessayer','render()')})
 }
 window.addEventListener('pagehide',()=>{if(page==='book')bookmark();stopAudio()})
 zoom(0);refresh();syncLessons()
@@ -2289,7 +2405,8 @@ window.addEventListener('hashchange',()=>{
  if(location.hash==='#beth-habad')go('globe')
  else if(location.hash==='#calendrier')calendarView('day')
  else if(location.hash==='#dvar-malkhout')go('dvar')
- else if(page==='dvar'||page==='globe')go('home')
+ else if(location.hash==='#refua')go('refua')
+ else if(!location.hash&&page!=='home')go('home')
 })
 function tick(){
  if(page==='calendar'&&calTab==='day')markNext()
