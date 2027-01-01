@@ -155,6 +155,18 @@ embed_hayom(pathlib.Path('web'))
 from bundle_dvar import embed_dvar
 embed_dvar(pathlib.Path('web'))
 
+# Both installed interfaces and the web use the same local weekly programme.
+# The source catalogue contains only short prompts and public JEM video IDs.
+page = pathlib.Path('web/index.html')
+weeks = json.loads(pathlib.Path('web/rabbi.json').read_text(encoding='utf-8'))
+before, start, tail = page.read_text(encoding='utf-8').partition('/*rabbi*/')
+_, end, after = tail.partition('/*endRabbi*/')
+if not start or not end:
+    raise ValueError('Missing video catalogue markers')
+catalogue = json.dumps(weeks, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
+page.write_text(before + start + catalogue + end + after, encoding='utf-8')
+subprocess.run(['node', 'scripts/test_rabbi.cjs'], check=True)
+
 # Include the offline globe before calculating the interface digest.
 from bundle_globe import embed_globe
 embed_globe(pathlib.Path('web'))

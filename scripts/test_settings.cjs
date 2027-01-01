@@ -1,9 +1,9 @@
 const vm=require('node:vm'),assert=require('node:assert/strict'),html=require('fs').readFileSync('web/index.html','utf8')
-const code=html.slice(html.indexOf("let checking="),html.indexOf("function home()"))+html.slice(html.indexOf("async function syncLessons("),html.indexOf('function go(p)'))
+const code=html.slice(html.indexOf("let checking="),html.indexOf("const earthMask="))+html.slice(html.indexOf("async function syncLessons("),html.indexOf("const psPages="))
 async function test(status,expected){
  const storage={city:'Netanya',size6:32},lessons={},text={ref:'ref',text:'text'},calls=[]
  let reloaded=false
- const ctx=vm.createContext({page:'settings',render:()=>{},window:{location:{hostname:status==='web'?'example.com':'appassets.androidplatform.net'},TogetherVoice:status==='legacy'?{}:{installedVersion:()=>'0.12.0'}},location:{reload(){reloaded=true}},esc:String,AbortSignal,load:(k,v)=>storage[k]??v,save:(k,v)=>storage[k]=v,$:()=>null,lessons,fetch:async path=>{
+ const ctx=vm.createContext({page:'settings',queue:[],render:()=>{},window:{location:{hostname:status==='web'?'example.com':'appassets.androidplatform.net'},TogetherVoice:status==='legacy'?{}:{installedVersion:()=>'0.12.0'}},location:{reload(){reloaded=true}},esc:String,AbortSignal,load:(k,v)=>storage[k]??v,save:(k,v)=>storage[k]=v,$:()=>null,lessons,fetch:async path=>{
  calls.push(path)
  if(status==='offline')throw Error()
  return {ok:true,json:async()=>path.startsWith('/lessons')?{'2026-12-16':{torahreading:text,tanya:text}}:path.includes('android-update')?{htmlSha256:'f'.repeat(64)}:status}

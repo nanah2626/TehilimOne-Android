@@ -45,6 +45,24 @@ if(browser){
        if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Overflow '+section)
      }
      start()
+     if(html.includes('/*rabbi*/{"Bereshit"')){
+       // Rosh Hashanah can be resolved even with the test's network disabled.
+       w.change('2026-09-12')
+       d.querySelector('.rabbiCard').click();nav()
+       if(d.querySelectorAll('.rabbiList button').length!==7||d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Weekly programme')
+       const links=new Set()
+       for(let day=0;day<7;day++){
+         d.querySelectorAll('.rabbiList button')[day].click()
+         const watch=d.querySelector('a.rabbiWatch')
+         if(!watch||!watch.href.startsWith('https://www.youtube.com/watch?v=')||get('.rabbiWatch').width<180)throw Error('Watch link')
+         if(d.querySelectorAll('.rabbiList button')[day].getAttribute('aria-pressed')!=='true')throw Error('Video selection')
+         links.add(watch.href)
+       }
+       if(links.size!==7)throw Error('Repeated video')
+       d.querySelector('#navBack').click()
+       if(!d.querySelector('.rabbiCard'))throw Error('Video return route')
+       w.change('')
+     }
      // Check that a real shortcut returns to the right calendar tab.
      w.calendarView('day');w.calendarView('more')
      d.querySelector('.calShortcuts button').click();nav()

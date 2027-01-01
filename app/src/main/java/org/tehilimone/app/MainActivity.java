@@ -123,9 +123,9 @@ public class MainActivity extends Activity {
       }
       @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){
         Uri uri=r.getUrl();if(!r.isForMainFrame())return false;
-        // A direct tap can open the dialler or a centre's external link.
+        // Require a user gesture for dialling, directory links and individual JEM videos.
         // The caller decides whether to place a call. No CALL_PHONE permission.
-        if (uri.toString().matches("tel:[+][1-9][0-9]{6,14}") || isDirectoryLink(uri)) {
+        if (uri.toString().matches("tel:[+][1-9][0-9]{6,14}") || isDirectoryLink(uri) || isRabbiVideo(uri)) {
           if (r.hasGesture()) {
             try {
               String action="tel".equals(uri.getScheme())?Intent.ACTION_DIAL:Intent.ACTION_VIEW;
@@ -149,6 +149,27 @@ public class MainActivity extends Activity {
     });
     if(state==null&&"org.tehilimone.app.REFUA".equals(getIntent().getAction()))web.loadUrl(LOCAL+"#refua");
     else if(state==null||web.restoreState(state)==null)web.loadUrl(LOCAL);
+  }
+  // Never load a third-party player in the WebView exposing TogetherVoice.
+  // Only links from the bundled selection can launch an external video.
+  private Set<String> rabbiVideoIds;
+  private boolean isRabbiVideo(Uri uri) {
+    if (!uri.toString().matches("https://www[.]youtube[.]com/watch[?]v=[a-zA-Z0-9_-]{11}")) return false;
+    if (rabbiVideoIds == null) {
+      Set<String> ids = new HashSet<>();
+      try (InputStream data = getAssets().open("rabbi.json");
+           Scanner reader = new Scanner(data, "UTF-8")) {
+        org.json.JSONObject weeks = new org.json.JSONObject(reader.useDelimiter("\\A").next());
+        for (Iterator<String> keys = weeks.keys(); keys.hasNext();) {
+          org.json.JSONArray days = weeks.getJSONObject(keys.next()).getJSONArray("days");
+          for (int i=0; i<days.length(); i++) ids.add(days.getJSONArray(i).getString(0));
+        }
+      } catch (IOException | org.json.JSONException | NoSuchElementException invalid) {
+        return false;
+      }
+      rabbiVideoIds = ids;
+    }
+    return rabbiVideoIds.contains(uri.getQueryParameter("v"));
   }
   private static boolean isDirectoryLink(Uri u) {
     if(!"https".equals(u.getScheme()) || u.getFragment()!=null) return false;
@@ -231,6 +252,7 @@ public class MainActivity extends Activity {
   public class VoiceBridge {
     @JavascriptInterface public boolean supportsBethHabad(){return true;}
     @JavascriptInterface public boolean supportsDvar(){return true;}
+    @JavascriptInterface public boolean supportsRabbiVideos(){return true;}
     @JavascriptInterface public boolean hasFrenchNarration(){return true;}
     @JavascriptInterface public String installedVersion(){return BuildConfig.VERSION_NAME;}
     @JavascriptInterface public String list(String lang){

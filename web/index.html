@@ -450,6 +450,47 @@ body.praying main,body.atlas main{height:calc(100vh - var(--navHeight));height:c
  .atlas #atList{left:5px;top:5px;min-height:36px}
 }
 
+/* Daily video and weekly guide */
+.sky .rabbiCard{width:100%;text-align:left;display:flex;align-items:center;gap:15px;padding:15px 17px;margin:0 0 13px;border-radius:18px;border:1px solid #d4ae6b87;background:radial-gradient(ellipse at 0 100%,#75451955,transparent 48%),linear-gradient(108deg,#282637,#112642);box-shadow:inset 0 1px #fff1,0 4px 12px #0307113d}
+.rabbiCard .rabbiDisc{display:grid;place-items:center;flex:0 0 45px;height:45px;color:#172944;border-radius:50%;background:linear-gradient(145deg,#fff1c6,#e7b66b);box-shadow:0 0 0 4px #ecbd6921}
+.rabbiCard>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.rabbiCard>svg{margin-left:auto;color:var(--gold)}
+.rabbiCard small{color:var(--gold);opacity:1;font-weight:650;line-height:1.35;font-size:14px}
+.rabbiCard strong{display:block;font:600 clamp(18px,4.7vw,24px)/1.22 Georgia,serif;color:#fffaf1;margin-top:3px}
+.rabbiPage{text-align:left;overflow-wrap:anywhere;padding:3px 0 24px}
+.rabbiHero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 99% 5%,#305376,transparent 59%),linear-gradient(125deg,#0e2846,#071a32);color:#fff9ea;border-radius:21px;padding:clamp(18px,5vw,30px);box-shadow:inset 0 0 0 1px #bb965a,0 8px 19px #3e2e140f}
+.rabbiHero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 105% -14%,transparent 0 16px,#eadebb20 17px,transparent 18px 25px);mask-image:linear-gradient(230deg,#000,transparent 52%)}
+.rabbiKicker{display:flex;gap:4px 9px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:#fae5b5;font-weight:600;font-size:14px}
+.rabbiKicker bdi{font:23px Georgia,serif}
+.rabbiPortion{font-size:15px;margin-top:16px;color:#f6cf8d;font-weight:600}
+.rabbiHero h1{margin:2px 0 8px;font:600 clamp(25px,6.8vw,34px)/1.13 Georgia,serif;text-wrap:balance;outline:none}
+.rabbiHero p{margin:10px 0 19px;line-height:1.47;color:#e3effd}
+.rabbiHero .rabbiWatch{display:flex;justify-content:center;gap:8px;align-items:center;width:100%;text-align:center;font-weight:700;font-size:16px;line-height:1.3;min-height:51px;background:linear-gradient(120deg,#ffeab9,#ffd591);border:1px solid #fce4ac;border-radius:14px;color:#102b48;margin:8px auto 10px}
+.rabbiHero .rabbiWatch:hover{background:#ffedc9}
+.rabbiHero small{font-size:13px;text-align:center;color:#daebfc;opacity:1}
+.rabbiHero [hidden]{display:none}
+.rabbiCopy input{width:100%;font-size:14px;margin-top:6px;color:white}
+#rabbiOffline{color:#ffe2a6;margin-top:8px}
+.rabbiWeek{margin:23px 4px 13px}
+.rabbiWeek h2{font-size:23px;margin:0 0 4px}
+.rabbiWeek small,.rabbiNote{font-size:14px;color:#475b70;opacity:1}
+.rabbiList{border:1px solid #dcd4c4;background:#fffef9;border-radius:16px;overflow:hidden}
+.rabbiList button{width:100%;display:grid;grid-template-columns:84px minmax(0,1fr) 18px;align-items:center;gap:9px;padding:13px;text-align:left;border:0;background:transparent;line-height:1.3;border-radius:0;min-height:68px;font-weight:550}
+.rabbiList button+button{border-top:1px solid #e2ded4}
+.rabbiList button>span:first-child{color:#3b5877;font-size:14px;font-weight:650}
+.rabbiList small{font-size:12px;opacity:1;color:#526575;font-weight:500;margin-top:2px}
+.rabbiList [aria-current] small{font-weight:750;color:#8c550a}
+.rabbiList button:hover{background:#edf4fb}
+.rabbiList button[aria-pressed=true]{background:#fff1cf;box-shadow:inset 4px 0 #ba7925}
+.rabbiList svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rabbiList button:focus-visible{outline:3px solid #487299;outline-offset:-3px}
+.rabbiHero .rabbiWatch:focus-visible{outline:3px solid white;outline-offset:3px}
+.rabbiNote{margin:16px 5px;line-height:1.45}
+@media(max-width:390px){
+ .sky .rabbiCard{padding:13px;gap:11px}.rabbiCard .rabbiDisc{flex-basis:38px;height:38px}
+ .rabbiCard small{font-size:13px}.rabbiList button{grid-template-columns:71px minmax(0,1fr) 16px;padding:12px 9px;gap:6px;font-size:15px}
+ .rabbiHero .rabbiWatch{font-size:15px;padding:9px 6px;gap:5px}
+}
 </style><body class="sky"><nav id="routeNav" aria-label="Navigation principale" hidden>
  <div class="navLine">
   <button type="button" id="navBack" onclick="togetherBack()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Retour</button>
@@ -700,7 +741,7 @@ function change(d){manual=d;refresh()}
 function effective(){return !manual&&Date.now()>=Date.parse(times.sunset)?shiftedDay(civil,1):civil}
 function update(){
  key=effective()
- if(page==='home'||page==='calendar'&&calTab!=='prefs')render()
+ if(page==='home'||page==='rabbi'||page==='calendar'&&calTab!=='prefs')render()
  if(page==='dvar')dvarRefresh()
 }
 async function refresh(){
@@ -1746,6 +1787,112 @@ function playDvar(){
  beginAudio()
 }
 
+// The study prompts are editorial. Only the selected video's ID leaves the app on a tap.
+let rabbiWeeks=/*rabbi*/{}/*endRabbi*/
+const rabbiPairs=[['Vayakhel','Pekudei'],['Tazria','Metzora'],['Achrei Mot','Kedoshim'],
+ ['Behar','Bechukotai'],['Chukat','Balak'],['Matot','Masei'],['Nitzavim','Vayeilech']]
+function rabbiPortions(par,sat,israel){
+ if(par){
+  // Hebcal normally supplies the English title. Netanya's offline table has Hebrew only.
+  const clean=s=>s.replace(/[\u0591-\u05bd\u05bf-\u05c7]/g,'').replace(/^(פרשת|Parashat)\s+/,'').replace(/[ ’'־-]/g,'')
+  const name=clean(par.title||''),he=clean(par.hebrew||'')
+  for(const id of Object.keys(rabbiWeeks)){
+   if(clean(id)===name||clean(rabbiWeeks[id].he)===he)return [id]
+  }
+  for(const pair of rabbiPairs){
+   if(clean(pair.join(''))===name||clean(pair.map(id=>rabbiWeeks[id]?.he).join(''))===he&&he)return pair
+  }
+ }
+ const {month,day}=hebrewDay(sat),n=Number(day)
+ if(month==='Nisan'&&n>=15&&n<=(israel?21:22))return [n>=21?'EndPesach':'Pesach']
+ if(month==='Sivan'&&(n===6||!israel&&n===7))return ['Shavuot']
+ if(month==='Tishri'){
+  if(n<=2)return ['RH']
+  if(n===10)return ['YK']
+  if(n>=15&&n<22)return ['Sukkot']
+  if(n===22||!israel&&n===23)return ['Simchat']
+ }
+ return []
+}
+function rabbiWeek(day=key){
+ const dow=noon(day).getUTCDay(),sat=shiftedDay(day,6-dow),israel=city[4]==='IL'
+ const isReading=e=>e.category==='parashat'&&e.date.slice(0,10)===sat
+ const par=dates?.[israel?'IL':'world']?.find(isReading)||events.find(isReading)
+ const ids=rabbiPortions(par,sat,israel)
+ if(!ids.length||ids.some(id=>!rabbiWeeks[id]))return null
+ const weeks=ids.map(id=>rabbiWeeks[id])
+ // In a double portion, devote Sunday to Wednesday to the first and Thursday to Shabbat to the second.
+ const days=Array.from({length:7},(_,i)=>{
+  const part=weeks.length===1||i<4?0:1
+  const [id,topic]=weeks[part].days[weeks.length===1?i:[0,2,4,6,0,3,6][i]]
+  return {id,topic,reading:weeks[part],date:shiftedDay(sat,i-6)}
+ })
+ return {sat,dow,days,label:weeks.map(w=>w.label).join(' – '),double:weeks.length===2}
+}
+const rabbiPlayIcon='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" stroke="none" d="M6 4.5Q6 2.6 7.7 3.6L21 11.1Q22.5 12 21 12.9L7.7 20.4Q6 21.4 6 19.5Z"/></svg>'
+function rabbiCard(){
+ const week=rabbiWeek()
+ const title=week?.days[week.dow].topic
+ return `<button class="rabbiCard" onclick="go('rabbi')"><span class="rabbiDisc">${rabbiPlayIcon}</span>
+ <span><small>Vidéo du Rabbi${week?' · '+esc(week.label):''}</small><strong>${esc(title||'Enseignement du jour')}</strong></span>
+ <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M9 5l7 7-7 7"/></svg></button>`
+}
+let rabbiDay='',rabbiBase=''
+function selectRabbi(i){
+ const week=rabbiWeek()
+ if(!week?.days[i])return
+ rabbiDay=week.days[i].date
+ render()
+ scrollTo(0,0)
+ $('rabbiTitle')?.focus({preventScroll:true})
+}
+function rabbiWatch(id){
+ if(!/^[-_a-zA-Z0-9]{11}$/.test(id))return ''
+ const url='https://www.youtube.com/watch?v='+id
+ const android=window.location?.hostname==='appassets.androidplatform.net'||!!native
+ // Older WebViews reject video navigation. Keep third-party frames out of the voice-enabled WebView.
+ if(android&&!native?.supportsRabbiVideos?.()){
+  return `<div class="rabbiCopy"><small>Pour regarder cette vidéo, copie son lien dans ton navigateur ou dans YouTube.</small>
+   <input readonly aria-label="Lien YouTube" onclick="this.select()" value="${url}"><button class="rabbiWatch" onclick="copyDvar(this)">Copier le lien YouTube</button></div>`
+ }
+ return `<a class="rabbiWatch" href="${url}" ${android?'':'target="_blank"'} rel="noopener noreferrer" onclick="stopAudio()">${rabbiPlayIcon} Regarder sur YouTube <span aria-hidden="true">↗</span></a>`
+}
+function rabbiView(){
+ const week=rabbiWeek()
+ if(rabbiBase!==key){rabbiBase=key;rabbiDay=''}
+ if(!week)return `<div class="rabbiPage"><h1>Vidéo du Rabbi</h1><p role="status">${pending?'Recherche de la lecture de la semaine…':'La lecture de cette semaine est indisponible.'}</p>
+ ${pending?'':btn('Réessayer','refresh()')}${manual?btn('Aujourd’hui',"change('')"):''}</div>`
+ const chosen=week.days.find(d=>d.date===rabbiDay)||week.days[week.dow]
+ const dayName=i=>['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Chabbat'][i]
+ const date=d=>fmt(d,{day:'numeric',month:'short'})
+ const heading=chosen.date===key&&!manual?'Vidéo du jour':dayName(noon(chosen.date).getUTCDay())+' '+date(chosen.date)
+ const current=manual?'Date choisie':'Du jour'
+ return `<div class="rabbiPage">
+ <section class="rabbiHero" aria-labelledby="rabbiTitle">
+  <div class="rabbiKicker"><span>${heading} · ${hLabel(chosen.date)}</span><bdi dir="rtl" lang="he">${esc(chosen.reading.he)}</bdi></div>
+  <div class="rabbiPortion">${esc(chosen.reading.label)}</div>
+  <h1 tabindex="-1" id="rabbiTitle">${esc(chosen.topic)}</h1>
+  <p>${esc(chosen.reading.intro)}</p>
+  ${rabbiWatch(chosen.id)}
+  <small>Rabbi de Loubavitch · JEM en français</small>
+  <small id="rabbiOffline" role="status" ${offline()?'':'hidden'}>Connexion Internet nécessaire pour la vidéo.</small>
+ </section>
+ <div class="rabbiWeek"><h2>${week.double?esc(week.label):'Les 7 vidéos de la semaine'}</h2>
+ <small>${esc(city[0])} · Du ${date(week.days[0].date)} au ${date(week.sat)}</small></div>
+ <div class="rabbiList">${week.days.map((d,i)=>`<button onclick="selectRabbi(${i})" aria-pressed="${d===chosen}" ${i===week.dow&&!manual?'aria-current="date"':''}>
+   <span>${dayName(i)}<small>${i===week.dow?current:date(d.date)}</small></span>
+   <span>${week.double?'<small>'+esc(d.reading.label)+'</small>':''}${esc(d.topic)}</span>
+   <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="${d===chosen?'M4 12l5 5L20 6':'M9 5l7 7-7 7'}"/></svg></button>`).join('')}</div>
+ <small class="rabbiNote">Les thèmes et questions accompagnent la lecture de la semaine. Les extraits de Jewish Educational Media s’ouvrent sur YouTube.</small>
+ </div>`
+}
+function rabbiConnection(){
+ const note=$('rabbiOffline')
+ if(note)note.hidden=!offline()
+}
+window.addEventListener('online',rabbiConnection)
+window.addEventListener('offline',rabbiConnection)
+
 function home(){
  const sat=shiftedDay(key,6-noon(key).getUTCDay()),fri=shiftedDay(sat,-1)
  const find=(cat,date)=>events.find(e=>e.category===cat&&e.date.startsWith(date))
@@ -1783,6 +1930,7 @@ function home(){
  ${next?'<p class="upcoming">'+icon(calendar,15)+short(next.date.slice(0,10))+' · '+esc(next.title==='Hebrew Language Day'?'Journée de la langue hébraïque':next.title||next.hebrew)+'</p>':''}
  </div><div class="planet"><canvas id="earth" width="400" height="400" tabindex="0" role="button" aria-label="Ouvrir le globe 3D des Beth Habad, centré sur ${esc(city[0])}" title="Ouvrir les Beth Habad · Glisser pour tourner"></canvas><button class="visitGlobe" onclick="enterGlobe()">${globeGlyph('place')}Beth Habad</button></div></div>
  ${prayerNotes(key)}
+ ${rabbiCard()}
  <button class="calLink" onclick="calendarView('day')">${ci('month')}<span>Calendrier et zmanim<small>Roch ‘Hodech · Hiloulot · Fêtes</small></span>${ci('right')}</button>
  <details class="schedule"><summary>${icon('M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v4M3 7l3 3m15-3-3 3')}Horaires de prière <small>${esc(city[3])}</small></summary>${rows.map(([k,n])=>'<p class="row">'+n+'<b>'+clock(times[k])+'</b></p>').join('')}<small>Calendrier Hebcal · ${city[4]==='IL'?'Israël':'Diaspora'} · Horaires estimés, vérifier les usages locaux</small>${btn('Actualiser','refresh()')}</details>
  <div class="frameTitle"><span>Prières et études ‘Habad</span></div>
@@ -2301,7 +2449,7 @@ function psHome(){
 // position. Home skips every intermediate screen, even inside the city picker.
 const routeNames={
  book:'Sidour',hub:'Téhilim',browse:'Téhilim',pick:'Chapitres',birthdays:'Téhilim',wish:'Téhilim',
- daily:'Téhilim',all:'Téhilim',torahreading:'‘Houmach',tanya:'Tanya',dvar:'Dvar Malkhout',
+ daily:'Téhilim',all:'Téhilim',torahreading:'‘Houmach',tanya:'Tanya',dvar:'Dvar Malkhout',rabbi:'Vidéo du Rabbi',
  refua:'Guérison',globe:'Beth Habad',settings:'Réglages',city:'Ville',calendar:'Calendrier'
 }
 const routeTrail=[]
@@ -2329,11 +2477,12 @@ function toHome(){
 function go(p,previous=null){
  if(p==='home'){
   routeTrail.length=0
-  if(['#calendrier','#refua','#dvar-malkhout','#beth-habad'].includes(window.location?.hash))
+  if(['#calendrier','#refua','#dvar-malkhout','#beth-habad','#video-du-rabbi'].includes(window.location?.hash))
    history.replaceState(null,'',location.pathname+location.search)
  }else if(!previous&&p!==page)rememberRoute(p,calTab)
  if(previous&&p==='calendar'){calTab=previous.tab;calMonth=previous.month}
  if(p==='dvar')dvarChoice=''
+ if(p==='rabbi'&&!previous)rabbiDay=''
  if(p!=='daily')customRange=null
  if(p==='pick'&&!previous)draft=favorites()
  if(p==='birthdays'&&!previous)editing=-1
@@ -2343,7 +2492,7 @@ function go(p,previous=null){
  stopAudio()
  page=p
  if(p==='tanya'||p==='torahreading')syncLessons()
- if(['home','calendar','dvar'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh()
+ if(['home','calendar','dvar','rabbi'].includes(p)&&!manual&&(civil!==today()||key!==effective()))refresh()
  render()
  scrollTo(0,previous?.y||0)
 }
@@ -2384,7 +2533,7 @@ function render(){
  document.body.className=page==='home'?'sky':''
  const reader=['daily','all'].includes(page)
  if(page==='city')choices=defaults
- $('app').innerHTML=page==='home'?home():(page==='dvar'?dvarView():page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
+ $('app').innerHTML=page==='home'?home():(page==='rabbi'?rabbiView():page==='dvar'?dvarView():page==='settings'?settings():reader?read():['torahreading','tanya'].includes(page)?studyView():`<h1>Choisir une ville</h1><p>Le calendrier suit l’heure de cette ville.</p><form onsubmit="search();return false" class="row"><input id="query" placeholder="Ville ou code postal" required minlength="2" maxlength="90"><button>Rechercher</button></form><div id="results">${buttons()}</div><small>Open-Meteo · GeoNames (CC BY 4.0)</small>`)
  if(page==='home')earth($('earth'))
  if(page==='torahreading')showTorah()
  if(readingBook&&reader){
@@ -2396,7 +2545,9 @@ function render(){
 window.addEventListener('pagehide',()=>{if(page==='book')bookmark();stopAudio()})
 zoom(0);refresh();syncLessons()
 // A source checkout can also run without the bundling step.
+if(!Object.keys(rabbiWeeks).length)asset('rabbi').then(rows=>{rabbiWeeks=rows;update()}).catch(()=>{})
 if(!dvarStudies.length)asset('dvar').then(rows=>{dvarStudies=rows;update()}).catch(()=>{})
+if(window.location?.hash==='#video-du-rabbi')go('rabbi')
 if(window.location?.hash==='#dvar-malkhout')go('dvar')
 if(window.location?.hash==='#beth-habad')go('globe')
 if(window.location?.hash==='#refua')go('refua')
@@ -2404,13 +2555,14 @@ if(window.location?.hash==='#calendrier')calendarView('day')
 window.addEventListener('hashchange',()=>{
  if(location.hash==='#beth-habad')go('globe')
  else if(location.hash==='#calendrier')calendarView('day')
+ else if(location.hash==='#video-du-rabbi')go('rabbi')
  else if(location.hash==='#dvar-malkhout')go('dvar')
  else if(location.hash==='#refua')go('refua')
  else if(!location.hash&&page!=='home')go('home')
 })
 function tick(){
  if(page==='calendar'&&calTab==='day')markNext()
- if(!manual&&(['home','calendar'].includes(page)||page==='dvar'&&!dvarChoice&&!queue.length)&&(civil!==today()||key!==effective())){
+ if(!manual&&(['home','calendar','rabbi'].includes(page)||page==='dvar'&&!dvarChoice&&!queue.length)&&(civil!==today()||key!==effective())){
   refresh();syncLessons()
  }
 }
