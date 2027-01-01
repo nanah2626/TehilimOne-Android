@@ -50,6 +50,8 @@ if(browser){
        w.change('2026-09-12')
        d.querySelector('.rabbiCard').click();nav()
        if(d.querySelectorAll('.rabbiList button').length!==7||d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Weekly programme')
+       const hero=w.getComputedStyle(d.querySelector('.rabbiHero'))
+       if(hero.backgroundColor!=='rgb(14, 40, 70)'||hero.backgroundImage==='none')throw Error('Video card contrast')
        const links=new Set()
        for(let day=0;day<7;day++){
          d.querySelectorAll('.rabbiList button')[day].click()
