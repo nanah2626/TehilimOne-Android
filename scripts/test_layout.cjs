@@ -16,13 +16,13 @@ if(browser){
     try{
      const d=el.contentDocument,w=el.contentWindow
      const get=s=>d.querySelector(s).getBoundingClientRect()
-     const globe=get('#earth'),date=get('h1'),shab=get('.shab'),hayom=get('.hayom')
-     if(get('.visitGlobe').bottom>hayom.top&&get('.visitGlobe').left<hayom.right)throw Error('Beth Habad overlaps Hayom Yom')
+     const globe=get('#earth'),date=get('h1'),shab=get('.shab'),regular=get('.calLink[onclick*="regular"]')
+     if(d.querySelector('#hayom'))throw Error('Duplicate Hayom Yom card')
      const overflow=d.documentElement.scrollWidth-w.innerWidth
      const rows=new Set([...d.querySelectorAll('.volume')].map(v=>v.offsetTop)).size
      const collision=globe.left+globe.width*.11<date.right&&date.bottom>globe.top
-     const covered=globe.bottom-globe.height*.11>hayom.top&&globe.left+globe.width*.11<hayom.right
-     if(hayom.bottom>shab.top||hayom.top>600||w.getComputedStyle(d.querySelector('.hayom')).pointerEvents==='none')throw Error('Hayom Yom visibility')
+     const covered=globe.bottom-globe.height*.11>regular.top&&globe.left+globe.width*.11<regular.right
+     if(regular.bottom>get('.shelf').top||regular.width<150||w.getComputedStyle(d.querySelector('.calLink[onclick*="regular"]')).pointerEvents==='none')throw Error('Daily readings visibility')
      if(d.querySelectorAll('.cover svg').length!==7)throw Error('Missing cover')
      for(const label of d.querySelectorAll('.cover text')){
        const box=label.getBBox()
@@ -39,7 +39,7 @@ if(browser){
        if(!d.querySelector('#earth')||!d.querySelector('#routeNav').hidden)throw Error('Accueil')
      }
      if(!d.querySelector('#routeNav').hidden)throw Error('Redundant home bar')
-     for(const section of ['dvar','hub','pick','browse','birthdays','wish','settings','city','book']){
+     for(const section of ['dvar','hub','pick','browse','birthdays','wish','settings','city','book','rambam','mitzvot','hayomyom','regular','tanya41']){
        w.go(section)
        nav()
        if(d.documentElement.scrollWidth>w.innerWidth+1)throw Error('Overflow '+section)
